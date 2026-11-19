@@ -605,7 +605,16 @@
       .result-hint { text-align: left; }
       .stat-bar { flex-wrap: wrap; }
     }
-  </style>
+  
+    .standalone-tools{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70}
+    .standalone-tools>button{border:1px solid var(--border);background:var(--card-bg);color:var(--text-muted);border-radius:999px;padding:8px 15px;font:600 12px var(--font-sans)}
+    #standaloneToolsMenu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:230px;padding:8px;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-modal)}
+    #standaloneToolsMenu[hidden]{display:none!important}
+    #standaloneToolsMenu a{display:block;padding:10px 11px;border-radius:7px;color:var(--text);font-size:12px;text-decoration:none}
+    #standaloneToolsMenu a:hover{background:var(--coral-tint)}
+    @media(max-width:600px){.standalone-tools{left:auto;right:56px;transform:translateY(-50%)}.standalone-tools>button{padding:7px 10px}.logo-text{font-size:25px}.nav-inner{justify-content:flex-start}}
+
+</style>
 <style>
 
 /* Navigation-to-content spacing: halve the standalone tool's top gap. */
@@ -695,6 +704,12 @@ body.theme-dark .recovery-settings {
       <a href="index.html" class="logo-text">
         unsaid<span class="coral-dot">.</span>
       </a>
+      <div class="standalone-tools">
+        <button type="button" id="standaloneToolsBtn" aria-expanded="false" aria-controls="standaloneToolsMenu">Tools⌄</button>
+        <div id="standaloneToolsMenu" hidden>
+          <a href="mood-tracker.html">Mood tracker</a><a href="schedule-maker.html">Schedule maker</a><a href="index.html#focus-reset">Focus reset</a><a href="energy-planner.html">Energy-Based Planner</a><a href="hostel-survival.html">Hostel Survival Space</a>
+        </div>
+      </div>
       <div class="nav-right">
         <button type="button" class="theme-toggle-btn" id="themeBtn" title="Toggle theme">
           <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
@@ -1643,5 +1658,8 @@ body.theme-dark .recovery-settings {
 })();
 </script>
 
+<script>
+(()=>{const b=document.getElementById('standaloneToolsBtn'),m=document.getElementById('standaloneToolsMenu');b?.addEventListener('click',()=>{m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});document.addEventListener('click',e=>{if(m&&!m.hidden&&!e.target.closest('.standalone-tools')){m.hidden=true;b?.setAttribute('aria-expanded','false')}})})();
+</script>
 </body>
 </html>
