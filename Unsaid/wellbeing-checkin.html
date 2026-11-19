@@ -375,6 +375,231 @@ html[data-theme="dark"] .popup-brand{color:#f7f1f7}
 main > section.page-intro { padding-top: 24px !important; }
 
 </style>
+<style>
+
+/* =========================================================
+   UNSAID. SATURATED VISUAL REFRESH
+   Richer accents, stronger contrast and more vivid states.
+   Layout and content intentionally remain unchanged.
+   ========================================================= */
+:root {
+  --ink: #261F2B !important;
+  --muted: #685D6C !important;
+  --coral: #F0645B !important;
+  --coral-dark: #CF443F !important;
+  --peach: #FFE0D2 !important;
+  --cream: #FFFAF6 !important;
+  --lav: #E8DCFF !important;
+  --purple: #7547C8 !important;
+  --line: #EBDAD9 !important;
+  --white: #FFFFFF !important;
+  --teal: #268E9C;
+  --teal-bright: #2CA8B4;
+  --mint: #D8F4E9;
+  --gold: #E6A92F;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #F7F0FA !important;
+  --muted: #C5B6CC !important;
+  --coral: #FF786D !important;
+  --coral-dark: #FFA198 !important;
+  --peach: #48283A !important;
+  --cream: #151019 !important;
+  --lav: #3A2B50 !important;
+  --purple: #C39BFF !important;
+  --line: #49364E !important;
+  --white: #261B2C !important;
+  --teal: #63D2D7;
+  --teal-bright: #6AE2E1;
+  --mint: #22483F;
+  --gold: #F2C15A;
+}
+
+/* Brighter primary actions, with a restrained dimensional finish. */
+.btn, .nav-btn, .auth-submit, .schedule-generate,
+.blog-form-card button[type="submit"], .form-actions .btn:not(.secondary) {
+  background: linear-gradient(135deg, #F36F63 0%, #E84F50 100%) !important;
+  border-color: #E6534D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 7px 18px rgba(224, 76, 72, .20);
+}
+.btn:hover, .nav-btn:hover, .auth-submit:hover,
+.schedule-generate:hover, .blog-form-card button[type="submit"]:hover {
+  background: linear-gradient(135deg, #F98272 0%, #D94143 100%) !important;
+  box-shadow: 0 10px 24px rgba(224, 76, 72, .28);
+}
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .nav-btn,
+html[data-theme="dark"] .auth-submit,
+html[data-theme="dark"] .schedule-generate {
+  background: linear-gradient(135deg, #FF8074 0%, #E84E58 100%) !important;
+  border-color: #F06A65 !important;
+  color: #FFFFFF !important;
+}
+
+/* Stronger accent hierarchy. */
+.eyebrow, .eyebrow-platform, .blog-kicker,
+.mood-graph-heading .metric-title,
+.resource-body small, .tools-dropdown-number {
+  color: #DC514B !important;
+}
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .eyebrow-platform,
+html[data-theme="dark"] .blog-kicker,
+html[data-theme="dark"] .resource-body small,
+html[data-theme="dark"] .tools-dropdown-number {
+  color: #FF8A7E !important;
+}
+a.text-link, .small-link, .resource-body button,
+.blog-quiet-link, .result a {
+  color: #C94742 !important;
+  text-decoration-color: currentColor;
+}
+html[data-theme="dark"] a.text-link,
+html[data-theme="dark"] .small-link,
+html[data-theme="dark"] .resource-body button,
+html[data-theme="dark"] .blog-quiet-link,
+html[data-theme="dark"] .result a {
+  color: #FF9287 !important;
+}
+
+/* Vivid but soft colour in feature tiles, chips and recommendation cards. */
+.feature-icon, .chat-avatar, .account-avatar {
+  background: linear-gradient(145deg, #FFE0D2 0%, #E7D8FF 100%) !important;
+  color: #B94B77 !important;
+}
+html[data-theme="dark"] .feature-icon,
+html[data-theme="dark"] .chat-avatar,
+html[data-theme="dark"] .account-avatar {
+  background: linear-gradient(145deg, #563044 0%, #3A2C5A 100%) !important;
+  color: #FFAA9C !important;
+}
+.tool-choice:hover, .feature:hover, .resource:hover,
+.blog-form-card:focus-within, .blog-stories:focus-within {
+  border-color: rgba(240, 100, 91, .65) !important;
+}
+html[data-theme="dark"] .tool-choice:hover,
+html[data-theme="dark"] .feature:hover,
+html[data-theme="dark"] .resource:hover {
+  border-color: rgba(255, 120, 109, .72) !important;
+  box-shadow: 0 16px 34px rgba(0,0,0,.28), 0 0 0 1px rgba(255,120,109,.08);
+}
+
+/* Give large colour bands more depth without overpowering text. */
+.values, .quote-band {
+  background: linear-gradient(115deg, #FFE6D9 0%, #F8DDF0 52%, #E8E0FF 100%) !important;
+}
+html[data-theme="dark"] .values,
+html[data-theme="dark"] .quote-band {
+  background: linear-gradient(115deg, #3B2434 0%, #30223C 54%, #25253D 100%) !important;
+}
+.blog-section, .checkin-section, .chat-section {
+  background: linear-gradient(135deg, rgba(255, 235, 225, .72), rgba(237, 229, 255, .56)) !important;
+}
+html[data-theme="dark"] .blog-section,
+html[data-theme="dark"] .checkin-section,
+html[data-theme="dark"] .chat-section {
+  background: linear-gradient(135deg, #241B2B 0%, #2B1F31 52%, #202638 100%) !important;
+}
+.hero-note {
+  background: linear-gradient(145deg, #FFE0D2 0%, #F7D5E7 100%) !important;
+}
+html[data-theme="dark"] .hero-note {
+  background: linear-gradient(145deg, #4A2A3C 0%, #3B2B51 100%) !important;
+}
+
+/* Selected states and interactive controls are more visible. */
+.mood.selected, .topic.selected, .next-choice.selected,
+.choice-pill.selected, .weekday-circle.active, .tool-tab.active {
+  border-color: #E84E55 !important;
+  box-shadow: 0 0 0 2px rgba(240,100,91,.16) !important;
+}
+html[data-theme="dark"] .mood.selected,
+html[data-theme="dark"] .topic.selected,
+html[data-theme="dark"] .next-choice.selected,
+html[data-theme="dark"] .choice-pill.selected {
+  background: linear-gradient(135deg, #4A2B3D 0%, #392A4D 100%) !important;
+  border-color: #FF8278 !important;
+}
+input:focus, select:focus, textarea:focus,
+button:focus-visible, a:focus-visible {
+  outline-color: #E95754;
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] a:focus-visible {
+  outline-color: #FF8D82;
+}
+
+/* Bring charts to life with richer metric colours and saturated visual accents. */
+.mood-bar, .mood-horizontal-fill { filter: saturate(1.24); }
+.mood-graph-box {
+  border-color: rgba(191, 112, 142, .24);
+}
+html[data-theme="dark"] .mood-graph-box {
+  background: linear-gradient(145deg, #211824 0%, #1C1928 100%) !important;
+  border-color: #563B55 !important;
+}
+.mood-ring { filter: saturate(1.2); }
+.mood-rating-dot.filled { filter: saturate(1.25); }
+
+/* More vivid quiet-room atmosphere and soundscape selection. */
+.quiet-room {
+  background: linear-gradient(125deg, #F1E5FF 0%, #FFE6E0 48%, #DFF2ED 100%);
+}
+html[data-theme="dark"] .quiet-room {
+  background: linear-gradient(125deg, #28223D 0%, #432638 48%, #1E3437 100%) !important;
+}
+.soundscape-card[aria-pressed="true"],
+.soundscape-option.selected {
+  border-color: #E85A58 !important;
+  box-shadow: 0 0 0 2px rgba(232,90,88,.15), 0 10px 24px rgba(0,0,0,.08);
+}
+
+/* Saturate photography gently while retaining natural skin tones. */
+.hero-art .photo, .resource-image img,
+.resource-top, .blog-hero-art img {
+  filter: saturate(1.12) contrast(1.025);
+}
+.resource-image .resource-study-image,
+.resource-image .resource-rest-image {
+  filter: saturate(1.10) contrast(1.025);
+}
+
+/* Improve contrast around popup borders and close controls. */
+.checkin-modal-panel, .tools-panel, .admin-panel, .account-card {
+  border-color: rgba(190, 111, 145, .26);
+}
+html[data-theme="dark"] .checkin-modal-panel,
+html[data-theme="dark"] .tools-panel,
+html[data-theme="dark"] .admin-panel,
+html[data-theme="dark"] .account-card {
+  border-color: #57405A !important;
+}
+.nav .links a[aria-current="page"] {
+  color: #D84D4A;
+  text-decoration: underline;
+  text-decoration-color: rgba(216,77,74,.45);
+  text-underline-offset: 7px;
+}
+html[data-theme="dark"] .nav .links a[aria-current="page"] {
+  color: #FF8C81 !important;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+</style>
 </head>
 <body>
 <header class="top">

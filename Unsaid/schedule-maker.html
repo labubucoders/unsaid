@@ -612,6 +612,80 @@
 .showcase-section { margin-top: 24px !important; }
 
 </style>
+<style>
+
+/* Unsaid. saturated palette for the standalone Schedule Maker */
+:root {
+  --border-focus: #E6534D !important;
+  --coral: #F0645B !important;
+  --coral-hover: #D9433F !important;
+  --coral-tint: #FFE4DC !important;
+  --coral-border: #F4B7AC !important;
+  --badge-task-bg: #FFE3DD !important;
+  --badge-recovery-bg: #F8DDEA !important;
+  --badge-ease-bg: #D9F4E9 !important;
+  --badge-break-bg: #FFF0D1 !important;
+}
+body.theme-dark {
+  --bg: #151019 !important;
+  --card-bg: #261B2C !important;
+  --card-subtle: #302239 !important;
+  --border: #49364E !important;
+  --border-focus: #FF8278 !important;
+  --text: #F7F0FA !important;
+  --text-muted: #C5B6CC !important;
+  --text-light: #AA99B0 !important;
+  --coral: #FF786D !important;
+  --coral-hover: #FF9B8F !important;
+  --coral-tint: #48283A !important;
+  --coral-border: #754255 !important;
+  --badge-busy-bg: #263346 !important;
+  --badge-break-bg: #46351D !important;
+  --badge-task-bg: #492832 !important;
+  --badge-recovery-bg: #4A2638 !important;
+  --badge-ease-bg: #21463D !important;
+}
+body.theme-light .site-nav {
+  background: linear-gradient(90deg, #FFFAF6, #FFF0E8 55%, #F1E9FF) !important;
+}
+body.theme-dark .site-nav {
+  background: linear-gradient(90deg, #1B1421, #2C1D2F 55%, #20283A) !important;
+}
+body .btn, body button.primary, body .schedule-export-button.primary {
+  background: linear-gradient(135deg, #F36F63 0%, #E84F50 100%) !important;
+  border-color: #E6534D !important;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(224,76,72,.2);
+}
+body.theme-dark .btn, body.theme-dark button.primary, body.theme-dark .schedule-export-button.primary {
+  background: linear-gradient(135deg, #FF8074 0%, #E84E58 100%) !important;
+  border-color: #F06A65 !important;
+  color: #fff !important;
+}
+body .tool-card, body .schedule-editor, body .schedule-day {
+  border-color: rgba(190,111,145,.28);
+}
+body.theme-dark .tool-card, body.theme-dark .schedule-editor, body.theme-dark .schedule-day {
+  border-color: #563E59;
+}
+body .weekday-circle.active {
+  background: #E6534D !important;
+  border-color: #E6534D !important;
+  color: #fff !important;
+}
+body.theme-dark .weekday-circle.active {
+  background: #FF786D !important;
+  border-color: #FF786D !important;
+  color: #24131C !important;
+}
+body.theme-light .recovery-settings {
+  background: linear-gradient(110deg, #FFF4EB, #F8E9FF) !important;
+}
+body.theme-dark .recovery-settings {
+  background: linear-gradient(110deg, #422637, #30243F) !important;
+}
+
+</style>
 </head>
 <body class="theme-light">
 

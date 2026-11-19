@@ -81,3 +81,11 @@ Resources image update:
   card in resources.html.
 - The card uses a responsive cover crop and descriptive alt text.
 - The existing breathing image and local study-desk image are preserved.
+
+Visual saturation refresh:
+- Updated the eight HTML pages with a more saturated coral primary accent,
+  richer violet and teal secondary accents, stronger gradients, and clearer
+  hover/selected states.
+- Added complementary light and dark theme values.
+- Preserved existing page layouts, content, navigation, AI planning placeholders,
+  Mood Tracker features, local resource images and other functionality.

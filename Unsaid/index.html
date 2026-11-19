@@ -963,6 +963,317 @@ html[data-theme="dark"] #closeCheckin:focus-visible {
 }
 
 </style>
+<style>
+
+/* =========================================================
+   UNSAID. SATURATED VISUAL REFRESH
+   Richer accents, stronger contrast and more vivid states.
+   Layout and content intentionally remain unchanged.
+   ========================================================= */
+:root {
+  --ink: #261F2B !important;
+  --muted: #685D6C !important;
+  --coral: #F0645B !important;
+  --coral-dark: #CF443F !important;
+  --peach: #FFE0D2 !important;
+  --cream: #FFFAF6 !important;
+  --lav: #E8DCFF !important;
+  --purple: #7547C8 !important;
+  --line: #EBDAD9 !important;
+  --white: #FFFFFF !important;
+  --teal: #268E9C;
+  --teal-bright: #2CA8B4;
+  --mint: #D8F4E9;
+  --gold: #E6A92F;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #F7F0FA !important;
+  --muted: #C5B6CC !important;
+  --coral: #FF786D !important;
+  --coral-dark: #FFA198 !important;
+  --peach: #48283A !important;
+  --cream: #151019 !important;
+  --lav: #3A2B50 !important;
+  --purple: #C39BFF !important;
+  --line: #49364E !important;
+  --white: #261B2C !important;
+  --teal: #63D2D7;
+  --teal-bright: #6AE2E1;
+  --mint: #22483F;
+  --gold: #F2C15A;
+}
+
+/* Brighter primary actions, with a restrained dimensional finish. */
+.btn, .nav-btn, .auth-submit, .schedule-generate,
+.blog-form-card button[type="submit"], .form-actions .btn:not(.secondary) {
+  background: linear-gradient(135deg, #F36F63 0%, #E84F50 100%) !important;
+  border-color: #E6534D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 7px 18px rgba(224, 76, 72, .20);
+}
+.btn:hover, .nav-btn:hover, .auth-submit:hover,
+.schedule-generate:hover, .blog-form-card button[type="submit"]:hover {
+  background: linear-gradient(135deg, #F98272 0%, #D94143 100%) !important;
+  box-shadow: 0 10px 24px rgba(224, 76, 72, .28);
+}
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .nav-btn,
+html[data-theme="dark"] .auth-submit,
+html[data-theme="dark"] .schedule-generate {
+  background: linear-gradient(135deg, #FF8074 0%, #E84E58 100%) !important;
+  border-color: #F06A65 !important;
+  color: #FFFFFF !important;
+}
+
+/* Stronger accent hierarchy. */
+.eyebrow, .eyebrow-platform, .blog-kicker,
+.mood-graph-heading .metric-title,
+.resource-body small, .tools-dropdown-number {
+  color: #DC514B !important;
+}
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .eyebrow-platform,
+html[data-theme="dark"] .blog-kicker,
+html[data-theme="dark"] .resource-body small,
+html[data-theme="dark"] .tools-dropdown-number {
+  color: #FF8A7E !important;
+}
+a.text-link, .small-link, .resource-body button,
+.blog-quiet-link, .result a {
+  color: #C94742 !important;
+  text-decoration-color: currentColor;
+}
+html[data-theme="dark"] a.text-link,
+html[data-theme="dark"] .small-link,
+html[data-theme="dark"] .resource-body button,
+html[data-theme="dark"] .blog-quiet-link,
+html[data-theme="dark"] .result a {
+  color: #FF9287 !important;
+}
+
+/* Vivid but soft colour in feature tiles, chips and recommendation cards. */
+.feature-icon, .chat-avatar, .account-avatar {
+  background: linear-gradient(145deg, #FFE0D2 0%, #E7D8FF 100%) !important;
+  color: #B94B77 !important;
+}
+html[data-theme="dark"] .feature-icon,
+html[data-theme="dark"] .chat-avatar,
+html[data-theme="dark"] .account-avatar {
+  background: linear-gradient(145deg, #563044 0%, #3A2C5A 100%) !important;
+  color: #FFAA9C !important;
+}
+.tool-choice:hover, .feature:hover, .resource:hover,
+.blog-form-card:focus-within, .blog-stories:focus-within {
+  border-color: rgba(240, 100, 91, .65) !important;
+}
+html[data-theme="dark"] .tool-choice:hover,
+html[data-theme="dark"] .feature:hover,
+html[data-theme="dark"] .resource:hover {
+  border-color: rgba(255, 120, 109, .72) !important;
+  box-shadow: 0 16px 34px rgba(0,0,0,.28), 0 0 0 1px rgba(255,120,109,.08);
+}
+
+/* Give large colour bands more depth without overpowering text. */
+.values, .quote-band {
+  background: linear-gradient(115deg, #FFE6D9 0%, #F8DDF0 52%, #E8E0FF 100%) !important;
+}
+html[data-theme="dark"] .values,
+html[data-theme="dark"] .quote-band {
+  background: linear-gradient(115deg, #3B2434 0%, #30223C 54%, #25253D 100%) !important;
+}
+.blog-section, .checkin-section, .chat-section {
+  background: linear-gradient(135deg, rgba(255, 235, 225, .72), rgba(237, 229, 255, .56)) !important;
+}
+html[data-theme="dark"] .blog-section,
+html[data-theme="dark"] .checkin-section,
+html[data-theme="dark"] .chat-section {
+  background: linear-gradient(135deg, #241B2B 0%, #2B1F31 52%, #202638 100%) !important;
+}
+.hero-note {
+  background: linear-gradient(145deg, #FFE0D2 0%, #F7D5E7 100%) !important;
+}
+html[data-theme="dark"] .hero-note {
+  background: linear-gradient(145deg, #4A2A3C 0%, #3B2B51 100%) !important;
+}
+
+/* Selected states and interactive controls are more visible. */
+.mood.selected, .topic.selected, .next-choice.selected,
+.choice-pill.selected, .weekday-circle.active, .tool-tab.active {
+  border-color: #E84E55 !important;
+  box-shadow: 0 0 0 2px rgba(240,100,91,.16) !important;
+}
+html[data-theme="dark"] .mood.selected,
+html[data-theme="dark"] .topic.selected,
+html[data-theme="dark"] .next-choice.selected,
+html[data-theme="dark"] .choice-pill.selected {
+  background: linear-gradient(135deg, #4A2B3D 0%, #392A4D 100%) !important;
+  border-color: #FF8278 !important;
+}
+input:focus, select:focus, textarea:focus,
+button:focus-visible, a:focus-visible {
+  outline-color: #E95754;
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] a:focus-visible {
+  outline-color: #FF8D82;
+}
+
+/* Bring charts to life with richer metric colours and saturated visual accents. */
+.mood-bar, .mood-horizontal-fill { filter: saturate(1.24); }
+.mood-graph-box {
+  border-color: rgba(191, 112, 142, .24);
+}
+html[data-theme="dark"] .mood-graph-box {
+  background: linear-gradient(145deg, #211824 0%, #1C1928 100%) !important;
+  border-color: #563B55 !important;
+}
+.mood-ring { filter: saturate(1.2); }
+.mood-rating-dot.filled { filter: saturate(1.25); }
+
+/* More vivid quiet-room atmosphere and soundscape selection. */
+.quiet-room {
+  background: linear-gradient(125deg, #F1E5FF 0%, #FFE6E0 48%, #DFF2ED 100%);
+}
+html[data-theme="dark"] .quiet-room {
+  background: linear-gradient(125deg, #28223D 0%, #432638 48%, #1E3437 100%) !important;
+}
+.soundscape-card[aria-pressed="true"],
+.soundscape-option.selected {
+  border-color: #E85A58 !important;
+  box-shadow: 0 0 0 2px rgba(232,90,88,.15), 0 10px 24px rgba(0,0,0,.08);
+}
+
+/* Saturate photography gently while retaining natural skin tones. */
+.hero-art .photo, .resource-image img,
+.resource-top, .blog-hero-art img {
+  filter: saturate(1.12) contrast(1.025);
+}
+.resource-image .resource-study-image,
+.resource-image .resource-rest-image {
+  filter: saturate(1.10) contrast(1.025);
+}
+
+/* Improve contrast around popup borders and close controls. */
+.checkin-modal-panel, .tools-panel, .admin-panel, .account-card {
+  border-color: rgba(190, 111, 145, .26);
+}
+html[data-theme="dark"] .checkin-modal-panel,
+html[data-theme="dark"] .tools-panel,
+html[data-theme="dark"] .admin-panel,
+html[data-theme="dark"] .account-card {
+  border-color: #57405A !important;
+}
+.nav .links a[aria-current="page"] {
+  color: #D84D4A;
+  text-decoration: underline;
+  text-decoration-color: rgba(216,77,74,.45);
+  text-underline-offset: 7px;
+}
+html[data-theme="dark"] .nav .links a[aria-current="page"] {
+  color: #FF8C81 !important;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* ===== Homepage hero — full-width photo hero with slide-in motion (scoped to #home > .hero-amaha) ===== */
+#home > .hero.hero-amaha{
+  position:relative;width:100%;max-width:none;margin:0 0 64px;padding:0 !important;
+  min-height:clamp(560px,82vh,720px);display:flex;align-items:center;
+  background:#1d1117;color:#fff;
+}
+#home > .hero.hero-amaha .hero-art{
+  position:absolute;top:0;right:0;bottom:0;left:30%;width:auto;min-height:0;margin:0;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;overflow:hidden;
+}
+#home > .hero.hero-amaha .hero-art .photo{min-height:0;border-radius:0;animation:uHeroInRight .95s cubic-bezier(.22,1,.36,1) both}
+#home > .hero.hero-amaha .hero-art .photo.one{animation-delay:.10s}
+#home > .hero.hero-amaha .hero-art .photo.two{animation-delay:.22s}
+#home > .hero.hero-amaha .hero-art .photo.three{animation-delay:.34s}
+#home > .hero.hero-amaha .hero-art .photo.four{animation-delay:.46s}
+#home > .hero.hero-amaha .hero-note{z-index:2;width:min(240px,46%);border-radius:4px;animation:uHeroNoteIn .95s .75s cubic-bezier(.22,1,.36,1) both}
+#home > .hero.hero-amaha .hero-note strong{color:#24212a}
+.hero-amaha-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#1d1117 0%,#1d1117 33%,rgba(29,17,23,.86) 44%,rgba(29,17,23,.35) 66%,rgba(29,17,23,.12) 100%);
+}
+.hero-amaha-inner{position:relative;z-index:3;padding:96px 0 140px}
+#home > .hero.hero-amaha .hero-copy{width:auto;max-width:none;margin:0;display:block;text-align:left}
+#home > .hero.hero-amaha .hero-copy > *{animation:uHeroInLeft .9s cubic-bezier(.22,1,.36,1) both}
+#home > .hero.hero-amaha .hero-copy > :nth-child(1){animation-delay:.05s}
+#home > .hero.hero-amaha .hero-copy > :nth-child(2){animation-delay:.16s}
+#home > .hero.hero-amaha .hero-copy > :nth-child(3){animation-delay:.27s}
+#home > .hero.hero-amaha .hero-copy > :nth-child(4){animation-delay:.38s}
+#home > .hero.hero-amaha .hero-copy > :nth-child(5){animation-delay:.49s}
+#home > .hero.hero-amaha .eyebrow{color:#ffb9ad !important;text-align:left;margin-left:0}
+#home > .hero.hero-amaha h1{color:#fff;max-width:620px;font-size:clamp(2.3rem,4.4vw,3.9rem);letter-spacing:-.05em;text-align:left;margin-left:0}
+#home > .hero.hero-amaha h1 span{color:#ff9d8f}
+#home > .hero.hero-amaha .hero-copy p{color:rgba(255,255,255,.9);font-size:1.02rem;line-height:1.7;max-width:540px;text-align:left;margin-left:0}
+#home > .hero.hero-amaha .hero-actions{justify-content:flex-start;align-items:center;gap:22px;flex-wrap:wrap}
+#home > .hero.hero-amaha .btn{border-radius:999px;padding:14px 26px;text-transform:uppercase;letter-spacing:.09em;font-size:.76rem;margin:12px 0;box-shadow:0 10px 26px rgba(244,125,114,.38)}
+#home > .hero.hero-amaha .text-link{color:#fff !important;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+.hero-points{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.8rem;color:rgba(255,255,255,.92)}
+.hero-points li{display:flex;align-items:center;gap:9px}
+.hero-points li::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;flex:none}
+
+/* Overlapping stat card */
+.hero-amaha-stats{position:absolute;left:0;right:0;bottom:-48px;z-index:4;display:flex;justify-content:center;pointer-events:none}
+.hero-amaha-card{
+  pointer-events:auto;display:grid;grid-template-columns:repeat(3,1fr);
+  background:#fff;color:#24212a;border-radius:22px;box-shadow:0 22px 60px rgba(60,25,35,.24);
+  animation:uHeroInUp .95s .7s cubic-bezier(.22,1,.36,1) both;
+}
+.hero-stat{display:block;padding:28px 34px;transition:background .2s}
+.hero-stat + .hero-stat{border-left:1px solid #eadfe0}
+.hero-stat:hover{background:#fff4f0}
+.hero-stat:first-child{border-radius:22px 0 0 22px}.hero-stat:last-child{border-radius:0 22px 22px 0}
+.hero-stat strong{display:block;font:800 clamp(1.3rem,2.2vw,1.9rem) Manrope,sans-serif;letter-spacing:-.04em;color:#e8573f;margin-bottom:8px}
+.hero-stat span{display:block;font-size:.88rem;line-height:1.55;color:#5d5560}
+html[data-theme="dark"] .hero-amaha-card{background:#241B2B;color:#f5eef3;box-shadow:0 22px 60px rgba(0,0,0,.5)}
+html[data-theme="dark"] .hero-stat + .hero-stat{border-left-color:#3b2d42}
+html[data-theme="dark"] .hero-stat:hover{background:#2e2236}
+html[data-theme="dark"] .hero-stat strong{color:#ff8d7e}
+html[data-theme="dark"] .hero-stat span{color:#c9bdcb}
+
+/* Slide-in keyframes */
+@keyframes uHeroInLeft{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+@keyframes uHeroInRight{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes uHeroInUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+@keyframes uHeroNoteIn{from{opacity:0;transform:translate(calc(-50% + 70px),-50%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){
+  #home > .hero.hero-amaha .hero-copy > *,#home > .hero.hero-amaha .hero-art .photo,#home > .hero.hero-amaha .hero-note,.hero-amaha-card{animation:none}
+}
+
+/* Tablet / mobile */
+@media(max-width:900px){
+  #home > .hero.hero-amaha .hero-art{left:0}
+  .hero-amaha-shade{background:linear-gradient(180deg,rgba(29,17,23,.84) 0%,rgba(29,17,23,.72) 100%)}
+  #home > .hero.hero-amaha .hero-note{display:none}
+  .hero-amaha-inner{padding:72px 0 150px}
+}
+@media(max-width:800px){
+  #home > .hero.hero-amaha{display:block;margin-bottom:0;min-height:0}
+  .hero-amaha-inner{padding:56px 0 28px}
+  .hero-amaha-stats{position:relative;bottom:auto;padding:0 0 34px}
+  .hero-amaha-card{grid-template-columns:1fr}
+  .hero-stat{padding:20px 24px}
+  .hero-stat + .hero-stat{border-left:0;border-top:1px solid #eadfe0}
+  html[data-theme="dark"] .hero-stat + .hero-stat{border-top-color:#3b2d42}
+  .hero-stat:first-child{border-radius:22px 22px 0 0}.hero-stat:last-child{border-radius:0 0 22px 22px}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1005,18 +1316,26 @@ html[data-theme="dark"] #closeCheckin:focus-visible {
 </div>
 </header>
 <main id="home">
-<section class="hero wrap">
-<div class="hero-grid">
+<section class="hero hero-amaha" aria-label="Welcome to unsaid.">
+<div aria-label="Supportive community photographs" class="hero-art">
+<div class="photo one"></div><div class="photo two"></div><div class="photo three"></div><div class="photo four"></div>
+<div class="hero-note"><strong>You matter.</strong><p>Your feelings deserve care, and asking for support is a valid next step.</p></div>
+</div>
+<div class="hero-amaha-shade" aria-hidden="true"></div>
+<div class="wrap hero-amaha-inner">
 <div class="hero-copy">
 <div class="eyebrow">A STUDENT WELLBEING &amp; SUPPORT PLATFORM</div>
 <h1>You are not alone.<br/><span>It's okay to pause.</span></h1>
 <p>When academics, responsibilities and everyday life feel like a lot, knowing where to start can be difficult. unsaid. helps you check in with yourself and find a next step that feels right.</p>
 <div class="hero-actions"><a class="btn" href="mood-tracker.html">Mood tracker <b>→</b></a><a class="text-link" href="unsaid.html">Explore Unsaid.</a></div>
-<div class="trust-note"><b>♡</b> No labels. No diagnosis. Just a clearer path to support.</div>
+<ul class="hero-points" aria-label="What to expect"><li>No labels.</li><li>No diagnosis.</li><li>Just a clearer path to support.</li></ul>
 </div>
-<div aria-label="Supportive community photographs" class="hero-art">
-<div class="photo one"></div><div class="photo two"></div><div class="photo three"></div><div class="photo four"></div>
-<div class="hero-note"><strong>You matter.</strong><p>Your feelings deserve care, and asking for support is a valid next step.</p></div>
+</div>
+<div class="hero-amaha-stats">
+<div class="hero-amaha-card wrap">
+<a class="hero-stat" href="wellbeing-checkin.html"><strong>Check in</strong><span>Take a guided moment to notice how you're feeling.</span></a>
+<a class="hero-stat" href="mood-tracker.html"><strong>Understand</strong><span>Track mood, sleep and hydration and spot your patterns.</span></a>
+<a class="hero-stat" href="#support"><strong>Find your next step</strong><span>Explore support options and resources in one place.</span></a>
 </div>
 </div>
 </section>
