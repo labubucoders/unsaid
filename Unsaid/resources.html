@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(() => {
+  let theme = null;
+  try {
+    const requested = new URLSearchParams(window.location.search).get("theme");
+    if (requested === "dark" || requested === "light") theme = requested;
+    else theme = localStorage.getItem("unsaid-theme") === "dark" ? "dark" : "light";
+  } catch (error) {
+    theme = "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme || "light");
+  window.addEventListener("message", event => {
+    const data = event.data;
+    if (!data || data.type !== "unsaid-theme-sync" ||
+        (data.theme !== "dark" && data.theme !== "light")) return;
+    document.documentElement.setAttribute("data-theme", data.theme);
+    document.documentElement.style.colorScheme = data.theme;
+    try { localStorage.setItem("unsaid-theme", data.theme); } catch (error) {}
+  });
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Resources — unsaid. student wellbeing and support navigation.">
+<title>Resources | unsaid.</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#24212a;--muted:#6f6872;--coral:#f47d72;--coral-dark:#d9665e;--peach:#ffe8dc;--cream:#fffaf6;--lav:#eee8fa;--purple:#7653a6;--line:#eee5df;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.top{position:sticky;top:0;z-index:20;background:#fffdfbf0;backdrop-filter:blur(14px);border-bottom:1px solid #f2eae5}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:0;font-family:Didot,"Bodoni 72","Times New Roman",serif;font-size:2.35rem;font-weight:400;line-height:1;letter-spacing:-.055em;color:#111}.brand-mark{display:none}.links{display:flex;gap:27px;align-items:center;color:#625c65;font-size:.84rem}.links a:hover{color:var(--coral-dark)}.nav-btn,.btn{border:0;border-radius:8px;padding:13px 19px;background:var(--coral);color:white;font-weight:700;font-size:.84rem;display:inline-flex;align-items:center;gap:12px;transition:.2s}.nav-btn:hover,.btn:hover{background:var(--coral-dark);transform:translateY(-1px)}.menu{display:none;background:none;border:0;font-size:1.5rem}.hero{padding:54px 0 68px}.hero h1{font:800 clamp(2.7rem,5vw,4.8rem)/1.04 Manrope,sans-serif;letter-spacing:-.065em;margin:18px 0 20px;max-width:660px}.hero h1 span{color:var(--coral)}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:800;color:var(--coral-dark)}.hero-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:42px;align-items:center}.hero-copy p{font-size:1.04rem;line-height:1.85;color:var(--muted);max-width:560px}.hero-actions{display:flex;align-items:center;gap:22px;margin-top:27px}.text-link{font-weight:700;font-size:.84rem;color:#63566c}.trust-note{margin-top:27px;font-size:.76rem;color:#8c838d}.trust-note b{color:var(--purple)}.hero-art{min-height:455px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;position:relative}.photo{border-radius:4px;background-size:cover;background-position:center;min-height:210px}.photo.one{background-image:linear-gradient(0deg,#21131c33,#21131c00),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85')}.photo.two{background-image:url('https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=900&q=85')}.photo.three{background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85')}.photo.four{background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85')}.hero-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:205px;background:var(--peach);padding:20px 18px;box-shadow:0 12px 35px #5e332322;text-align:center}.hero-note strong{font:800 1.35rem Manrope}.hero-note p{font-size:.76rem;line-height:1.55;margin:8px 0 0;color:#8e5b56}.values{background:var(--peach);padding:46px 0}.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.value h3{font:700 1.25rem Manrope;margin:0 0 10px;color:#c85e57}.value p{margin:0;color:#946d68;font-size:.87rem;line-height:1.75}.section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:35px}.section-head h2{font:800 clamp(2rem,3.8vw,3.15rem)/1.1 Manrope;letter-spacing:-.055em;margin:10px 0 0}.section-head h2 span{color:var(--coral)}.section-head>p{max-width:430px;color:var(--muted);line-height:1.8;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{background:white;border:1px solid var(--line);padding:26px;border-radius:5px;min-height:230px;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:0 16px 35px #422d1710}.feature-icon{width:46px;height:46px;background:var(--peach);color:var(--coral-dark);border-radius:50%;display:grid;place-items:center;font-size:1.3rem}.feature h3{font:700 1.12rem Manrope;margin:20px 0 9px}.feature p{font-size:.85rem;line-height:1.75;color:var(--muted);margin:0}.checkin-section{background:#f7f1ed}.checkin-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;align-items:start}.checkin-intro p{color:var(--muted);line-height:1.85}.note-box{margin-top:24px;padding:17px;background:#fff;border-left:3px solid var(--coral);font-size:.78rem;line-height:1.65;color:#786d73}.check-card{background:#fff;border:1px solid #eee1dc;padding:30px;border-radius:8px;box-shadow:0 15px 45px #5d33200b}.progress-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--coral-dark);font-weight:800;letter-spacing:.1em}.progress{height:5px;background:#f3e9e5;border-radius:9px;margin:12px 0 27px;overflow:hidden}.progress i{display:block;height:100%;width:33%;background:var(--coral);transition:.3s}.check-card h3{font:700 1.45rem Manrope;margin:0 0 6px}.sub{font-size:.83rem;color:var(--muted);margin:0 0 20px}.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mood{background:#fffaf8;border:1px solid #eee2dd;border-radius:6px;padding:14px 7px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px}.mood span{font-size:1.6rem}.mood b{font-size:.74rem}.mood.selected,.topic.selected,.next-choice.selected{border-color:var(--coral);background:#fff0eb;box-shadow:0 0 0 1px #f47d7240}.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.topic,.next-choice{background:#fffaf8;border:1px solid #eee2dd;border-radius:6px;padding:13px;text-align:left;color:#49434a;font-size:.82rem}.topic.selected:before{content:"✓ ";color:var(--coral-dark);font-weight:800}.next-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-choice b,.next-choice small{display:block}.next-choice small{color:var(--muted);margin-top:5px;font-size:.7rem}.form-actions{display:flex;justify-content:space-between;align-items:center;margin-top:25px;gap:10px}.btn.secondary{background:white;color:#62566a;border:1px solid #e8dcd7}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.result{margin-top:20px;padding:20px;background:#fff2ed;border:1px solid #f1d3ca;border-radius:6px}.result h4{font:700 1.2rem Manrope;margin:0 0 8px}.result p{font-size:.84rem;line-height:1.7;color:#6d5e61}.result a{color:#b64f49;text-decoration:underline;font-weight:700;font-size:.82rem}.support{background:white}.support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.support-card{padding:26px;border:1px solid var(--line);background:#fffaf7}.support-card.urgent{background:#fff0e9;border-color:#f4c9bc}.support-card h3{font:700 1.2rem Manrope;margin:10px 0}.support-card p{font-size:.85rem;color:var(--muted);line-height:1.75}.number{font:800 2.1rem Manrope;color:var(--coral-dark);margin:12px 0}.small-link{font-size:.8rem;font-weight:700;color:#9b5550;text-decoration:underline}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource{border-radius:5px;overflow:hidden;background:#fff;border:1px solid var(--line)}.resource-top{height:145px;background:linear-gradient(135deg,#f9c6b5,#f7e5d9);display:grid;place-items:center;color:#b85e58;font-size:3rem}.resource:nth-child(2) .resource-top{background:linear-gradient(135deg,#e8dff6,#cfc0e7);color:#775b9a}.resource:nth-child(3) .resource-top{background:linear-gradient(135deg,#f6e7bd,#f4d6a0);color:#a77935}.resource-body{padding:22px}.resource-body small{font-size:.66rem;color:var(--coral-dark);font-weight:800;letter-spacing:.12em}.resource-body h3{font:700 1.1rem Manrope;margin:9px 0}.resource-body p{font-size:.82rem;color:var(--muted);line-height:1.7}.resource-body button{border:0;background:none;padding:0;color:#a34e48;font-weight:700;font-size:.8rem}.quote-band{background:#fbe4d9;padding:55px 0}.quote-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.quote-inner h2{font:800 2.5rem/1.1 Manrope;letter-spacing:-.05em;margin:8px 0}.quote-inner p{line-height:1.8;color:#8d6762}.quote-cards{display:grid;gap:10px}.quote{background:#fff9f5;padding:17px 20px;border-left:3px solid var(--coral);font-size:.9rem;color:#62565b}.chat-section{background:#f7f3ef}.chat-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.chat-layout p{color:var(--muted);line-height:1.8}.chatbox{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 15px 40px #5733220d}.chat-head{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.chat-avatar{width:37px;height:37px;border-radius:50%;background:var(--lav);color:var(--purple);display:grid;place-items:center}.chat-head b,.chat-head small{display:block}.chat-head small{font-size:.68rem;color:var(--muted)}.chat-log{height:210px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px}.bubble{padding:11px 13px;border-radius:10px;max-width:88%;font-size:.8rem;line-height:1.6;white-space:pre-wrap}.bubble.bot{background:#f4eff8;align-self:flex-start}.bubble.user{background:#f47d72;color:white;align-self:flex-end}.chat-form{display:flex;margin:0 14px 10px;border:1px solid #e9dfdb;border-radius:7px;overflow:hidden}.chat-form input{flex:1;min-width:0;border:0;padding:13px;outline:0}.chat-form button{width:46px;border:0;background:var(--coral);color:white;font-size:1.2rem}.chat-disclaimer{text-align:center;font-size:.65rem;color:#958a91;padding:0 12px 13px}.footer{background:#29232d;color:#fff;padding:37px 0}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer .brand{color:#fff}.footer p,.footer small{color:#c2b8c1;font-size:.75rem}.footer-links{display:flex;gap:18px;font-size:.76rem;color:#e4dce4}.footer small{display:block;margin-top:20px}.hidden{display:none!important}
+@media(max-width:850px){.links{gap:13px;font-size:.75rem}.hero-grid{gap:22px}.checkin-layout{gap:25px}.section-head{align-items:start;flex-direction:column}.chat-layout{gap:25px}}
+@media(max-width:650px){.wrap{width:min(100% - 30px,540px)}.nav{height:68px}.menu{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:20px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.nav-btn{padding:10px 12px;font-size:.75rem}.hero{padding:38px 0 48px}.hero-grid,.checkin-layout,.quote-inner,.chat-layout{grid-template-columns:1fr}.hero-art{min-height:390px}.values-grid,.feature-grid,.resource-grid{grid-template-columns:1fr}.values-grid{gap:22px}.section{padding:65px 0}.support-grid{grid-template-columns:1fr}.moods{grid-template-columns:repeat(2,1fr)}.check-card{padding:20px}.topic-list,.next-list{grid-template-columns:1fr}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+
+.page-intro{padding:48px 0 10px;text-align:center;max-width:920px;margin-left:auto;margin-right:auto}
+.page-intro h1{font:800 clamp(2.4rem,4.5vw,3.8rem)/1.06 Manrope,sans-serif;letter-spacing:-.06em;margin:12px 0}
+.page-intro h1 span{color:var(--coral)}
+.page-intro p{max-width:760px;color:var(--muted);line-height:1.8;margin:0 auto}.page-intro .page-linkbar{justify-content:center}
+.page-linkbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+.page-linkbar a{font-size:.8rem;font-weight:700;color:var(--coral-dark);text-decoration:underline}
+.page-bottom{padding:0 0 65px}
+/* unsaid wordmark */
+@media(max-width:600px){.brand{font-size:2rem}}
+
+/* Header wordmark lockup and its quiet supporting line */
+.brand-lockup{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px;
+  flex:0 0 auto;
+  text-decoration:none;
+}
+.brand-lockup .brand{
+  display:block;
+  margin:0;
+  font-family:Didot,"Bodoni 72","Times New Roman",serif;
+  font-size:2.35rem;
+  font-weight:400;
+  line-height:.88;
+  letter-spacing:-.055em;
+  color:#111;
+  text-decoration:none;
+}
+.brand-tagline{
+  display:block;
+  margin:0;
+  color:#29252a;
+  font-family:"DM Sans",Arial,sans-serif;
+  font-size:.48rem;
+  font-weight:400;
+  line-height:1.35;
+  letter-spacing:.105em;
+  white-space:nowrap;
+  text-transform:lowercase;
+}
+@media(max-width:600px){
+  .brand-lockup{gap:4px}
+  .brand-lockup .brand{font-size:2rem}
+  .brand-tagline{font-size:.40rem;letter-spacing:.075em}
+}
+
+
+/* Popup mode: keep only the unsaid. wordmark, centred in the header. */
+.top .nav{justify-content:center!important;position:relative}
+.top .menu,.top .links,.top .nav-btn{display:none!important}
+.top .brand-lockup{margin:0 auto!important;display:flex;justify-content:center;align-items:center}
+.top .brand-tagline{display:none!important}
+.top .brand{font-size:2.15rem!important}
+
+
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.video-frame{aspect-ratio:16/9;background:#211f25}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-copy{padding:20px 22px 22px}
+.video-copy small{font-size:.67rem;letter-spacing:.13em;font-weight:800;color:var(--coral-dark)}
+.video-copy h3{font:700 1.15rem Manrope;margin:9px 0}
+.video-copy p{font-size:.88rem;line-height:1.7;color:var(--muted);margin:0 0 13px}
+.video-copy a{font-size:.82rem;font-weight:700;color:var(--coral-dark);text-decoration:underline;text-underline-offset:3px}
+.video-note{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:22px}
+@media(max-width:760px){.video-grid{grid-template-columns:1fr}}
+
+
+/* Mobile header alignment: menu left, unsaid. wordmark centred, CTA right. */
+@media(max-width:650px){
+  .nav{position:relative;justify-content:center;gap:0}
+  .menu{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:4;padding:8px 10px 8px 0}
+  .brand-lockup{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);align-items:center;z-index:3;white-space:nowrap}
+  .brand-lockup .brand{font-size:2rem}
+  .brand-tagline{font-size:.39rem;letter-spacing:.065em}
+  .nav-btn{margin-left:auto;position:relative;z-index:4;padding:10px 11px;font-size:.72rem;white-space:nowrap}
+  .links{top:68px}
+}
+
+
+/* Reliable YouTube launch cards: avoid embedded-player Error 153 on local files. */
+.video-thumb{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#29242e,#544157);overflow:hidden}
+.video-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.video-play{position:absolute;inset:auto 16px 15px 16px;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;border-radius:7px;background:#fff;color:#211d24;font-size:.83rem;font-weight:800;box-shadow:0 4px 18px #0003}
+.video-play b{color:#e62117;font-size:1.1rem}
+.video-thumb:hover .video-play{transform:translateY(-2px);box-shadow:0 7px 22px #0004}
+
+
+/* Persistent light/dark appearance */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#f2edf3;--muted:#b7aebb;--coral:#f47d72;--coral-dark:#ff9388;
+  --peach:#2b202a;--cream:#151219;--lav:#2a2231;--purple:#c3a5e8;--line:#382f3c;--white:#211a26;
+}
+html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
+html[data-theme="dark"] .top{background:#1b1620f2;border-color:#352a38}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .brand-lockup .brand{color:#f7f1f7}
+html[data-theme="dark"] .brand-tagline{color:#d0c5d2}
+html[data-theme="dark"] .links{color:#d7cfd9}
+html[data-theme="dark"] .links a,html[data-theme="dark"] .nav-text-button{color:#d7cfd9}
+html[data-theme="dark"] .links a:hover,html[data-theme="dark"] .nav-text-button:hover{color:var(--coral)}
+html[data-theme="dark"] .values,html[data-theme="dark"] .quote-band,html[data-theme="dark"] .blog-section,
+html[data-theme="dark"] .chat-section,html[data-theme="dark"] .checkin-section{background:#241d27!important}
+html[data-theme="dark"] .feature,html[data-theme="dark"] .note-box,html[data-theme="dark"] .check-card,
+html[data-theme="dark"] .resource,html[data-theme="dark"] .quote,html[data-theme="dark"] .chatbox,
+html[data-theme="dark"] .blog-form-card,html[data-theme="dark"] .blog-stories,html[data-theme="dark"] .checkin-modal-panel,
+html[data-theme="dark"] .tools-panel,html[data-theme="dark"] .admin-panel,html[data-theme="dark"] .account-card,
+html[data-theme="dark"] .mood-tracker-card,html[data-theme="dark"] .mood-history-card,html[data-theme="dark"] .quiet-panel,
+html[data-theme="dark"] .support,html[data-theme="dark"] .pending-card,html[data-theme="dark"] .schedule-day,
+html[data-theme="dark"] .focus-card{background:#211a26!important;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .hero-note,html[data-theme="dark"] .feature-icon,html[data-theme="dark"] .support-card,
+html[data-theme="dark"] .blog-safety,html[data-theme="dark"] .result,html[data-theme="dark"] .tool-choice,
+html[data-theme="dark"] .mood-graph-box,html[data-theme="dark"] .mood-history,
+html[data-theme="dark"] .recovery-settings,html[data-theme="dark"] .start-buffer-setting,
+html[data-theme="dark"] .safety-followup,html[data-theme="dark"] .support-prompt{
+  background:#2b222e!important;color:var(--ink);border-color:var(--line)
+}
+html[data-theme="dark"] .popup-brandbar{background:#1b1620!important;border-color:var(--line)}
+html[data-theme="dark"] .tools-dropdown{background:#211a26;border-color:#443849;box-shadow:0 18px 48px #0008}
+html[data-theme="dark"] .tools-dropdown-link{color:var(--ink);border-color:#382f3c}
+html[data-theme="dark"] .tools-dropdown-link:hover{background:#302535}
+html[data-theme="dark"] .tools-dropdown-link small{color:var(--muted)}
+html[data-theme="dark"] .tools-dropdown-number,html[data-theme="dark"] .tools-dropdown-arrow{color:var(--coral)}
+html[data-theme="dark"] .account-btn,html[data-theme="dark"] .theme-toggle{background:transparent;color:#eee5ef;border-color:transparent}
+html[data-theme="dark"] .account-btn:hover,html[data-theme="dark"] .theme-toggle:hover{color:var(--coral)}
+html[data-theme="dark"] .mood,html[data-theme="dark"] .topic,html[data-theme="dark"] .next-choice,
+html[data-theme="dark"] .choice-pill,html[data-theme="dark"] .social-btn,html[data-theme="dark"] .account-auth-form input,
+html[data-theme="dark"] .tools-content input,html[data-theme="dark"] .tools-content select,html[data-theme="dark"] .tools-content textarea,
+html[data-theme="dark"] .time-entry,html[data-theme="dark"] .schedule-settings input,
+html[data-theme="dark"] .time-period,html[data-theme="dark"] .time-format-select,html[data-theme="dark"] .quiet-select,
+html[data-theme="dark"] #moodNote,html[data-theme="dark"] .reflection-panel textarea,
+html[data-theme="dark"] .reply-form input,html[data-theme="dark"] .reply-form textarea{
+  background:#1a1520!important;color:var(--ink)!important;border-color:#443849!important
+}
+html[data-theme="dark"] .mood.selected,html[data-theme="dark"] .topic.selected,html[data-theme="dark"] .next-choice.selected,
+html[data-theme="dark"] .choice-pill.selected{background:#3a2935!important;border-color:var(--coral)!important}
+html[data-theme="dark"] .progress{background:#382f3a}
+html[data-theme="dark"] .quote-band h2,html[data-theme="dark"] .section h2,html[data-theme="dark"] .section h3,
+html[data-theme="dark"] .feature h3,html[data-theme="dark"] .resource h3,html[data-theme="dark"] .tools-content h2{color:var(--ink)}
+html[data-theme="dark"] .chat-avatar,html[data-theme="dark"] .bubble.bot{background:#302738;color:var(--ink)}
+html[data-theme="dark"] .footer{background:#211a25;color:#d4cbd7}
+html[data-theme="dark"] .schedule-item{border-color:#3a303f}
+html[data-theme="dark"] .schedule-item .schedule-label{color:var(--ink)}
+html[data-theme="dark"] .schedule-item .schedule-detail{color:var(--muted)}
+html[data-theme="dark"] .remove-row,html[data-theme="dark"] .reject-btn{background:#38252d;color:#ffaaa0}
+html[data-theme="dark"] .approve-btn{background:#24372e;color:#b7e1c4}
+html[data-theme="dark"] .tools-close,html[data-theme="dark"] .account-close{background:#2a2230;color:var(--ink);border-color:#443849}
+html[data-theme="dark"] .account-avatar{background:#382832;color:var(--coral)}
+html[data-theme="dark"] .mood-entry-chip{background:#382b36;color:#ded0d9}
+html[data-theme="dark"] .quiet-room{background:linear-gradient(125deg,#252333 0%,#342532 43%,#242b2d 100%)}
+html[data-theme="dark"] .quiet-content{background:#201a25d9;border-color:#514252}
+html[data-theme="dark"] .quiet-content h2,html[data-theme="dark"] .quiet-content h3{color:var(--ink)}
+html[data-theme="dark"] .quiet-prompt{color:#d0c5d1}
+html[data-theme="dark"] .quiet-button,html[data-theme="dark"] .quiet-control-button{background:#2b2230;color:var(--ink);border-color:#4a3b4e}
+html[data-theme="dark"] .nav-btn,html[data-theme="dark"] .btn{color:#fff}
+html[data-theme="dark"] .tools-modal,html[data-theme="dark"] .admin-modal,html[data-theme="dark"] .account-modal,
+html[data-theme="dark"] .checkin-modal{background:#342a3bba}
+html[data-theme="dark"] .checkin-modal-panel,html[data-theme="dark"] .checkin-modal-frame{background:#211a26}
+html[data-theme="dark"] .resource-body,html[data-theme="dark"] .resource-body p{color:var(--muted)}
+html[data-theme="dark"] .mood-entry{border-color:#382f3c}
+html[data-theme="dark"] .mood-entry p{color:var(--muted)}
+/* Header theme switch */
+.header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+.theme-toggle{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#5e5662;display:grid;place-items:center;padding:8px;cursor:pointer;transition:background .18s,color .18s}
+.theme-toggle:hover{background:#f5eee9;color:var(--coral-dark)}
+.theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-icon-sun{display:none}
+html[data-theme="dark"] .theme-icon-sun{display:block}
+html[data-theme="dark"] .theme-icon-moon{display:none}
+html[data-theme="dark"] .theme-toggle{color:#eee5ef}
+.theme-toggle:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+/* Tools dropdown styled for Unsaid, with a light floating card */
+.nav-tools{position:relative;display:flex;align-items:center}
+.tools-trigger{display:inline-flex;align-items:center;gap:7px}
+.tools-trigger svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;transition:transform .18s}
+.tools-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;top:calc(100% + 17px);right:-28px;width:min(330px,calc(100vw - 32px));padding:10px;background:#fffdfb;border:1px solid #eee4df;border-radius:12px;box-shadow:0 16px 42px #261b241c;z-index:1000}
+.tools-dropdown[hidden]{display:none!important}
+.tools-dropdown-link{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:11px;padding:14px 13px;border-radius:8px;color:var(--ink);transition:background .16s}
+.tools-dropdown-link+.tools-dropdown-link{border-top:1px solid #f0e8e3}
+.tools-dropdown-link:hover{background:#fff4ef}
+.tools-dropdown-number{font-size:.67rem;font-weight:800;letter-spacing:.1em;color:var(--coral-dark)}
+.tools-dropdown-copy{display:grid;gap:3px}
+.tools-dropdown-copy strong{font:700 .9rem Manrope,sans-serif;color:var(--ink)}
+.tools-dropdown-copy small{font-size:.72rem;line-height:1.45;color:var(--muted)}
+.tools-dropdown-arrow{font-size:1rem;color:var(--coral-dark)}
+@media(max-width:650px){
+ .header-actions{gap:5px}
+ .theme-toggle{width:34px;height:34px;padding:7px}
+ .tools-dropdown{position:static;width:100%;margin-top:8px;box-shadow:none}
+ .nav-tools{width:100%;display:block}
+ .nav-tools .tools-trigger{width:100%;justify-content:flex-start}
+}
+
+
+/* Global dark-theme form and control normalisation */
+html[data-theme="dark"] body,
+html[data-theme="dark"] main{background:#17131b;color:#f2edf3}
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .time-entry,
+html[data-theme="dark"] .time-period,
+html[data-theme="dark"] .time-format-select,
+html[data-theme="dark"] .schedule-settings input,
+html[data-theme="dark"] .schedule-settings select,
+html[data-theme="dark"] .schedule-edit-row input,
+html[data-theme="dark"] .schedule-edit-row select,
+html[data-theme="dark"] .account-auth-form input,
+html[data-theme="dark"] .tools-content input,
+html[data-theme="dark"] .tools-content select,
+html[data-theme="dark"] .tools-content textarea,
+html[data-theme="dark"] .reply-form input,
+html[data-theme="dark"] .reply-form textarea,
+html[data-theme="dark"] .chat-form input,
+html[data-theme="dark"] #moodNote,
+html[data-theme="dark"] .reflection-panel textarea{
+  background-color:#211a26!important;color:#f2edf3!important;border-color:#493d4d!important;
+  color-scheme:dark;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#a99eae!important;opacity:1}
+html[data-theme="dark"] fieldset,
+html[data-theme="dark"] .mood-fieldset,
+html[data-theme="dark"] .check-card,
+html[data-theme="dark"] .checkin-card,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .question,
+html[data-theme="dark"] .form-section,
+html[data-theme="dark"] .schedule-editor,
+html[data-theme="dark"] .schedule-settings,
+html[data-theme="dark"] .schedule-preview,
+html[data-theme="dark"] .resource-card,
+html[data-theme="dark"] .quiet-content,
+html[data-theme="dark"] .reflection-panel{
+  background-color:#211a26!important;color:#f2edf3!important;border-color:#493d4d!important;
+}
+html[data-theme="dark"] label,
+html[data-theme="dark"] legend,
+html[data-theme="dark"] .mood-tracker-label,
+html[data-theme="dark"] .mood-fieldset legend{color:#eee6f0!important}
+html[data-theme="dark"] option{background:#211a26;color:#f2edf3}
+html[data-theme="dark"] input[type="checkbox"],
+html[data-theme="dark"] input[type="radio"]{accent-color:#f47d72}
+html[data-theme="dark"] .tracker-mood,
+html[data-theme="dark"] .choice-pill,
+html[data-theme="dark"] .topic,
+html[data-theme="dark"] .next-choice,
+html[data-theme="dark"] .mood,
+html[data-theme="dark"] .tool-choice,
+html[data-theme="dark"] .social-btn{
+ background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important;
+}
+html[data-theme="dark"] .tracker-mood.selected,
+html[data-theme="dark"] .choice-pill.selected,
+html[data-theme="dark"] .mood.selected{background:#3a2935!important;border-color:#f47d72!important;color:#fff!important}
+html[data-theme="dark"] .mood-graph-box,
+html[data-theme="dark"] .mood-history,
+html[data-theme="dark"] .mood-entry,
+html[data-theme="dark"] .mood-history-card{background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important}
+html[data-theme="dark"] .mood-entry time,
+html[data-theme="dark"] .mood-entry p,
+html[data-theme="dark"] .mood-graph-heading span{color:#b9adbd!important}
+html[data-theme="dark"] .btn.secondary,
+html[data-theme="dark"] button.secondary{background:#302535!important;color:#f2edf3!important;border-color:#514454!important}
+html[data-theme="dark"] .progress{background:#493d4d!important}
+html[data-theme="dark"] .checkin-section,
+html[data-theme="dark"] .chat-section,
+html[data-theme="dark"] .support,
+html[data-theme="dark"] .mood-tracker-section,
+html[data-theme="dark"] .section{background:#17131b!important}
+html[data-theme="dark"] .support-card,
+html[data-theme="dark"] .note-box,
+html[data-theme="dark"] .result,
+html[data-theme="dark"] .chatbox,
+html[data-theme="dark"] .chat-form,
+html[data-theme="dark"] .resource,
+html[data-theme="dark"] .feature{background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important}
+
+
+/* Consistent dark-mode surfaces for every form control and popup on every page. */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] textarea, html[data-theme="dark"] select,
+html[data-theme="dark"] .choice-pill, html[data-theme="dark"] .quiet-button,
+html[data-theme="dark"] .quiet-prompt-button, html[data-theme="dark"] .soundscape-choice,
+html[data-theme="dark"] .mood-choice, html[data-theme="dark"] .resource-detail,
+html[data-theme="dark"] .result, html[data-theme="dark"] .note-box,
+html[data-theme="dark"] .checkin-option, html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .schedule-edit-row input,
+html[data-theme="dark"] .schedule-editor input,
+html[data-theme="dark"] .schedule-editor select {
+  background:#1a1520!important;color:#f1eaf2!important;border-color:#493d4d!important;color-scheme:dark;
+}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#a99cab!important;opacity:1}
+html[data-theme="dark"] .quiet-content{background:#211a26df!important;border-color:#493d4d!important;color:#f1eaf2!important}
+html[data-theme="dark"] .quiet-room-section{background:#17131b!important}
+html[data-theme="dark"] .resource-top{filter:brightness(.78) saturate(.9)}
+html[data-theme="dark"] .popup-brandbar{justify-content:center!important}
+
+.resource-image{height:150px;background-size:cover;background-position:center;position:relative}
+.resource-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#20151a05,#20151a35)}
+.resource-breath{background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85')}
+.resource-study{background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85')}
+.resource-rest{background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=85')}
+@media(max-width:650px){.resource-image{height:132px}}
+
+.popup-brandbar{display:flex!important;justify-content:center!important;align-items:center!important;position:sticky!important}
+.popup-brandbar .popup-brand{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+
+/* UNSAID accessibility and dark-mode refinement */
+html[data-theme="dark"]{
+  --cream:#1b1720;
+  --muted:#d0c5d2;
+  --line:#493d4d;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] main{background-color:#1b1720}
+html[data-theme="dark"] .hero-note p,
+html[data-theme="dark"] .value p,
+html[data-theme="dark"] .quiet-prompt,
+html[data-theme="dark"] .resource-body p,
+html[data-theme="dark"] .page-intro p,
+html[data-theme="dark"] .section-head p,
+html[data-theme="dark"] .feature p,
+html[data-theme="dark"] .support-card p{
+  color:#f0c1b9!important;
+}
+html[data-theme="dark"] .values,
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .quote-band,
+html[data-theme="dark"] .blog-section,
+html[data-theme="dark"] .chat-section,
+html[data-theme="dark"] .checkin-section,
+html[data-theme="dark"] .quiet-room-section{
+  background-color:#211b27!important;
+}
+html[data-theme="dark"] .tools-modal,
+html[data-theme="dark"] .admin-modal,
+html[data-theme="dark"] .account-modal,
+html[data-theme="dark"] .checkin-modal{
+  background:rgba(52,42,59,.78)!important;
+  backdrop-filter:blur(5px);
+}
+.popup-brandbar{min-height:82px!important}
+.popup-brand-lockup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.popup-brand-lockup .popup-brand{position:static!important;transform:none!important;display:block}
+.popup-brand-tagline{font:500 .62rem/1.2 "DM Sans",sans-serif;letter-spacing:.035em;color:#8b808b}
+html[data-theme="dark"] .popup-brand-tagline{color:#e0d3e3}
+html[data-theme="dark"] .popup-brand{color:#f7f1f7}
+
+
+/* Resources page dark-mode finishing pass */
+html[data-theme="dark"] body {
+  background: #151219 !important;
+  color: #f2edf3;
+}
+html[data-theme="dark"] .page-intro,
+html[data-theme="dark"] #resources,
+html[data-theme="dark"] .page-bottom {
+  color: #f2edf3;
+}
+html[data-theme="dark"] .page-intro p,
+html[data-theme="dark"] .section-head > p,
+html[data-theme="dark"] .resource-body p,
+html[data-theme="dark"] .video-copy p,
+html[data-theme="dark"] .note-box {
+  color: #b7aebb !important;
+}
+html[data-theme="dark"] .resource,
+html[data-theme="dark"] .video-card,
+html[data-theme="dark"] .note-box {
+  background: #211a26 !important;
+  border-color: #382f3c !important;
+  color: #f2edf3 !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .18);
+}
+html[data-theme="dark"] .resource-body {
+  background: #211a26 !important;
+  color: #f2edf3 !important;
+}
+html[data-theme="dark"] .resource-body h3,
+html[data-theme="dark"] .video-copy h3 {
+  color: #f2edf3 !important;
+}
+html[data-theme="dark"] .resource-body small,
+html[data-theme="dark"] .resource-body button,
+html[data-theme="dark"] .video-copy small,
+html[data-theme="dark"] .page-linkbar a {
+  color: #ff9388 !important;
+}
+html[data-theme="dark"] .resource-top {
+  filter: brightness(.72) saturate(.82);
+}
+html[data-theme="dark"] .video-frame {
+  background: #17131b;
+}
+html[data-theme="dark"] .top {
+  background: rgba(27, 22, 32, .97) !important;
+  border-color: #382f3c !important;
+}
+html[data-theme="dark"] .top .theme-toggle {
+  color: #f2edf3 !important;
+}
+html[data-theme="dark"] .top .theme-toggle:hover {
+  background: #302535 !important;
+}
+
+</style>
+<style>
+
+/* Navigation-to-content spacing: halve the introduction's top gap. */
+main > section.page-intro { padding-top: 24px !important; }
+
+</style>
+<style>
+
+/* Resources popup: center the Unsaid wordmark independently of other nav controls. */
+body .top .nav {
+  position: relative !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+body .top .nav > .brand-lockup {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  width: max-content !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  z-index: 6 !important;
+}
+body .top .nav > .brand-lockup > .brand {
+  display: block !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+body .top .nav > .brand-lockup > .brand-tagline {
+  display: none !important;
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap nav">
+  <div class="brand-lockup"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="brand-tagline">for the things you never said out loud.</span></div>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <nav class="links" id="navLinks"><a href="blog.html">Unsaid</a>
+<a href="mood-tracker.html">Mood Tracker</a><a href="index.html#support">Find help</a><a href="resources.html">Resources</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
+  <button class="nav-text-button tools-trigger" id="openTools" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdown">
+    Tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+  </button>
+  <div class="tools-dropdown" id="toolsDropdown" hidden>
+    <a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker">
+      <span class="tools-dropdown-number">01</span>
+      <span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span>
+      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule">
+      <span class="tools-dropdown-number">01</span>
+      <span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span>
+      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus">
+      <span class="tools-dropdown-number">02</span>
+      <span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span>
+      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div></nav>
+  
+ <div class="header-actions"><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
+  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+</button></div></div>
+</header>
+<main>
+
+<section class="wrap page-intro">
+ <div class="eyebrow">unsaid. · SELF-GUIDED WELLBEING</div>
+ <h1>Small things that<br><span>may help today.</span></h1>
+ <p>Explore general, optional wellbeing ideas for everyday student life. Choose what feels comfortable and stop any activity that makes you uncomfortable.</p>
+ <div class="page-linkbar"><a href="index.html">← Back to homepage</a><a href="index.html#support">Find support ↗</a></div>
+</section>
+<section class="section wrap" id="resources"><div class="section-head"><div><div class="eyebrow">SELF-GUIDED WELLBEING</div><h2>Small things that<br/><span>may help today.</span></h2></div><p>These general ideas are optional. Choose what feels comfortable and stop anything that makes you uncomfortable.</p></div>
+<div class="resource-grid">
+<article class="resource"><div class="resource-top resource-image resource-breath" role="img" aria-label="Soft sunlight and a calm breathing moment"></div><div class="resource-body"><small>01 · RESET</small><h3>A breathing pause</h3><p>Try a gentle breathing rhythm for a minute. Keep it comfortable and do not force your breath.</p><button data-resource="breath">Explore breathing guide ↗</button></div></article>
+<article class="resource"><div class="resource-top resource-image resource-study" role="img" aria-label="A tidy study desk and notebook"></div><div class="resource-body"><small>02 · STUDY PRESSURE</small><h3>Break a task down</h3><p>Choose one small action you can take in the next ten minutes. You do not have to solve everything at once.</p><button data-resource="task">Explore a small-step plan ↗</button></div></article>
+<article class="resource"><div class="resource-top resource-image resource-rest" role="img" aria-label="A peaceful bedroom ready for rest"></div><div class="resource-body"><small>03 · REST</small><h3>Make room for rest</h3><p>A regular wind-down routine and consistent sleep schedule may support everyday wellbeing.</p><button data-resource="sleep">Explore sleep habits ↗</button></div></article>
+</div><div class="result hidden" id="resourceDetail"></div>
+</section>
+
+<section class="section wrap" id="video-resources">
+  <div class="section-head">
+    <div><div class="eyebrow">WATCH & PRACTISE</div><h2>Videos for a gentler<br><span>moment.</span></h2></div>
+    <p>Choose a short guided video. You can pause or stop at any time; you do not need to complete an exercise if it feels uncomfortable.</p>
+  </div>
+  <div class="video-grid">
+    <article class="video-card">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=2zzhndYnwZY" target="_blank" rel="noopener noreferrer" aria-label="Watch Box breathing exercise on YouTube"><img src="https://img.youtube.com/vi/2zzhndYnwZY/hqdefault.jpg" alt="Box breathing exercise video thumbnail" loading="lazy"><span class="video-play"><b>▶</b> Watch on YouTube</span></a>
+      <div class="video-copy"><small>01 · BREATHING EXERCISE</small><h3>Box breathing</h3><p>A guided breathing pattern from Brown University's wellbeing resources.</p><a href="https://www.youtube.com/watch?v=2zzhndYnwZY" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+    </article>
+    <article class="video-card">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=l9rwpVwVdxg" target="_blank" rel="noopener noreferrer" aria-label="Watch Guided breathing exercise on YouTube"><img src="https://img.youtube.com/vi/l9rwpVwVdxg/hqdefault.jpg" alt="Guided breathing exercise video thumbnail" loading="lazy"><span class="video-play"><b>▶</b> Watch on YouTube</span></a>
+      <div class="video-copy"><small>02 · BREATHING EXERCISE</small><h3>Follow your breath</h3><p>A second simple guided breathing option. Keep the pace comfortable for you.</p><a href="https://www.youtube.com/watch?v=l9rwpVwVdxg" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+    </article>
+    <article class="video-card">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=zilmlTO5i9Q" target="_blank" rel="noopener noreferrer" aria-label="Watch 5-4-3-2-1 grounding exercise for anxiety on YouTube"><img src="https://img.youtube.com/vi/zilmlTO5i9Q/hqdefault.jpg" alt="5-4-3-2-1 grounding exercise for anxiety video thumbnail" loading="lazy"><span class="video-play"><b>▶</b> Watch on YouTube</span></a>
+      <div class="video-copy"><small>03 · ANXIETY & GROUNDING</small><h3>5–4–3–2–1 grounding</h3><p>A sensory grounding practice to help bring attention back to the present moment.</p><a href="https://www.youtube.com/watch?v=zilmlTO5i9Q" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+    </article>
+    <article class="video-card">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=OR4VnnhPAxA" target="_blank" rel="noopener noreferrer" aria-label="Watch A kinder moment for yourself on YouTube"><img src="https://img.youtube.com/vi/OR4VnnhPAxA/hqdefault.jpg" alt="A kinder moment for yourself video thumbnail" loading="lazy"><span class="video-play"><b>▶</b> Watch on YouTube</span></a>
+      <div class="video-copy"><small>04 · POSITIVE SELF-TALK</small><h3>A self-compassion pause</h3><p>A guided self-kindness meditation that encourages a more compassionate inner voice.</p><a href="https://www.youtube.com/watch?v=OR4VnnhPAxA" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+    </article>
+  </div>
+  <p class="video-note">Videos are third-party content hosted by YouTube. They are optional wellbeing resources, not treatment or a substitute for professional support.</p>
+</section>
+
+<section class="wrap page-bottom"><div class="note-box">These resources provide general information only. They do not replace professional advice or care. <a href="index.html#support">Find human support ↗</a></div></section>
+
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-row"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><p>Check in. Understand. Find your next step.</p><div class="footer-links"><a href="index.html">Home</a><a href="index.html#support">Find help</a><a href="resources.html">Resources</a></div></div><small>unsaid. is a student project prototype. It does not diagnose, treat or replace professional care. Support details should be verified before public use.</small></div></footer>
+<script>
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$("#menuBtn")?.addEventListener("click", () => $("#navLinks")?.classList.toggle("open"));
+$$(".links a").forEach(a => a.addEventListener("click", () => $("#navLinks")?.classList.remove("open")));
+const resourceContent = {
+  breath: "<b>Gentle breathing pause</b><p>Breathe in comfortably for 4 counts and out comfortably for 4 counts. Repeat for up to one minute if it feels comfortable. Do not force your breath; stop if you feel dizzy or uneasy.</p>",
+  task: "<b>A small-step plan</b><ol><li>Write down what is on your mind.</li><li>Choose one task that matters today.</li><li>Break it into a first action that takes about 10 minutes.</li><li>Take a short break and decide what comes next.</li></ol>",
+  sleep: "<b>Gentle sleep habits</b><ul><li>Try a regular wake-up time.</li><li>Create a wind-down routine.</li><li>Reduce late-day caffeine where possible.</li><li>Make your sleeping space comfortable.</li><li>Seek professional advice for persistent sleep difficulties.</li></ul>"
+};
+$$("[data-resource]").forEach(b => b.addEventListener("click", () => {
+  const detail = $("#resourceDetail");
+  detail.innerHTML = resourceContent[b.dataset.resource];
+  detail.classList.remove("hidden");
+  detail.scrollIntoView({behavior:"smooth", block:"center"});
+}));
+
+</script>
+<script>
+(() => {
+  const themeButton = document.getElementById("themeToggle");
+  const setTheme = (theme, persist=true) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (persist) { try { localStorage.setItem("unsaid-theme", theme); } catch(e) {} }
+    try { window.parent.postMessage({ type: "unsaid-theme-change", theme }, "*"); } catch(e) {}
+    if (themeButton) {
+      const dark = theme === "dark";
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeButton.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+  };
+  let savedTheme = document.documentElement.getAttribute("data-theme") || "light";
+  try {
+    const requestedTheme = new URLSearchParams(window.location.search).get("theme");
+    if (requestedTheme === "dark" || requestedTheme === "light") {
+      savedTheme = requestedTheme;
+    } else {
+      savedTheme = localStorage.getItem("unsaid-theme") === "dark" ? "dark" : "light";
+    }
+  } catch(e) {}
+  setTheme(savedTheme, false);
+  themeButton?.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+  const navTools = document.getElementById("navTools");
+  const toolsTrigger = document.getElementById("openTools");
+  const toolsDropdown = document.getElementById("toolsDropdown");
+  const closeDropdown = () => {
+    if (!toolsDropdown || !toolsTrigger) return;
+    toolsDropdown.hidden = true;
+    toolsTrigger.setAttribute("aria-expanded","false");
+  };
+  toolsTrigger?.addEventListener("click", () => {
+    if (!toolsDropdown) return;
+    const open = toolsDropdown.hidden;
+    toolsDropdown.hidden = !open;
+    toolsTrigger.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", event => { if (navTools && !navTools.contains(event.target)) closeDropdown(); });
+
+  const scheduleModal = document.getElementById("toolsModal");
+  const focusModal = document.getElementById("focusModal");
+  const showModal = modal => {
+    if (!modal) return;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+    document.body.classList.add("popup-open");
+  };
+  const hideModal = modal => {
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+    if (!document.querySelector(".tools-modal.open, .account-modal.open, .admin-modal.open")) document.body.classList.remove("popup-open");
+  };
+  document.querySelectorAll("[data-tool-route]").forEach(link => {
+    link.addEventListener("click", event => {
+      const route = link.dataset.toolRoute;
+      if (route === "mood-tracker") {
+        event.preventDefault();
+        closeDropdown();
+        window.location.href = "mood-tracker.html";
+        return;
+      }
+      if (route === "schedule") {
+        event.preventDefault();
+        closeDropdown();
+        window.location.href = "schedule-maker.html";
+        return;
+      }
+      if (route === "focus") {
+        const target = focusModal;
+        if (!target) return;
+        event.preventDefault();
+        closeDropdown();
+        showModal(target);
+        target.querySelector(".tools-close")?.focus();
+      }
+    });
+  });
+  document.getElementById("closeTools")?.addEventListener("click", () => hideModal(scheduleModal));
+  document.getElementById("closeFocus")?.addEventListener("click", () => hideModal(focusModal));
+  scheduleModal?.addEventListener("click", event => { if (event.target === scheduleModal) hideModal(scheduleModal); });
+  focusModal?.addEventListener("click", event => { if (event.target === focusModal) hideModal(focusModal); });
+
+  if (scheduleModal && window.location.hash === "#schedule-tool") showModal(scheduleModal);
+  if (focusModal && window.location.hash === "#focus-reset") showModal(focusModal);
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    closeDropdown();
+    hideModal(scheduleModal);
+    hideModal(focusModal);
+    ["adminModal","accountModal"].forEach(id => {
+      const modal = document.getElementById(id);
+      if (modal?.classList.contains("open")) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden","true");
+      }
+    });
+    document.body.classList.remove("popup-open");
+  });
+})();
+</script>
+
+<script>
+(() => {
+  document.addEventListener("click", event => {
+    const logo = event.target.closest("a.brand, a.popup-brand, a.logo-text");
+    if (!logo) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === "function") {
+      event.stopImmediatePropagation();
+    }
+
+    // When a page is embedded in the homepage modal, ask the top-level page
+    // to navigate. This avoids loading index.html inside the iframe itself.
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "unsaid-navigate-home" }, "*");
+      return;
+    }
+
+    window.location.assign(new URL("index.html", window.location.href).href);
+  }, true);
+})();
+</script>
+
+</body></html>

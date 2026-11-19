@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule Maker — unsaid.</title>
+  <!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- jsPDF for 1-Page PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* ============================================================
+       UNSAID. VISUAL THEME & MODAL STYLING
+       ============================================================ */
+    :root {
+      --bg: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --card-subtle: #FDFBF8;
+      --border: #E8E2D9;
+      --border-focus: #EB6A55;
+      --text: #1F1F24;
+      --text-muted: #646369;
+      --text-light: #8E8D94;
+      --coral: #EB6A55;
+      --coral-hover: #DF5742;
+      --coral-tint: #FFF2EF;
+      --coral-border: #F8D5CE;
+
+      --badge-busy-bg: #EEF2F6;
+      --badge-break-bg: #FEF7EE;
+      --badge-task-bg: #FFF5F3;
+      --badge-recovery-bg: #FDF2F4;
+      --badge-ease-bg: #F0FDF9;
+
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      --shadow-modal: 0 25px 60px -12px rgba(28, 25, 23, 0.35);
+    }
+
+    body.theme-dark {
+      --bg: #141416;
+      --card-bg: #1E1E22;
+      --card-subtle: #24242A;
+      --border: #33333A;
+      --text: #F4F4F6;
+      --text-muted: #B2B2BC;
+      --text-light: #7E7E8A;
+      --coral-tint: #2E1F1D;
+      --coral-border: #4D2C28;
+      --badge-busy-bg: #1E293B;
+      --badge-break-bg: #2F2417;
+      --badge-task-bg: #321D1A;
+      --badge-recovery-bg: #321620;
+      --badge-ease-bg: #102C24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      font-size: 15px;
+      min-height: 100vh;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Minimal Navbar */
+    .site-nav {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 16px 24px;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .logo-text { font-family: var(--font-serif); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); text-decoration: none; }
+    .coral-dot { color: var(--coral); }
+    .logo-text .coral-dot, .modal-header-title .coral-dot { color: inherit; }
+    .tagline-sub { font-size: 10px; color: var(--text-light); display: block; margin-top: -2px; }
+
+    .nav-right { display: flex; align-items: center; gap: 16px; position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+    .theme-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.theme-light .sun-icon { display: none; }
+    body.theme-dark .moon-icon { display: none; }
+
+    /* Showcase Section */
+    .showcase-section {
+      max-width: 1060px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+    .eyebrow-platform {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 44px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero-title .coral { color: var(--coral); }
+    .hero-subtext {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+    .tool-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .tool-card.card-featured { border-color: var(--coral-border); }
+    .card-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--coral-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-pill {
+      background: var(--coral-tint);
+      color: var(--coral);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+    }
+    .card-heading { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .card-coral-sub { font-size: 16px; color: var(--coral); font-weight: 500; margin-bottom: 16px; }
+    .card-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
+    .card-tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .tag {
+      font-size: 12px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    /* Trigger Button */
+    .btn-open-schedule {
+      width: 100%;
+      background-color: var(--coral);
+      color: #FFFFFF;
+      border: none;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 24px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(235, 106, 85, 0.25);
+      transition: background-color 0.15s, transform 0.15s;
+    }
+    .btn-open-schedule:hover {
+      background-color: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       MODAL BACKDROP & DIALOG (GUARANTEED POPUP)
+       ============================================================ */
+    .schedule-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(26, 24, 22, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: none; /* Changed to flex via openScheduleMakerModal() */
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .schedule-modal-backdrop.is-open {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .modal-window {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+    }
+
+    .modal-header-bar {
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-bg);
+    }
+    .modal-header-title {
+      flex-grow: 1;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .modal-close-btn:hover {
+      background: var(--coral-tint);
+      color: var(--coral);
+      border-color: var(--coral-border);
+    }
+
+    .modal-content-area {
+      padding: 28px 32px;
+      overflow-y: auto;
+    }
+
+    /* Test Presets Bar */
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-bottom: 22px;
+      font-size: 12px;
+    }
+    .preset-chip {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .preset-chip:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+      background: var(--coral-tint);
+    }
+
+    /* Heading inside Modal */
+    .eyebrow-coral {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+    .modal-heading-main { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .modal-heading-sub { font-size: 32px; font-weight: 500; letter-spacing: -0.02em; color: var(--coral); line-height: 1.15; margin-bottom: 16px; }
+
+    /* Time format */
+    .time-format-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .time-format-label { font-weight: 600; font-size: 14px; }
+    .hint-text, .instruction-text { font-size: 13px; color: var(--text-muted); }
+    .instruction-text { margin-bottom: 24px; }
+
+    /* Inputs */
+    .form-input, .form-select {
+      width: 100%;
+      height: 42px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(235, 106, 85, 0.15);
+    }
+    .input-col { display: flex; flex-direction: column; }
+    .input-label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .caption-sub { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+    .grid-3-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* Days of Week */
+    .days-row { display: flex; gap: 10px; margin-top: 6px; margin-bottom: 24px; }
+    .circle-day-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .circle-day-btn.active {
+      background-color: var(--coral);
+      border-color: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(235, 106, 85, 0.3);
+    }
+
+    /* Dynamic Tables */
+    .section-wrap { margin-bottom: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .section-head h3 { font-size: 16px; font-weight: 700; }
+    .section-head p { font-size: 13px; color: var(--text-muted); }
+    .btn-add {
+      background: transparent;
+      border: none;
+      color: var(--coral);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+    .btn-add:hover { background: var(--coral-tint); }
+
+    .table-headers-3 {
+      display: grid;
+      grid-template-columns: 110px 110px 1fr 38px;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .table-headers-tasks {
+      display: grid;
+      grid-template-columns: 1fr 110px 130px 38px;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .rows-container { display: flex; flex-direction: column; gap: 8px; }
+    .row-grid-3 { display: grid; grid-template-columns: 110px 110px 1fr 38px; gap: 12px; align-items: center; }
+    .row-grid-tasks { display: grid; grid-template-columns: 1fr 110px 130px 38px; gap: 12px; align-items: center; }
+
+    .btn-delete-row {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--coral);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-delete-row:hover { background: var(--coral-tint); }
+
+    /* Buffer & Callout */
+    .buffer-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .callout-box {
+      background: var(--coral-tint);
+      border-left: 4px solid var(--coral);
+      border-top: 1px solid var(--coral-border);
+      border-right: 1px solid var(--coral-border);
+      border-bottom: 1px solid var(--coral-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .callout-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+
+    /* Build Button */
+    .btn-generate {
+      background-color: var(--coral);
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 34px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(235, 106, 85, 0.3);
+      transition: background-color 0.15s, transform 0.15s;
+    }
+    .btn-generate:hover {
+      background-color: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Result Section */
+    .result-area {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 2px dashed var(--border);
+      display: none;
+    }
+    .result-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+    .stat-bar {
+      display: flex;
+      gap: 16px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+      border-left: 4px solid var(--border);
+    }
+    .timeline-item.busy { border-left-color: #64748B; background: var(--badge-busy-bg); }
+    .timeline-item.break { border-left-color: #D97706; background: var(--badge-break-bg); }
+    .timeline-item.task { border-left-color: var(--coral); background: var(--badge-task-bg); }
+    .timeline-item.recovery { border-left-color: #E11D48; background: var(--badge-recovery-bg); }
+    .timeline-item.ease { border-left-color: #059669; background: var(--badge-ease-bg); }
+
+    .time-range { font-weight: 700; width: 140px; }
+    .activity-name { font-weight: 600; flex-grow: 1; }
+
+    .export-bar {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .export-btns { display: flex; justify-content: center; gap: 14px; margin-bottom: 8px; }
+    .btn-pdf {
+      background: var(--coral);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-gcal {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===== Schedule result: rows, actions, add, toast, exports ===== */
+    .result-head { align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+    .result-hint { font-size: 13px; color: var(--text-muted); max-width: 320px; text-align: right; }
+    .timeline-item { flex-wrap: wrap; }
+    .tl-time { display: flex; flex-direction: column; min-width: 150px; font-weight: 700; font-size: 14px; line-height: 1.3; }
+    .tl-dur { font-size: 11px; color: var(--text-light); font-weight: 500; }
+    .tl-main { flex: 1 1 180px; min-width: 0; }
+    .tl-title { font-weight: 600; word-break: break-word; }
+    .tl-warn { font-size: 12px; color: #B45309; margin-top: 2px; }
+    body.theme-dark .tl-warn { color: #FBBF24; }
+    .tl-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--card-bg); color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .icon-btn:hover { border-color: var(--coral); color: var(--coral); }
+    .icon-btn.danger:hover { background: var(--coral-tint); }
+    .btn-add-item {
+      width: 100%; margin-top: 4px; padding: 12px; background: transparent; color: var(--text-muted);
+      border: 1.5px dashed var(--border); border-radius: var(--radius-sm);
+      font: inherit; font-weight: 600; cursor: pointer; transition: border-color .15s, color .15s;
+    }
+    .btn-add-item:hover { border-color: var(--coral); color: var(--coral); }
+    .empty-state {
+      text-align: center; padding: 28px 16px; color: var(--text-muted);
+      border: 1px dashed var(--border); border-radius: var(--radius-md); margin-bottom: 8px;
+    }
+    .export-bar .export-title { font-family: var(--font-serif); font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+    .export-bar .export-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+    .export-btns { flex-wrap: wrap; align-items: center; }
+    .export-btns button:disabled { opacity: .45; cursor: not-allowed; }
+    .repeat-wrap { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+    .form-error { color: #DC2626; font-size: 13px; min-height: 18px; margin-top: 4px; }
+    #toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+      background: #1F1F24; color: #fff; padding: 11px 16px; border-radius: var(--radius-full);
+      font-size: 14px; display: flex; align-items: center; gap: 12px;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 100010;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    }
+    #toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    #toast button { background: none; border: none; color: #FFB4A8; font: inherit; font-weight: 700; cursor: pointer; }
+    @media (max-width: 600px) {
+      .tl-actions { width: 100%; }
+      .tl-actions .icon-btn { flex: 1; justify-content: center; }
+      .result-hint { text-align: left; }
+      .stat-bar { flex-wrap: wrap; }
+    }
+  </style>
+<style>
+
+/* Navigation-to-content spacing: halve the standalone tool's top gap. */
+.showcase-section { margin-top: 24px !important; }
+
+</style>
+</head>
+<body class="theme-light">
+
+  <!-- Minimal Nav -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-text">
+        unsaid<span class="coral-dot">.</span>
+      </a>
+      <div class="nav-right">
+        <button type="button" class="theme-toggle-btn" id="themeBtn" title="Toggle theme">
+          <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ============================================================ -->
+  <!-- DEDICATED SCHEDULE MAKER MODAL WINDOW                        -->
+  <!-- ============================================================ -->
+  <div id="scheduleModalDialog" class="schedule-modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-window">
+      
+      <!-- Top Bar -->
+      <div class="modal-header-bar">
+        <div class="modal-header-title">unsaid<span class="coral-dot">.</span></div>
+        <button type="button" class="modal-close-btn" onclick="closeScheduleMakerModal()">×</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-content-area">
+        <!-- Test Presets -->
+        <div class="preset-bar">
+          <strong>Quick Scenarios:</strong>
+          <button type="button" class="preset-chip" onclick="loadScenario('testA')">Test A: College (9-4)</button>
+          <button type="button" class="preset-chip" onclick="loadScenario('testB')">Test B: Multi-Commitment</button>
+          <button type="button" class="preset-chip" onclick="loadScenario('testC')">Test C: Breaks</button>
+          <button type="button" class="preset-chip" onclick="loadScenario('clear')">Clear Form</button>
+        </div>
+
+        <div class="eyebrow-coral">A LITTLE STRUCTURE, NOT MORE PRESSURE</div>
+        <h2 class="modal-heading-main">Schedule maker</h2>
+        <div class="modal-heading-sub">make room for what matters.</div>
+
+        <!-- Time Format Selector -->
+        <div class="time-format-row">
+          <label class="time-format-label">Time format</label>
+          <select id="timeFormatSel" class="form-select" style="width: 140px;" onchange="switchTimeFormat(this.value)">
+            <option value="24" selected>24-hour</option>
+            <option value="12">12-hour</option>
+          </select>
+          <span class="hint-text" id="timeHint">(e.g. 08:00, 16:00)</span>
+        </div>
+
+        <p class="instruction-text">
+          Tell us when you're busy and why. We'll arrange your tasks around those commitments, with breaks included.
+        </p>
+
+        <!-- Day Timing Row -->
+        <div class="grid-3-col">
+          <div class="input-col">
+            <label class="input-label">Schedule date</label>
+            <input type="date" id="dateInput" class="form-input" value="2026-11-19">
+          </div>
+          <div class="input-col">
+            <label class="input-label">Day starts</label>
+            <input type="text" id="dayStartInput" class="form-input" value="08:00" placeholder="08:00">
+            <span class="caption-sub">When you wake up</span>
+          </div>
+          <div class="input-col">
+            <label class="input-label">Day ends</label>
+            <input type="text" id="dayEndInput" class="form-input" value="23:00" placeholder="23:00">
+            <span class="caption-sub">Wind-down time</span>
+          </div>
+        </div>
+
+        <!-- Repeat Schedule on (M, T, W, TH, F, S, S) -->
+        <div class="input-label">Repeat schedule on</div>
+        <div class="days-row" id="daysRow">
+          <button type="button" class="circle-day-btn active" data-day="MO" onclick="toggleDayBtn('MO')">M</button>
+          <button type="button" class="circle-day-btn active" data-day="TU" onclick="toggleDayBtn('TU')">T</button>
+          <button type="button" class="circle-day-btn active" data-day="WE" onclick="toggleDayBtn('WE')">W</button>
+          <button type="button" class="circle-day-btn active" data-day="TH" onclick="toggleDayBtn('TH')">TH</button>
+          <button type="button" class="circle-day-btn active" data-day="FR" onclick="toggleDayBtn('FR')">F</button>
+          <button type="button" class="circle-day-btn" data-day="SA" onclick="toggleDayBtn('SA')">S</button>
+          <button type="button" class="circle-day-btn" data-day="SU" onclick="toggleDayBtn('SU')">S</button>
+        </div>
+
+        <!-- Busy Times -->
+        <div class="section-wrap">
+          <div class="section-head">
+            <div>
+              <h3>Your busy times</h3>
+              <p>Fixed commitments where you're unavailable (lectures, work). Tasks will NEVER be placed here.</p>
+            </div>
+            <button type="button" class="btn-add" onclick="addBusyRow()">+ Add busy time</button>
+          </div>
+          <div class="table-headers-3">
+            <span>From</span><span>To</span><span>Why are you busy?</span><span></span>
+          </div>
+          <div id="busyContainer" class="rows-container"></div>
+        </div>
+
+        <!-- Ease into your day (Morning Buffer) -->
+        <div class="section-wrap">
+          <div class="buffer-row">
+            <strong style="font-size: 15px;">Ease into your day</strong>
+            <select id="easeSel" class="form-select" style="width: 160px;">
+              <option value="0">None</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">1 hour 30 minutes</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+          <p class="caption-sub">Keep the beginning of your day free for breakfast, getting ready or travelling. No tasks will be placed in this window.</p>
+        </div>
+
+        <!-- Reset Break Callout -->
+        <div class="callout-box">
+          <div class="callout-title-row">
+            <strong style="font-size: 15px;">After your final busy time, give yourself a reset break</strong>
+            <select id="resetSel" class="form-select" style="width: 170px;">
+              <option value="0">None</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="90" selected>1 hour 30 minutes</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+          <p class="caption-sub">We'll protect this time after your last commitment. Your tasks will start after you've had a chance to travel, eat or rest.</p>
+        </div>
+
+        <!-- Break Times -->
+        <div class="section-wrap">
+          <div class="section-head">
+            <div>
+              <h3>Break times / unavailable periods</h3>
+              <p>Add meals, appointments, travel or any time you do not want tasks scheduled.</p>
+            </div>
+            <button type="button" class="btn-add" onclick="addBreakRow()">+ Add break time</button>
+          </div>
+          <div class="table-headers-3">
+            <span>From</span><span>To</span><span>Break name / purpose</span><span></span>
+          </div>
+          <div id="breakContainer" class="rows-container"></div>
+        </div>
+
+        <!-- Tasks -->
+        <div class="section-wrap">
+          <div class="section-head">
+            <div>
+              <h3>Tasks to fit in</h3>
+              <p>Add tasks you need to complete. We'll fit them sensibly into genuine free slots.</p>
+            </div>
+            <button type="button" class="btn-add" onclick="addTaskRow()">+ Add task</button>
+          </div>
+          <div class="table-headers-tasks">
+            <span>Task</span><span>Duration (min)</span><span>Priority</span><span></span>
+          </div>
+          <div id="taskContainer" class="rows-container"></div>
+        </div>
+
+        <!-- Build Schedule CTA -->
+        <div style="margin: 32px 0;">
+          <button type="button" class="btn-generate" onclick="buildSchedule()">Build my schedule →</button>
+          <p class="caption-sub" style="margin-top: 10px;">This is a planning aid, not a productivity test. Leave breathing room and adjust the plan to suit your energy.</p>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="result-area">
+          <div class="result-head">
+            <div>
+              <span class="badge-pill">YOUR PERSONALIZED TIMETABLE</span>
+              <h3 style="font-size: 26px; font-family: var(--font-serif); margin-top: 4px;">Your Schedule</h3>
+            </div>
+            <p class="result-hint">Tweak anything below &mdash; edit a time, rename it, or remove what doesn&rsquo;t fit.</p>
+          </div>
+
+          <div class="stat-bar">
+            <span>Active Days: <strong id="statDaysText">Mon - Fri</strong></span>
+            <span>Busy: <strong id="statBusyText">0h</strong></span>
+            <span>Rest: <strong id="statRestText">0h</strong></span>
+            <span>Study: <strong id="statStudyText">0h</strong></span>
+          </div>
+
+          <div id="timelineContainer"></div>
+
+          <button type="button" class="btn-add-item" onclick="openEditModal(null)">+ Add an activity</button>
+
+          <div class="export-bar">
+            <div class="export-title">Take your schedule with you</div>
+            <p class="export-sub">Exports always include your latest edits and removals.</p>
+            <div class="repeat-wrap">
+              <label for="repeatSel">Calendar file repeats</label>
+              <select id="repeatSel" class="form-select" style="width: 170px;">
+                <option value="1">for 1 week</option>
+                <option value="4" selected>for 4 weeks</option>
+                <option value="12">for 12 weeks</option>
+                <option value="0">every week, no end</option>
+              </select>
+            </div>
+            <div class="export-btns">
+              <button type="button" class="btn-pdf" id="pdfBtn" onclick="exportPdf()">Download as PDF</button>
+              <button type="button" class="btn-gcal" id="icsBtn" onclick="exportGcal()">Download calendar file (.ics)</button>
+            </div>
+            <p class="caption-sub">The .ics file opens in Google Calendar, Apple Calendar and Outlook. In Google Calendar: Settings &rarr; Import &amp; export &rarr; Import.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Edit Modal -->
+  <div id="inlineEditModal" class="schedule-modal-backdrop" style="z-index: 100005;">
+    <div class="modal-window" style="max-width: 440px; padding: 24px;">
+      <h3 id="editHeading" style="margin-bottom: 16px;">Edit Activity</h3>
+      <input type="hidden" id="editId">
+      <div class="input-col" style="margin-bottom: 12px;">
+        <label class="input-label">Activity Name</label>
+        <input type="text" id="editTitle" class="form-input" maxlength="80">
+      </div>
+      <div class="grid-3-col" style="grid-template-columns: 1fr 1fr; margin-bottom: 12px;">
+        <div class="input-col">
+          <label class="input-label">Start Time</label>
+          <input type="text" id="editStart" class="form-input">
+        </div>
+        <div class="input-col">
+          <label class="input-label">End Time</label>
+          <input type="text" id="editEnd" class="form-input">
+        </div>
+      </div>
+      <div class="input-col">
+        <label class="input-label">Type</label>
+        <select id="editType" class="form-select">
+          <option value="task">Study / task</option>
+          <option value="busy">Commitment (busy)</option>
+          <option value="break">Break</option>
+          <option value="recovery">Recovery / rest</option>
+          <option value="ease">Morning ease</option>
+        </select>
+      </div>
+      <div class="form-error" id="editError"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px;">
+        <button type="button" class="btn-gcal" onclick="closeEditModal()">Cancel</button>
+        <button type="button" class="btn-pdf" onclick="saveEdit()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo" style="display:none" onclick="undoDelete()">Undo</button></div>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT: GUARANTEED OPENING & COMPLETE LOGIC              -->
+  <!-- ============================================================ -->
+  <script>
+    // State
+    const appState = {
+      format: '24',
+      date: '2026-11-19',
+      dayStart: '08:00',
+      dayEnd: '23:00',
+      days: ['MO', 'TU', 'WE', 'TH', 'FR'],
+      easeMins: 60,
+      resetMins: 90,
+      busy: [
+        { id: 'b1', from: '09:00', to: '16:00', reason: 'College / Lectures' }
+      ],
+      breaks: [
+        { id: 'br1', from: '13:00', to: '13:30', reason: 'Lunch' }
+      ],
+      tasks: [
+        { id: 't1', name: 'Revise Python', mins: 60, prio: 'High' },
+        { id: 't2', name: 'Work on assignment', mins: 90, prio: 'Medium' }
+      ],
+      timetable: []
+    };
+
+    // GUARANTEED MODAL OPEN
+    function openScheduleMakerModal(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const modal = document.getElementById('scheduleModalDialog');
+      if (modal) {
+        modal.style.display = 'flex';
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    // Closing the schedule maker takes the user back to where they came from.
+    // CHANGE 'index.html' to your main site's home page URL.
+    const HOME_URL = 'index.html';
+    function closeScheduleMakerModal() {
+      if (document.referrer && new URL(document.referrer).origin === location.origin) {
+        history.back();
+      } else {
+        location.href = HOME_URL;
+      }
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'scheduleModalDialog') {
+        closeScheduleMakerModal();
+      }
+    }
+
+    // Time conversions
+    function parseToMins(str) {
+      if (!str) return 0;
+      let s = str.trim().toUpperCase();
+      // Special Rule: 24:00 -> 23:59
+      if (s.startsWith('24:00') || s === '2400') return 1439;
+
+      let isPM = s.includes('PM');
+      let isAM = s.includes('AM');
+      s = s.replace(/AM|PM/g, '').trim();
+
+      let parts = s.split(':');
+      let h = parseInt(parts[0], 10) || 0;
+      let m = parts.length > 1 ? parseInt(parts[1], 10) : 0;
+
+      if (isPM && h < 12) h += 12;
+      if (isAM && h === 12) h = 0;
+
+      if (h === 24 && m === 0) { h = 23; m = 59; }
+      else { h = Math.min(23, Math.max(0, h)); m = Math.min(59, Math.max(0, m)); }
+      return h * 60 + m;
+    }
+
+    function minsToTime(mins, fmt = appState.format) {
+      let clamped = Math.max(0, Math.min(1439, Math.round(mins)));
+      let h = Math.floor(clamped / 60);
+      let m = clamped % 60;
+      if (fmt === '12') {
+        let p = h >= 12 ? 'PM' : 'AM';
+        let dh = h % 12 || 12;
+        return `${dh}:${String(m).padStart(2, '0')} ${p}`;
+      }
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function formatDur(m) {
+      let h = Math.floor(m / 60), min = m % 60;
+      if (h > 0 && min > 0) return `${h}h ${min}m`;
+      if (h > 0) return `${h}h`;
+      return `${min}m`;
+    }
+
+    function switchTimeFormat(newFmt) {
+      appState.format = newFmt;
+      const hint = document.getElementById('timeHint');
+      if (hint) hint.textContent = newFmt === '12' ? '(e.g. 8:00 AM, 4:00 PM)' : '(e.g. 08:00, 16:00)';
+
+      appState.busy.forEach(b => {
+        b.from = minsToTime(parseToMins(b.from));
+        b.to = minsToTime(parseToMins(b.to));
+      });
+      appState.breaks.forEach(br => {
+        br.from = minsToTime(parseToMins(br.from));
+        br.to = minsToTime(parseToMins(br.to));
+      });
+      renderBusy();
+      renderBreaks();
+      if (appState.timetable.length > 0) renderTimeline();
+    }
+
+    // Days Toggle
+    function toggleDayBtn(day) {
+      const idx = appState.days.indexOf(day);
+      if (idx > -1) {
+        if (appState.days.length > 1) appState.days.splice(idx, 1);
+      } else {
+        appState.days.push(day);
+        const order = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+        appState.days.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      }
+      document.querySelectorAll('#daysRow .circle-day-btn').forEach(btn => {
+        const d = btn.getAttribute('data-day');
+        btn.classList.toggle('active', appState.days.includes(d));
+      });
+    }
+
+    // Render Rows
+    function renderBusy() {
+      const cont = document.getElementById('busyContainer');
+      cont.innerHTML = '';
+      appState.busy.forEach(b => {
+        const row = document.createElement('div');
+        row.className = 'row-grid-3';
+        row.innerHTML = `
+          <input type="text" class="form-input b-from" value="${b.from}">
+          <input type="text" class="form-input b-to" value="${b.to}">
+          <input type="text" class="form-input b-reason" value="${escapeHtml(b.reason)}">
+          <button type="button" class="btn-delete-row" onclick="deleteBusyRow('${b.id}')">×</button>
+        `;
+        row.querySelector('.b-from').onchange = (e) => { b.from = e.target.value; };
+        row.querySelector('.b-to').onchange = (e) => { b.to = e.target.value; };
+        row.querySelector('.b-reason').oninput = (e) => { b.reason = e.target.value; };
+        cont.appendChild(row);
+      });
+    }
+
+    function addBusyRow() {
+      appState.busy.push({ id: 'b_' + Date.now(), from: '09:00', to: '16:00', reason: 'College / Work' });
+      renderBusy();
+    }
+    function deleteBusyRow(id) {
+      appState.busy = appState.busy.filter(x => x.id !== id);
+      renderBusy();
+    }
+
+    function renderBreaks() {
+      const cont = document.getElementById('breakContainer');
+      cont.innerHTML = '';
+      appState.breaks.forEach(br => {
+        const row = document.createElement('div');
+        row.className = 'row-grid-3';
+        row.innerHTML = `
+          <input type="text" class="form-input br-from" value="${br.from}">
+          <input type="text" class="form-input br-to" value="${br.to}">
+          <input type="text" class="form-input br-reason" value="${escapeHtml(br.reason)}">
+          <button type="button" class="btn-delete-row" onclick="deleteBreakRow('${br.id}')">×</button>
+        `;
+        row.querySelector('.br-from').onchange = (e) => { br.from = e.target.value; };
+        row.querySelector('.br-to').onchange = (e) => { br.to = e.target.value; };
+        row.querySelector('.br-reason').oninput = (e) => { br.reason = e.target.value; };
+        cont.appendChild(row);
+      });
+    }
+
+    function addBreakRow() {
+      appState.breaks.push({ id: 'br_' + Date.now(), from: '13:00', to: '13:30', reason: 'Personal Break' });
+      renderBreaks();
+    }
+    function deleteBreakRow(id) {
+      appState.breaks = appState.breaks.filter(x => x.id !== id);
+      renderBreaks();
+    }
+
+    function renderTasks() {
+      const cont = document.getElementById('taskContainer');
+      cont.innerHTML = '';
+      appState.tasks.forEach(t => {
+        const row = document.createElement('div');
+        row.className = 'row-grid-tasks';
+        row.innerHTML = `
+          <input type="text" class="form-input t-name" value="${escapeHtml(t.name)}">
+          <input type="number" class="form-input t-mins" value="${t.mins}" min="10" max="360" step="5">
+          <select class="form-select t-prio">
+            <option value="High" ${t.prio === 'High' ? 'selected' : ''}>High</option>
+            <option value="Medium" ${t.prio === 'Medium' ? 'selected' : ''}>Medium</option>
+            <option value="Low" ${t.prio === 'Low' ? 'selected' : ''}>Low</option>
+          </select>
+          <button type="button" class="btn-delete-row" onclick="deleteTaskRow('${t.id}')">×</button>
+        `;
+        row.querySelector('.t-name').oninput = (e) => { t.name = e.target.value; };
+        row.querySelector('.t-mins').onchange = (e) => { t.mins = parseInt(e.target.value, 10) || 30; };
+        row.querySelector('.t-prio').onchange = (e) => { t.prio = e.target.value; };
+        cont.appendChild(row);
+      });
+    }
+
+    function addTaskRow() {
+      appState.tasks.push({ id: 't_' + Date.now(), name: 'Study Session', mins: 60, prio: 'Medium' });
+      renderTasks();
+    }
+    function deleteTaskRow(id) {
+      appState.tasks = appState.tasks.filter(x => x.id !== id);
+      renderTasks();
+    }
+
+    // Scenarios
+    function loadScenario(type) {
+      if (type === 'testA') {
+        appState.busy = [{ id: 'b1', from: '09:00', to: '16:00', reason: 'College / Lectures' }];
+        appState.breaks = [{ id: 'br1', from: '13:00', to: '13:30', reason: 'Lunch' }];
+        appState.tasks = [
+          { id: 't1', name: 'Study Biology', mins: 60, prio: 'High' },
+          { id: 't2', name: 'Complete assignment', mins: 90, prio: 'Medium' },
+          { id: 't3', name: 'Revise notes', mins: 30, prio: 'Low' }
+        ];
+      } else if (type === 'testB') {
+        appState.busy = [
+          { id: 'b1', from: '09:00', to: '13:00', reason: 'Morning Classes' },
+          { id: 'b2', from: '17:30', to: '19:00', reason: 'Gym & Fitness' }
+        ];
+        appState.breaks = [{ id: 'br1', from: '13:30', to: '14:30', reason: 'Lunch & Rest' }];
+        appState.tasks = [
+          { id: 't1', name: 'Physics Problem Set', mins: 75, prio: 'High' },
+          { id: 't2', name: 'Chemistry Reading', mins: 45, prio: 'Medium' }
+        ];
+      } else if (type === 'testC') {
+        appState.busy = [{ id: 'b1', from: '10:00', to: '14:00', reason: 'Part-time Work' }];
+        appState.breaks = [
+          { id: 'br1', from: '12:00', to: '12:30', reason: 'Quick Snack' },
+          { id: 'br2', from: '19:00', to: '20:00', reason: 'Family Dinner' }
+        ];
+        appState.tasks = [{ id: 't1', name: 'History Essay', mins: 90, prio: 'High' }];
+      } else if (type === 'clear') {
+        appState.busy = [];
+        appState.breaks = [];
+        appState.tasks = [];
+        appState.timetable = [];
+        document.getElementById('resultSection').style.display = 'none';
+      }
+      renderBusy();
+      renderBreaks();
+      renderTasks();
+      if (type !== 'clear') buildSchedule();
+    }
+
+    // SMART SCHEDULING (Rules 1 to 9)
+    function buildSchedule() {
+      const dayStart = parseToMins(document.getElementById('dayStartInput').value || '08:00');
+      let dayEnd = parseToMins(document.getElementById('dayEndInput').value || '23:00');
+      if (dayEnd <= dayStart) dayEnd = 1439;
+
+      const ease = parseInt(document.getElementById('easeSel').value, 10) || 0;
+      const reset = parseInt(document.getElementById('resetSel').value, 10) || 0;
+
+      // Rule 1: Busy times
+      let busyBlocks = [];
+      appState.busy.forEach(b => {
+        let s = parseToMins(b.from);
+        let e = parseToMins(b.to);
+        if (e > s) busyBlocks.push({ start: s, end: e, title: b.reason || 'Busy Commitment', type: 'busy' });
+      });
+      busyBlocks.sort((a, b) => a.start - b.start);
+
+      // Rule 3: Morning ease buffer
+      let easeBlocks = [];
+      if (ease > 0) {
+        let eEnd = dayStart + ease;
+        if (busyBlocks.length > 0 && busyBlocks[0].start < eEnd) {
+          eEnd = Math.max(dayStart, busyBlocks[0].start);
+        }
+        if (eEnd > dayStart) {
+          easeBlocks.push({ start: dayStart, end: Math.min(dayEnd, eEnd), title: 'Morning Ease & Getting Ready', type: 'ease' });
+        }
+      }
+
+      // Rule 2: Breaks
+      let breakBlocks = [];
+      appState.breaks.forEach(br => {
+        let s = parseToMins(br.from);
+        let e = parseToMins(br.to);
+        if (e > s) breakBlocks.push({ start: s, end: e, title: br.reason || 'Personal Break', type: 'break' });
+      });
+
+      // Rule 4: Recovery after long commitments
+      let recoveryBlocks = [];
+      if (reset > 0 && busyBlocks.length > 0) {
+        busyBlocks.forEach((b, idx) => {
+          const isLong = (b.end - b.start) >= 180;
+          const isLast = (idx === busyBlocks.length - 1);
+          if (isLong || isLast) {
+            let rStart = b.end;
+            let rEnd = Math.min(dayEnd, rStart + reset);
+            if (rEnd > rStart) {
+              recoveryBlocks.push({ start: rStart, end: rEnd, title: isLong ? 'Post-College Wind-Down & Recovery' : 'Reset Break & Rest', type: 'recovery' });
+            }
+          }
+        });
+      }
+
+      // Free Slots
+      let allBlocked = [...easeBlocks, ...busyBlocks, ...breakBlocks, ...recoveryBlocks];
+      allBlocked.sort((a, b) => a.start - b.start);
+
+      let freeSlots = [];
+      let cur = dayStart;
+      for (let blk of allBlocked) {
+        if (blk.start > cur) freeSlots.push({ start: cur, end: Math.min(dayEnd, blk.start) });
+        cur = Math.max(cur, blk.end);
+        if (cur >= dayEnd) break;
+      }
+      if (cur < dayEnd) freeSlots.push({ start: cur, end: dayEnd });
+
+      // Priority placement
+      const prioMap = { High: 3, Medium: 2, Low: 1 };
+      let sortedTasks = [...appState.tasks].sort((a, b) => (prioMap[b.prio] || 2) - (prioMap[a.prio] || 2));
+
+      let placedTasks = [];
+      sortedTasks.forEach(task => {
+        const needed = task.mins || 60;
+        for (let i = 0; i < freeSlots.length; i++) {
+          let slot = freeSlots[i];
+          if (slot.end - slot.start >= needed) {
+            let tS = slot.start;
+            let tE = tS + needed;
+            placedTasks.push({ id: 'tsk_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4), start: tS, end: tE, title: task.name, type: 'task', prio: task.prio });
+            let nS = tE + 15;
+            if (nS < slot.end) slot.start = nS;
+            else freeSlots.splice(i, 1);
+            break;
+          }
+        }
+      });
+
+      let timeline = [...easeBlocks, ...busyBlocks, ...breakBlocks, ...recoveryBlocks, ...placedTasks];
+      timeline.sort((a, b) => a.start - b.start);
+
+      appState.timetable = timeline.map((it, idx) => ({
+        id: it.id || 'it_' + idx,
+        start: it.start,
+        end: it.end,
+        title: it.title,
+        type: it.type,
+        prio: it.prio || null
+      }));
+
+      renderTimeline();
+      const res = document.getElementById('resultSection');
+      if (res) {
+        res.style.display = 'block';
+        res.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    const TYPE_LABELS = { busy: 'Commitment', break: 'Break', task: 'Study', recovery: 'Recovery', ease: 'Morning ease' };
+    const DAY_NAMES = { MO: 'Mon', TU: 'Tue', WE: 'Wed', TH: 'Thu', FR: 'Fri', SA: 'Sat', SU: 'Sun' };
+    const ICON_EDIT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+    const ICON_TRASH = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+    let lastRemoved = null;
+    let toastTimer = null;
+
+    function sortTimetable() {
+      appState.timetable.sort((a, b) => a.start - b.start || a.end - b.end);
+    }
+
+    // Overlaps are normal for "break inside a long commitment" (e.g. lunch during college); flag everything else.
+    function findConflicts(item) {
+      return appState.timetable.filter(o =>
+        o.id !== item.id && item.start < o.end && item.end > o.start &&
+        !((item.type === 'busy' && o.type === 'break') || (item.type === 'break' && o.type === 'busy'))
+      );
+    }
+
+    function renderTimeline() {
+      sortTimetable();
+      const cont = document.getElementById('timelineContainer');
+      cont.innerHTML = '';
+      let busy = 0, rest = 0, study = 0;
+
+      if (appState.timetable.length === 0) {
+        cont.innerHTML = '<div class="empty-state">Your schedule is empty. Add an activity below, or press <strong>Build my schedule</strong> to start again.</div>';
+      }
+
+      appState.timetable.forEach(item => {
+        const dur = item.end - item.start;
+        if (item.type === 'busy') busy += dur;
+        else if (item.type === 'task') study += dur;
+        else rest += dur;
+
+        const clash = findConflicts(item);
+        const warn = clash.length
+          ? `<div class="tl-warn">⚠ Overlaps with ${escapeHtml(clash.map(c => c.title).slice(0, 2).join(', '))}${clash.length > 2 ? ' +' + (clash.length - 2) + ' more' : ''}</div>`
+          : '';
+
+        const el = document.createElement('div');
+        el.className = `timeline-item ${item.type}`;
+        el.innerHTML = `
+          <div class="tl-time">${minsToTime(item.start)} – ${minsToTime(item.end)}<span class="tl-dur">${formatDur(dur)}</span></div>
+          <div class="tl-main">
+            <span class="tl-title">${escapeHtml(item.title)}</span>
+            <span class="tag" style="font-size: 10px; margin-left: 6px;">${(TYPE_LABELS[item.type] || item.type).toUpperCase()}</span>
+            ${warn}
+          </div>
+          <div class="tl-actions">
+            <button type="button" class="icon-btn" onclick="openEditModal('${item.id}')" aria-label="Edit ${escapeHtml(item.title)}">${ICON_EDIT} Edit</button>
+            <button type="button" class="icon-btn danger" onclick="deleteTimelineItem('${item.id}')" aria-label="Remove ${escapeHtml(item.title)}">${ICON_TRASH} Remove</button>
+          </div>
+        `;
+        cont.appendChild(el);
+      });
+
+      document.getElementById('statBusyText').textContent = formatDur(busy);
+      document.getElementById('statRestText').textContent = formatDur(rest);
+      document.getElementById('statStudyText').textContent = formatDur(study);
+      document.getElementById('statDaysText').textContent = appState.days.map(d => DAY_NAMES[d] || d).join(' · ');
+
+      const empty = appState.timetable.length === 0;
+      document.getElementById('pdfBtn').disabled = empty;
+      document.getElementById('icsBtn').disabled = empty;
+    }
+
+    // Toast with optional Undo
+    function showToast(msg, withUndo) {
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastUndo').style.display = withUndo ? 'inline' : 'none';
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), withUndo ? 6000 : 3500);
+    }
+
+    function deleteTimelineItem(id) {
+      const idx = appState.timetable.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      lastRemoved = appState.timetable[idx];
+      appState.timetable.splice(idx, 1);
+      renderTimeline();
+      showToast('Removed “' + lastRemoved.title + '”', true);
+    }
+
+    function undoDelete() {
+      if (!lastRemoved) return;
+      appState.timetable.push(lastRemoved);
+      lastRemoved = null;
+      renderTimeline();
+      document.getElementById('toast').classList.remove('show');
+    }
+
+    // Edit / add (id === null means "add new")
+    function openEditModal(id) {
+      const err = document.getElementById('editError');
+      err.textContent = '';
+      if (id) {
+        const it = appState.timetable.find(x => x.id === id);
+        if (!it) return;
+        document.getElementById('editHeading').textContent = 'Edit Activity';
+        document.getElementById('editId').value = it.id;
+        document.getElementById('editTitle').value = it.title;
+        document.getElementById('editStart').value = minsToTime(it.start);
+        document.getElementById('editEnd').value = minsToTime(it.end);
+        document.getElementById('editType').value = it.type;
+      } else {
+        const last = appState.timetable[appState.timetable.length - 1];
+        const start = last ? Math.min(last.end, 1380) : parseToMins(document.getElementById('dayStartInput').value || '08:00');
+        document.getElementById('editHeading').textContent = 'Add Activity';
+        document.getElementById('editId').value = '';
+        document.getElementById('editTitle').value = '';
+        document.getElementById('editStart').value = minsToTime(start);
+        document.getElementById('editEnd').value = minsToTime(Math.min(start + 60, 1439));
+        document.getElementById('editType').value = 'task';
+      }
+      document.getElementById('inlineEditModal').style.display = 'flex';
+      document.getElementById('editTitle').focus();
+    }
+
+    function closeEditModal() {
+      document.getElementById('inlineEditModal').style.display = 'none';
+    }
+
+    function isValidTime(str) {
+      return /^\s*\d{1,2}(:\d{2})?\s*(am|pm)?\s*$/i.test(str || '');
+    }
+
+    function saveEdit() {
+      const id = document.getElementById('editId').value;
+      const title = document.getElementById('editTitle').value.trim();
+      const startStr = document.getElementById('editStart').value;
+      const endStr = document.getElementById('editEnd').value;
+      const type = document.getElementById('editType').value;
+      const err = document.getElementById('editError');
+
+      if (!title) { err.textContent = 'Please give this activity a name.'; return; }
+      if (!isValidTime(startStr) || !isValidTime(endStr)) {
+        err.textContent = appState.format === '12' ? 'Use times like 8:00 AM or 4:30 PM.' : 'Use times like 08:00 or 16:30.';
+        return;
+      }
+      const start = parseToMins(startStr);
+      const end = parseToMins(endStr);
+      if (end <= start) { err.textContent = 'End time must be after the start time.'; return; }
+
+      if (id) {
+        const it = appState.timetable.find(x => x.id === id);
+        if (it) { it.title = title; it.start = start; it.end = end; it.type = type; }
+      } else {
+        appState.timetable.push({ id: 'it_' + Date.now(), start, end, title, type, prio: null });
+      }
+      closeEditModal();
+      renderTimeline();
+    }
+
+    // ---------- Exports ----------
+    function pdfSafe(t) {
+      // jsPDF's built-in fonts only cover Latin-1; drop anything else so the PDF never shows garbage.
+      return String(t || '').replace(/[^\x20-\x7E\u00A0-\u00FF]/g, '').trim() || 'Untitled';
+    }
+
+    function exportPdf() {
+      if (appState.timetable.length === 0) { showToast('Nothing to export yet — add an activity first.'); return; }
+      if (!(window.jspdf && window.jspdf.jsPDF)) {
+        alert('The PDF library could not load. Please check your internet connection and try again.');
+        return;
+      }
+      sortTimetable();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const W = 210, H = 297, M = 14, ROW = 10, GAP = 2;
+      const colors = { busy: [100, 116, 139], break: [217, 119, 6], task: [235, 106, 85], recovery: [225, 29, 72], ease: [5, 150, 105] };
+      const paint = () => { doc.setFillColor(250, 247, 242); doc.rect(0, 0, W, H, 'F'); };
+
+      paint();
+      doc.setFillColor(235, 106, 85);
+      doc.rect(M, 12, 16, 2, 'F');
+      doc.setFont('times', 'bold'); doc.setFontSize(26); doc.setTextColor(31, 31, 36);
+      doc.text('unsaid.', M, 24);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(235, 106, 85);
+      doc.text('A LITTLE STRUCTURE, NOT MORE PRESSURE', M, 31);
+      doc.setFontSize(16); doc.setTextColor(31, 31, 36);
+      doc.text('Your Schedule', M, 39);
+
+      let busy = 0, rest = 0, study = 0;
+      appState.timetable.forEach(i => {
+        const d = i.end - i.start;
+        if (i.type === 'busy') busy += d; else if (i.type === 'task') study += d; else rest += d;
+      });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(100, 99, 105);
+      doc.text('Days: ' + appState.days.map(d => DAY_NAMES[d] || d).join(', '), M, 46);
+      doc.text(`Busy ${formatDur(busy)}   |   Rest ${formatDur(rest)}   |   Study ${formatDur(study)}`, M, 51);
+
+      let y = 58;
+      appState.timetable.forEach(item => {
+        if (y + ROW > H - 16) {
+          doc.addPage(); paint();
+          doc.setFont('times', 'bold'); doc.setFontSize(14); doc.setTextColor(31, 31, 36);
+          doc.text('unsaid.  ·  Your Schedule (continued)', M, 18);
+          y = 26;
+        }
+        const c = colors[item.type] || [100, 100, 100];
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(M, y, W - 2 * M, ROW, 1.5, 1.5, 'F');
+        doc.setFillColor(c[0], c[1], c[2]);
+        doc.rect(M, y, 1.8, ROW, 'F');
+
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(31, 31, 36);
+        doc.text(`${minsToTime(item.start)} - ${minsToTime(item.end)}`, M + 6, y + 6.3);
+        doc.setFont('helvetica', 'normal'); doc.setTextColor(100, 99, 105);
+        doc.text(formatDur(item.end - item.start), M + 50, y + 6.3);
+        doc.setTextColor(31, 31, 36);
+        doc.text(doc.splitTextToSize(pdfSafe(item.title), 72)[0], M + 66, y + 6.3);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(c[0], c[1], c[2]);
+        doc.text((TYPE_LABELS[item.type] || item.type).toUpperCase(), W - M - 3, y + 6.2, { align: 'right' });
+        y += ROW + GAP;
+      });
+
+      const pages = doc.getNumberOfPages();
+      for (let p = 1; p <= pages; p++) {
+        doc.setPage(p);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(142, 141, 148);
+        doc.text('unsaid. - a planning aid, not a productivity test', M, H - 9);
+        doc.text(`Page ${p} of ${pages}`, W - M, H - 9, { align: 'right' });
+      }
+      doc.save('unsaid-schedule.pdf');
+    }
+
+    function exportGcal() {
+      if (appState.timetable.length === 0) { showToast('Nothing to export yet — add an activity first.'); return; }
+      sortTimetable();
+      const pad = n => String(n).padStart(2, '0');
+      const ymd = d => '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+      const hms = mins => pad(Math.floor(mins / 60)) + pad(mins % 60) + '00';
+      const esc = t => String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+      const fold = line => { const out = []; while (line.length > 70) { out.push(line.slice(0, 70)); line = ' ' + line.slice(70); } out.push(line); return out.join('\r\n'); };
+
+      // First date on/after the chosen start date that falls on one of the active days
+      const codes = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+      const parts = (document.getElementById('dateInput').value || '').split('-').map(Number);
+      const base = parts.length === 3 && parts[0] ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+      for (let i = 0; i < 7 && !appState.days.includes(codes[base.getDay()]); i++) base.setDate(base.getDate() + 1);
+
+      const weeks = parseInt(document.getElementById('repeatSel').value, 10);
+      let rrule = 'RRULE:FREQ=WEEKLY;BYDAY=' + appState.days.join(',');
+      if (weeks > 0) {
+        const until = new Date(base); until.setDate(until.getDate() + weeks * 7 - 1);
+        rrule += ';UNTIL=' + ymd(until) + 'T235959';
+      }
+
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const uidBase = Date.now().toString(36);
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UNSAID//Schedule Maker//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:unsaid. schedule'];
+      appState.timetable.forEach((it, idx) => {
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${uidBase}-${idx}@unsaid`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${ymd(base)}T${hms(it.start)}`,
+          `DTEND:${ymd(base)}T${hms(it.end)}`,
+          rrule,
+          `SUMMARY:${esc(it.title)}`,
+          `DESCRIPTION:${esc(TYPE_LABELS[it.type] || it.type)}`,
+          `CATEGORIES:${esc((TYPE_LABELS[it.type] || it.type))}`,
+          'END:VEVENT'
+        );
+      });
+      lines.push('END:VCALENDAR');
+
+      const blob = new Blob([lines.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'unsaid-schedule.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function escapeHtml(s) { return s ? s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : ''; }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBusy();
+      renderBreaks();
+      renderTasks();
+      openScheduleMakerModal();   // standalone page: schedule maker is open on load
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeEditModal();
+        if (e.key === 'Enter' && document.getElementById('inlineEditModal').style.display === 'flex' && e.target.tagName === 'INPUT') saveEdit();
+      });
+      const themeBtn = document.getElementById('themeBtn');
+      const applyTheme = (dark, persist = false) => {
+        document.body.classList.toggle('theme-dark', dark);
+        document.body.classList.toggle('theme-light', !dark);
+        if (persist) { try { localStorage.setItem('unsaid-theme', dark ? 'dark' : 'light'); } catch (e) {} }
+      };
+      try { applyTheme(localStorage.getItem('unsaid-theme') === 'dark'); } catch (e) {}
+      themeBtn.onclick = () => applyTheme(!document.body.classList.contains('theme-dark'), true);
+      // Delegated fallback
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#openScheduleMakerButton, .btn-open-schedule')) {
+          openScheduleMakerModal(e);
+        }
+      });
+    });
+  </script>
+
+<script>
+(() => {
+  document.addEventListener("click", event => {
+    const logo = event.target.closest("a.brand, a.popup-brand, a.logo-text");
+    if (!logo) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === "function") {
+      event.stopImmediatePropagation();
+    }
+
+    // When a page is embedded in the homepage modal, ask the top-level page
+    // to navigate. This avoids loading index.html inside the iframe itself.
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "unsaid-navigate-home" }, "*");
+      return;
+    }
+
+    window.location.assign(new URL("index.html", window.location.href).href);
+  }, true);
+})();
+</script>
+
+</body>
+</html>

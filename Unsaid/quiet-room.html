@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{if(localStorage.getItem("unsaid-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="unsaid. helps students check in with their wellbeing and find trusted support." name="description"/>
+<title>Virtual Quiet Room | unsaid.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#24212a;--muted:#6f6872;--coral:#f47d72;--coral-dark:#d9665e;--peach:#ffe8dc;--cream:#fffaf6;--lav:#eee8fa;--purple:#7653a6;--line:#eee5df;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.top{position:sticky;top:0;z-index:20;background:#fffdfbf0;backdrop-filter:blur(14px);border-bottom:1px solid #f2eae5}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:0;font-family:Didot,"Bodoni 72","Times New Roman",serif;font-size:2.35rem;font-weight:400;line-height:1;letter-spacing:-.055em;color:#111}.brand-mark{display:none}.links{display:flex;gap:27px;align-items:center;color:#625c65;font-size:.84rem}.links a:hover{color:var(--coral-dark)}.nav-btn,.btn{border:0;border-radius:8px;padding:13px 19px;background:var(--coral);color:white;font-weight:700;font-size:.84rem;display:inline-flex;align-items:center;gap:12px;transition:.2s}.nav-btn:hover,.btn:hover{background:var(--coral-dark);transform:translateY(-1px)}.menu{display:none;background:none;border:0;font-size:1.5rem}.hero{padding:54px 0 68px}.hero h1{font:800 clamp(2.7rem,5vw,4.8rem)/1.04 Manrope,sans-serif;letter-spacing:-.065em;margin:18px 0 20px;max-width:660px}.hero h1 span{color:var(--coral)}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:800;color:var(--coral-dark)}.hero-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:42px;align-items:center}.hero-copy p{font-size:1.04rem;line-height:1.85;color:var(--muted);max-width:560px}.hero-actions{display:flex;align-items:center;gap:22px;margin-top:27px}.text-link{font-weight:700;font-size:.84rem;color:#63566c}.trust-note{margin-top:27px;font-size:.76rem;color:#8c838d}.trust-note b{color:var(--purple)}.hero-art{min-height:455px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;position:relative}.photo{border-radius:4px;background-size:cover;background-position:center;min-height:210px}.photo.one{background-image:linear-gradient(0deg,#21131c33,#21131c00),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85')}.photo.two{background-image:url('https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=900&q=85')}.photo.three{background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85')}.photo.four{background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85')}.hero-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:205px;background:var(--peach);padding:20px 18px;box-shadow:0 12px 35px #5e332322;text-align:center}.hero-note strong{font:800 1.35rem Manrope}.hero-note p{font-size:.76rem;line-height:1.55;margin:8px 0 0;color:#8e5b56}.values{background:var(--peach);padding:46px 0}.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.value h3{font:700 1.25rem Manrope;margin:0 0 10px;color:#c85e57}.value p{margin:0;color:#946d68;font-size:.87rem;line-height:1.75}.section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:35px}.section-head h2{font:800 clamp(2rem,3.8vw,3.15rem)/1.1 Manrope;letter-spacing:-.055em;margin:10px 0 0}.section-head h2 span{color:var(--coral)}.section-head>p{max-width:430px;color:var(--muted);line-height:1.8;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{background:white;border:1px solid var(--line);padding:26px;border-radius:5px;min-height:230px;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:0 16px 35px #422d1710}.feature-icon{width:46px;height:46px;background:var(--peach);color:var(--coral-dark);border-radius:50%;display:grid;place-items:center;font-size:1.3rem}.feature h3{font:700 1.12rem Manrope;margin:20px 0 9px}.feature p{font-size:.85rem;line-height:1.75;color:var(--muted);margin:0}.checkin-section{background:#f7f1ed}.checkin-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;align-items:start}.checkin-intro p{color:var(--muted);line-height:1.85}.note-box{margin-top:24px;padding:17px;background:#fff;border-left:3px solid var(--coral);font-size:.78rem;line-height:1.65;color:#786d73}.check-card{background:#fff;border:1px solid #eee1dc;padding:30px;border-radius:8px;box-shadow:0 15px 45px #5d33200b}.progress-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--coral-dark);font-weight:800;letter-spacing:.1em}.progress{height:5px;background:#f3e9e5;border-radius:9px;margin:12px 0 27px;overflow:hidden}.progress i{display:block;height:100%;width:33%;background:var(--coral);transition:.3s}.check-card h3{font:700 1.45rem Manrope;margin:0 0 6px}.sub{font-size:.83rem;color:var(--muted);margin:0 0 20px}.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mood{background:#fffaf8;border:1px solid #eee2dd;border-radius:6px;padding:14px 7px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px}.mood span{font-size:1.6rem}.mood b{font-size:.74rem}.mood.selected,.topic.selected,.next-choice.selected{border-color:var(--coral);background:#fff0eb;box-shadow:0 0 0 1px #f47d7240}.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.topic,.next-choice{background:#fffaf8;border:1px solid #eee2dd;border-radius:6px;padding:13px;text-align:left;color:#49434a;font-size:.82rem}.topic.selected:before{content:"✓ ";color:var(--coral-dark);font-weight:800}.next-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-choice b,.next-choice small{display:block}.next-choice small{color:var(--muted);margin-top:5px;font-size:.7rem}.form-actions{display:flex;justify-content:space-between;align-items:center;margin-top:25px;gap:10px}.btn.secondary{background:white;color:#62566a;border:1px solid #e8dcd7}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.result{margin-top:20px;padding:20px;background:#fff2ed;border:1px solid #f1d3ca;border-radius:6px}.result h4{font:700 1.2rem Manrope;margin:0 0 8px}.result p{font-size:.84rem;line-height:1.7;color:#6d5e61}.result a{color:#b64f49;text-decoration:underline;font-weight:700;font-size:.82rem}.support{background:white}.support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.support-card{padding:26px;border:1px solid var(--line);background:#fffaf7}.support-card.urgent{background:#fff0e9;border-color:#f4c9bc}.support-card h3{font:700 1.2rem Manrope;margin:10px 0}.support-card p{font-size:.85rem;color:var(--muted);line-height:1.75}.number{font:800 2.1rem Manrope;color:var(--coral-dark);margin:12px 0}.small-link{font-size:.8rem;font-weight:700;color:#9b5550;text-decoration:underline}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource{border-radius:5px;overflow:hidden;background:#fff;border:1px solid var(--line)}.resource-top{height:145px;background:linear-gradient(135deg,#f9c6b5,#f7e5d9);display:grid;place-items:center;color:#b85e58;font-size:3rem}.resource:nth-child(2) .resource-top{background:linear-gradient(135deg,#e8dff6,#cfc0e7);color:#775b9a}.resource:nth-child(3) .resource-top{background:linear-gradient(135deg,#f6e7bd,#f4d6a0);color:#a77935}.resource-body{padding:22px}.resource-body small{font-size:.66rem;color:var(--coral-dark);font-weight:800;letter-spacing:.12em}.resource-body h3{font:700 1.1rem Manrope;margin:9px 0}.resource-body p{font-size:.82rem;color:var(--muted);line-height:1.7}.resource-body button{border:0;background:none;padding:0;color:#a34e48;font-weight:700;font-size:.8rem}.quote-band{background:#fbe4d9;padding:55px 0}.quote-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.quote-inner h2{font:800 2.5rem/1.1 Manrope;letter-spacing:-.05em;margin:8px 0}.quote-inner p{line-height:1.8;color:#8d6762}.quote-cards{display:grid;gap:10px}.quote{background:#fff9f5;padding:17px 20px;border-left:3px solid var(--coral);font-size:.9rem;color:#62565b}.chat-section{background:#f7f3ef}.chat-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.chat-layout p{color:var(--muted);line-height:1.8}.chatbox{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 15px 40px #5733220d}.chat-head{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.chat-avatar{width:37px;height:37px;border-radius:50%;background:var(--lav);color:var(--purple);display:grid;place-items:center}.chat-head b,.chat-head small{display:block}.chat-head small{font-size:.68rem;color:var(--muted)}.chat-log{height:210px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px}.bubble{padding:11px 13px;border-radius:10px;max-width:88%;font-size:.8rem;line-height:1.6;white-space:pre-wrap}.bubble.bot{background:#f4eff8;align-self:flex-start}.bubble.user{background:#f47d72;color:white;align-self:flex-end}.chat-form{display:flex;margin:0 14px 10px;border:1px solid #e9dfdb;border-radius:7px;overflow:hidden}.chat-form input{flex:1;min-width:0;border:0;padding:13px;outline:0}.chat-form button{width:46px;border:0;background:var(--coral);color:white;font-size:1.2rem}.chat-disclaimer{text-align:center;font-size:.65rem;color:#958a91;padding:0 12px 13px}.footer{background:#29232d;color:#fff;padding:37px 0}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer .brand{color:#fff}.footer p,.footer small{color:#c2b8c1;font-size:.75rem}.footer-links{display:flex;gap:18px;font-size:.76rem;color:#e4dce4}.footer small{display:block;margin-top:20px}.hidden{display:none!important}
+@media(max-width:850px){.links{gap:13px;font-size:.75rem}.hero-grid{gap:22px}.checkin-layout{gap:25px}.section-head{align-items:start;flex-direction:column}.chat-layout{gap:25px}}
+@media(max-width:650px){.wrap{width:min(100% - 30px,540px)}.nav{height:68px}.menu{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:20px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.nav-btn{padding:10px 12px;font-size:.75rem}.hero{padding:38px 0 48px}.hero-grid,.checkin-layout,.quote-inner,.chat-layout{grid-template-columns:1fr}.hero-art{min-height:390px}.values-grid,.feature-grid,.resource-grid{grid-template-columns:1fr}.values-grid{gap:22px}.section{padding:65px 0}.support-grid{grid-template-columns:1fr}.moods{grid-template-columns:repeat(2,1fr)}.check-card{padding:20px}.topic-list,.next-list{grid-template-columns:1fr}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+/* unsaid wordmark */
+@media(max-width:600px){.brand{font-size:2rem}}
+
+/* Header wordmark lockup and its quiet supporting line */
+.brand-lockup{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px;
+  flex:0 0 auto;
+  text-decoration:none;
+}
+.brand-lockup .brand{
+  display:block;
+  margin:0;
+  font-family:Didot,"Bodoni 72","Times New Roman",serif;
+  font-size:2.35rem;
+  font-weight:400;
+  line-height:.88;
+  letter-spacing:-.055em;
+  color:#111;
+  text-decoration:none;
+}
+.brand-tagline{
+  display:block;
+  margin:0;
+  color:#29252a;
+  font-family:"DM Sans",Arial,sans-serif;
+  font-size:.48rem;
+  font-weight:400;
+  line-height:1.35;
+  letter-spacing:.105em;
+  white-space:nowrap;
+  text-transform:lowercase;
+}
+@media(max-width:600px){
+  .brand-lockup{gap:4px}
+  .brand-lockup .brand{font-size:2rem}
+  .brand-tagline{font-size:.40rem;letter-spacing:.075em}
+}
+
+
+/* Check-in opens as an overlay so visitors remain on the homepage. */
+.checkin-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(28,24,31,.58);backdrop-filter:blur(5px)}
+.checkin-modal.open{display:flex}
+.checkin-modal-panel{position:relative;width:min(1100px,100%);height:min(90vh,900px);background:var(--cream);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.24)}
+.checkin-modal-close{position:absolute;right:14px;top:12px;z-index:5;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:1.45rem;line-height:1}
+.checkin-modal-frame{width:100%;height:100%;border:0;background:var(--cream)}
+body.checkin-modal-open{overflow:hidden}
+@media(max-width:640px){.checkin-modal{padding:8px}.checkin-modal-panel{height:94vh;border-radius:12px}.checkin-modal-close{right:9px;top:9px}}
+
+
+.nav-text-button,.text-button{border:0;background:none;color:#625c65;font:600 .84rem "DM Sans",sans-serif;padding:8px 0}
+.nav-text-button:hover,.text-button:hover{color:var(--coral-dark)}
+.blog-section{background:#fff5ef}
+.blog-layout{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:34px;align-items:start}
+.blog-form-card,.blog-stories{background:#fff;border:1px solid var(--line);padding:28px;border-radius:10px}
+.blog-form-card h3,.blog-stories h3{font:700 1.35rem Manrope;margin:10px 0 20px}
+.blog-form-card form{display:grid;gap:10px}
+.blog-form-card label,.schedule-settings label,.busy-row label,.task-row label{font-size:.78rem;font-weight:700;color:var(--ink);display:grid;gap:6px}
+.blog-form-card label span{font-weight:400;color:var(--muted)}
+.blog-form-card input,.blog-form-card select,.blog-form-card textarea,.tools-content input{width:100%;border:1px solid var(--line);border-radius:7px;padding:11px 12px;background:#fffdfb;color:var(--ink);font:inherit;font-size:.88rem}
+.blog-form-card textarea{resize:vertical;line-height:1.55}
+.blog-form-card .consent-row{display:flex;align-items:flex-start;gap:9px;font-weight:400;line-height:1.5;color:var(--muted);margin:4px 0}
+.blog-form-card .consent-row input{width:auto;margin-top:3px}
+.form-feedback{font-size:.82rem;color:var(--green,#527d66);min-height:1.2em;margin:0}
+.blog-stories-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.story-list{display:grid;gap:14px}
+.story-card{padding:18px 0;border-top:1px solid var(--line)}
+.story-card small{color:var(--coral-dark);font-size:.67rem;font-weight:800;letter-spacing:.1em}
+.story-card h4{font:700 1.1rem Manrope;margin:8px 0}
+.story-card p{white-space:pre-wrap;color:var(--muted);line-height:1.7;font-size:.9rem;margin:0 0 10px}
+.story-meta{font-size:.75rem;color:#8c838d}
+.empty-stories{padding:28px 0;color:var(--muted);font-size:.9rem;line-height:1.7}
+.blog-safety{margin-top:18px;padding:14px;background:#fff7f2;color:#8a6d67;font-size:.75rem;line-height:1.6}
+.tools-modal,.admin-modal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:22px;background:#24212a88;backdrop-filter:blur(6px)}
+.tools-modal.open,.admin-modal.open{display:flex}
+.tools-panel,.admin-panel{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--cream);border-radius:15px;box-shadow:0 25px 90px #17131b44}
+.popup-brandbar{height:76px;display:flex;justify-content:center;align-items:center;position:sticky;top:0;background:#fffdfb;border-bottom:1px solid var(--line);z-index:3}
+.popup-brand{font:400 2.15rem/1 Didot,"Bodoni 72","Times New Roman",serif;letter-spacing:-.055em;color:#111}
+.tools-close{position:absolute;right:20px;top:16px;border:1px solid var(--line);background:#fff;border-radius:50%;width:40px;height:40px;font-size:1.35rem;color:var(--ink)}
+.tools-content,.admin-content{padding:34px clamp(20px,5vw,54px) 42px}
+.tools-content h2{font:800 clamp(2rem,4vw,3rem)/1.08 Manrope;letter-spacing:-.05em;margin:12px 0 22px}
+.tools-content h2 span{color:var(--coral)}
+.tool-tabs{display:flex;gap:10px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tool-tab{border:0;background:none;padding:12px 14px;color:var(--muted);font-weight:700;border-bottom:2px solid transparent}
+.tool-tab.active{color:var(--coral-dark);border-color:var(--coral)}
+.tool-view{display:none}.tool-view.active{display:block}
+.tool-intro{color:var(--muted);line-height:1.7;font-size:.9rem}
+.schedule-settings{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.tool-subhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
+.busy-row{display:grid;grid-template-columns:105px 105px minmax(160px,1fr) 32px;gap:10px;align-items:end;margin-bottom:10px}
+.task-row{display:grid;grid-template-columns:1fr 120px;gap:12px;margin-bottom:10px}
+.remove-row{border:0;background:#fff0ed;color:var(--coral-dark);border-radius:6px;height:40px;font-size:1.2rem}
+.schedule-generate{margin-top:12px}
+.schedule-output{margin-top:20px}
+.schedule-day{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px}
+.schedule-item{display:grid;grid-template-columns:105px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.schedule-item:last-child{border-bottom:0}
+.schedule-time{font-weight:800;color:var(--coral-dark);font-size:.82rem}
+.schedule-label{font-weight:700;font-size:.9rem}.schedule-detail{font-size:.78rem;color:var(--muted);margin-top:3px}
+.schedule-item.busy .schedule-label{color:#806f88}
+.tool-footnote{font-size:.75rem;color:var(--muted);line-height:1.6;margin-top:18px}
+.focus-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px;text-align:center}
+.focus-count{font:800 3.4rem Manrope;color:var(--coral)}
+.focus-card p{color:var(--muted);line-height:1.7}
+.admin-content h2{font:800 2rem Manrope;margin:12px 0}
+.admin-content>p{color:var(--muted);line-height:1.7;font-size:.86rem}
+.pending-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
+.pending-card h4{margin:0 0 8px;font:700 1rem Manrope}
+.pending-card p{white-space:pre-wrap;color:var(--muted);font-size:.85rem;line-height:1.6}
+.pending-actions{display:flex;gap:9px}
+.pending-actions button{border:0;border-radius:6px;padding:9px 13px;font-weight:700}
+.approve-btn{background:#e8f2eb;color:#3d7252}.reject-btn{background:#fff0ed;color:#b4544c}
+@media(max-width:800px){.blog-layout{grid-template-columns:1fr}.values-grid{grid-template-columns:1fr}.busy-row{grid-template-columns:1fr 1fr 32px}.busy-row .reason-field{grid-column:1/3;grid-row:2}.busy-row .remove-row{grid-column:3;grid-row:1}.schedule-item{grid-template-columns:90px 1fr}}
+@media(max-width:560px){.tools-modal,.admin-modal{padding:8px}.tools-panel,.admin-panel{max-height:96vh}.schedule-settings{grid-template-columns:1fr}.task-row{grid-template-columns:1fr 95px}.blog-form-card,.blog-stories{padding:20px}.blog-stories-head{align-items:flex-start;flex-direction:column}}
+
+
+/* Mobile header alignment: menu left, unsaid. wordmark centred, CTA right. */
+@media(max-width:650px){
+  .nav{position:relative;justify-content:center;gap:0}
+  .menu{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:4;padding:8px 10px 8px 0}
+  .brand-lockup{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);align-items:center;z-index:3;white-space:nowrap}
+  .brand-lockup .brand{font-size:2rem}
+  .brand-tagline{font-size:.39rem;letter-spacing:.065em}
+  .nav-btn{margin-left:auto;position:relative;z-index:4;padding:10px 11px;font-size:.72rem;white-space:nowrap}
+  .links{top:68px}
+}
+
+
+/* Popup surfaces enlarged by approximately 10%, constrained to the viewport. */
+.checkin-modal-panel{width:min(1210px,100%);height:min(99vh,990px)}
+.tools-panel,.admin-panel{width:min(990px,100%);max-height:99vh}
+@media(max-width:640px){
+  .checkin-modal{padding:4px}
+  .checkin-modal-panel{width:100%;height:98vh;border-radius:12px}
+  .checkin-modal-close{right:8px;top:8px}
+}
+@media(max-width:560px){
+  .tools-modal,.admin-modal{padding:4px}
+  .tools-panel,.admin-panel{width:100%;max-height:99vh;border-radius:12px}
+}
+
+
+.header-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
+.account-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fffdfb;display:grid;place-items:center;color:var(--ink);cursor:pointer;flex:0 0 auto}
+.account-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.account-btn:hover{border-color:var(--coral);color:var(--coral-dark)}
+.account-modal{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;padding:20px;background:#24212a88;backdrop-filter:blur(6px)}
+.account-modal.open{display:flex}
+.account-card{position:relative;width:min(410px,100%);background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:34px;text-align:center;box-shadow:0 25px 90px #17131b44}
+.account-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:1.2rem}
+.account-avatar{width:58px;height:58px;margin:0 auto 18px;border-radius:50%;background:#fff0eb;display:grid;place-items:center;color:var(--coral-dark)}
+.account-avatar svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.account-card h2{font:800 1.55rem Manrope;margin:10px 0}
+.account-card p{color:var(--muted);font-size:.9rem;line-height:1.7}
+.account-card .btn{margin:12px auto}
+.account-card small{display:block;color:var(--muted);font-size:.72rem}
+@media(max-width:650px){
+ .header-actions{position:absolute;right:0;top:50%;transform:translateY(-50%);gap:8px;z-index:5}
+ .account-btn{width:36px;height:36px;background:#fffdfb}
+ .nav-btn{margin:0!important;padding:10px 11px!important;font-size:.68rem!important}
+ .brand-lockup{z-index:3}
+}
+
+
+/* Tools is a regular navigation item, not an active/highlighted tab. */
+.links .nav-text-button{font:inherit;font-weight:400;letter-spacing:inherit;color:inherit;padding:0;border:0;background:transparent;box-shadow:none;text-decoration:none}
+.links .nav-text-button:hover,.links .nav-text-button:focus{color:inherit;text-decoration:none;outline-offset:4px}
+
+
+/* Account icon: remove the surrounding circle and keep a clean outline glyph. */
+.account-btn{width:38px;height:42px;border:0!important;border-radius:0!important;background:transparent!important;display:grid;place-items:center;color:var(--ink);cursor:pointer;flex:0 0 auto;padding:4px}
+.account-btn svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.account-btn:hover{color:var(--coral-dark)}
+.account-card.account-auth-card{width:min(460px,100%);max-height:92vh;overflow:auto;text-align:left;padding:36px}
+.account-auth-card h2{text-align:center;margin:12px 0 8px}
+.account-auth-card .eyebrow,.account-auth-card .account-intro{text-align:center}
+.account-auth-card .account-intro{margin:0 auto 20px;max-width:340px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:18px 0 20px}
+.auth-tab{border:0;background:transparent;padding:12px;color:var(--muted);font:700 .9rem "DM Sans",sans-serif;border-bottom:2px solid transparent}
+.auth-tab.active{color:var(--coral-dark);border-bottom-color:var(--coral)}
+.account-auth-form{display:grid;gap:9px}
+.account-auth-form label{font-size:.78rem;font-weight:700;color:var(--ink);margin-top:4px}
+.account-auth-form input{width:100%;border:1px solid var(--line);border-radius:7px;padding:12px 13px;background:#fffdfb;color:var(--ink);font:inherit;font-size:.9rem}
+.account-auth-form input:focus{outline:2px solid #f5b3aa;outline-offset:1px}
+.auth-submit{width:100%;justify-content:center;margin-top:8px}
+.auth-feedback{min-height:1.2em;margin:0;color:var(--coral-dark);font-size:.78rem;line-height:1.5}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.73rem;margin:17px 0}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.social-auth{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.social-btn{min-height:46px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:600 .9rem "DM Sans",sans-serif}
+.social-btn:hover{background:#fffaf7;border-color:#d9c9c2}
+.google-g{font-weight:800;background:conic-gradient(from -45deg,#4285F4 0 25%,#34A853 25% 50%,#FBBC05 50% 75%,#EA4335 75%);background-clip:text;-webkit-background-clip:text;color:transparent;font-size:1.05rem;margin-right:1px}
+.facebook-f{color:#1877F2;font:bold 1.15rem Arial,sans-serif;margin-right:1px}
+.guest-link{display:block;border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin:17px auto 12px;font:600 .8rem "DM Sans",sans-serif;cursor:pointer}
+.auth-disclaimer{display:block;text-align:center;color:var(--muted);font-size:.66rem;line-height:1.55}
+.signup-only[hidden]{display:none!important}
+@media(max-width:650px){.account-card.account-auth-card{padding:28px 22px}.account-btn{width:32px;padding:2px}.account-btn svg{width:23px;height:23px}}
+
+
+/* Tools popup: centre the introductory heading and tool choices. */
+.tools-content > .eyebrow,
+.tools-content > h2,
+.tools-content > .tool-tabs,
+.tools-content > .tool-intro{text-align:center}
+.tools-content > .tool-tabs{justify-content:center;width:100%;margin-left:auto;margin-right:auto}
+.tools-content > h2{margin-left:auto;margin-right:auto}
+.tools-content > .tool-intro{max-width:900px;margin-left:auto;margin-right:auto}
+.time-control{display:flex;align-items:center;gap:5px;width:100%;min-height:54px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fffdfb;color:var(--ink)}
+.time-control:focus-within{outline:2px solid #f5b3aa;outline-offset:1px;border-color:var(--coral)}
+.time-control select{min-width:0;flex:1;height:38px;border:0!important;outline:0;background:transparent!important;color:var(--ink);font:600 1rem "DM Sans",sans-serif;padding:4px 2px;cursor:pointer;appearance:auto}
+.time-control select.time-period{flex:1.35}
+.time-control span{color:var(--muted);font-weight:700}
+.time-control select:invalid{color:#aaa}
+@media(max-width:560px){
+ .tools-content > h2{font-size:clamp(1.8rem,8vw,2.5rem)}
+ .time-control{gap:2px;padding:6px}
+ .time-control select{font-size:.9rem}
+}
+
+
+/* Homepage hero: centre the main introductory section across the page. */
+#home > .hero .hero-grid{
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  text-align:center;
+}
+#home > .hero .hero-copy{
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+#home > .hero .hero-copy .eyebrow,
+#home > .hero .hero-copy h1,
+#home > .hero .hero-copy p,
+#home > .hero .hero-copy .trust-note{ text-align:center; margin-left:auto; margin-right:auto; }
+#home > .hero .hero-copy h1{max-width:850px}
+#home > .hero .hero-copy p{max-width:760px}
+#home > .hero .hero-actions{justify-content:center}
+#home > .hero .hero-art{width:min(100%,900px);margin:28px auto 0}
+@media(max-width:700px){
+  #home > .hero .hero-grid{grid-template-columns:minmax(0,1fr)}
+  #home > .hero .hero-art{min-height:340px}
+}
+/* Keep the Tools popup in its original left-aligned layout. */
+.tools-content > .eyebrow,
+.tools-content > h2,
+.tools-content > .tool-tabs,
+.tools-content > .tool-intro{text-align:left}
+.tools-content > .tool-tabs{justify-content:flex-start;width:auto;margin-left:0;margin-right:0}
+.tools-content > .tool-intro{max-width:none;margin-left:0;margin-right:0}
+
+
+/* Restore the original split hero: copy on the left, image gallery on the right. */
+#home > .hero .hero-grid{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);
+  justify-items:stretch;
+  text-align:left;
+}
+#home > .hero .hero-copy{
+  width:auto;
+  max-width:none;
+  margin:0;
+  display:block;
+  text-align:left;
+}
+#home > .hero .hero-copy .eyebrow,
+#home > .hero .hero-copy h1,
+#home > .hero .hero-copy p,
+#home > .hero .hero-copy .trust-note{
+  text-align:left;
+  margin-left:0;
+  margin-right:0;
+}
+#home > .hero .hero-copy h1{max-width:660px}
+#home > .hero .hero-copy p{max-width:560px}
+#home > .hero .hero-actions{justify-content:flex-start}
+#home > .hero .hero-art{width:auto;margin:0;min-height:455px}
+
+/* Centre only the five main navigation links in the top header. */
+@media(min-width:701px){
+  .nav .links{flex:1;justify-content:center;gap:27px}
+  .nav .brand-lockup{flex:0 0 auto}
+  .nav .header-actions{flex:0 0 auto;margin-left:0}
+}
+@media(max-width:700px){
+  #home > .hero .hero-grid{grid-template-columns:minmax(0,1fr)}
+  #home > .hero .hero-copy,
+  #home > .hero .hero-copy .eyebrow,
+  #home > .hero .hero-copy h1,
+  #home > .hero .hero-copy p,
+  #home > .hero .hero-copy .trust-note{text-align:left}
+  #home > .hero .hero-actions{justify-content:flex-start}
+  #home > .hero .hero-art{width:100%;margin:28px auto 0;min-height:340px}
+}
+
+
+/* Brand-colour social sign-in wordmarks */
+.social-btn.google-btn .google-word{font-weight:700;letter-spacing:-.02em}
+.social-btn.google-btn .google-word span:nth-child(1),
+.social-btn.google-btn .google-word span:nth-child(4){color:#4285F4}
+.social-btn.google-btn .google-word span:nth-child(2),
+.social-btn.google-btn .google-word span:nth-child(6){color:#EA4335}
+.social-btn.google-btn .google-word span:nth-child(3){color:#FBBC05}
+.social-btn.google-btn .google-word span:nth-child(5){color:#34A853}
+.social-btn.facebook-btn .facebook-word{color:#1877F2;font-weight:700;letter-spacing:-.02em}
+
+
+/* Manually typed numeric schedule times: 24-hour HH:MM fields. */
+.time-entry{display:block;width:100%;min-width:0;min-height:54px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fffdfb;color:var(--ink);font:600 1rem "DM Sans",sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.time-entry::placeholder{color:#aaa;opacity:1}
+.time-entry:focus{outline:2px solid #f5b3aa;outline-offset:1px;border-color:var(--coral)}
+.time-entry:invalid:not(:placeholder-shown){border-color:#d96a60}
+.busy-row .time-entry{min-width:0}
+
+
+/* Mood tracker */
+.mood-tracker-section{background:#fffdfb}
+.mood-tracker-layout{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(280px,1.05fr);gap:24px;align-items:start}
+.mood-tracker-card,.mood-history-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
+.mood-tracker-card form{display:grid;gap:14px}
+.mood-tracker-label{font-weight:700;font-size:.84rem;color:var(--ink)}
+.mood-tracker-label span{font-weight:400;color:var(--muted)}
+.mood-tracker-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tracker-mood{border:1px solid var(--line);background:#fffaf7;border-radius:8px;padding:13px 7px;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:1.4rem;color:var(--ink)}
+.tracker-mood span{font-size:.78rem;font-weight:700}
+.tracker-mood.selected{background:#fff0eb;border-color:var(--coral);box-shadow:0 0 0 1px #f47d7240}
+#moodNote{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;resize:vertical;background:#fffdfb;color:var(--ink)}
+.mood-feedback{margin:0;min-height:1.2em;font-size:.8rem;color:var(--coral-dark)}
+.mood-privacy,.quiet-disclaimer{font-size:.74rem;line-height:1.6;color:var(--muted)}
+.mood-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mood-history-head h3{font:700 1.25rem Manrope;margin:8px 0 16px}
+.mood-history{display:grid;gap:10px}
+.mood-entry{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.mood-entry-emoji{font-size:1.45rem}
+.mood-entry strong{font-size:.86rem}
+.mood-entry time{display:block;font-size:.72rem;color:var(--muted);margin-top:3px}
+.mood-entry p{font-size:.8rem;color:var(--muted);margin:6px 0 0;white-space:pre-wrap}
+.mood-delete{border:0;background:#fff3ef;color:var(--coral-dark);border-radius:6px;padding:6px 9px;cursor:pointer}
+/* Virtual Quiet Room */
+.quiet-room-section{background:#f8f2f5}
+.quiet-room{position:relative;isolation:isolate;overflow:hidden;min-height:470px;border-radius:18px;background:linear-gradient(125deg,#e6e9f3 0%,#f7e7ed 43%,#e5e9e8 100%);display:grid;place-items:center;padding:48px 24px}
+.quiet-orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(14px);opacity:.7;animation:quietFloat 14s ease-in-out infinite alternate}
+.quiet-orb-one{width:310px;height:310px;left:6%;top:8%;background:radial-gradient(circle at 40% 35%,#fff 0,#c9d9e5 40%,#b5c6d6 72%,transparent 74%)}
+.quiet-orb-two{width:360px;height:360px;right:5%;top:12%;background:radial-gradient(circle at 40% 40%,#f9dce8 0,#d9b2c8 45%,#ae9bbd 72%,transparent 74%);animation-delay:-4s}
+.quiet-orb-three{width:300px;height:300px;left:38%;bottom:-28%;background:radial-gradient(circle at 40% 40%,#fff1d8 0,#f1cfb8 48%,#d9c4cd 72%,transparent 74%);animation-delay:-7s}
+.quiet-content{margin-inline:auto;max-width:680px;text-align:center;background:#ffffffb8;border:1px solid #ffffffc9;backdrop-filter:blur(12px);border-radius:16px;padding:36px 34px;box-shadow:0 16px 55px #5b536015}
+.quiet-room-tag{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:var(--coral-dark)}
+.quiet-content h3{font:800 clamp(2rem,5vw,3.4rem)/1.07 Manrope;letter-spacing:-.05em;color:var(--ink);margin:14px 0}
+.quiet-content h3 em{color:var(--coral);font-style:normal}
+.quiet-prompt{font:500 1rem/1.7 "DM Sans",sans-serif;color:#665c68;max-width:560px;margin:0 auto 22px}
+.quiet-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+.quiet-button,.quiet-prompt-button{border:1px solid #dfd0d7;background:#fffdfb;color:var(--ink);border-radius:7px;padding:11px 15px;font:700 .8rem "DM Sans",sans-serif;cursor:pointer}
+.quiet-button:hover,.quiet-prompt-button:hover{border-color:var(--coral);color:var(--coral-dark)}
+.quiet-button.active{background:#fff0eb;border-color:var(--coral);color:var(--coral-dark)}
+.quiet-stop{background:#f8f1f3}
+.quiet-prompt-button{margin-top:16px;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+.quiet-status{font-size:.72rem;color:#796f78;margin:5px 0 0}
+@keyframes quietFloat{from{transform:translate3d(-9px,4px,0) scale(.96)}to{transform:translate3d(12px,-9px,0) scale(1.05)}}
+@media(max-width:760px){.mood-tracker-layout{grid-template-columns:1fr}.quiet-room{min-height:520px;padding:20px 14px}.quiet-content{padding:28px 18px}.quiet-orb-one{left:-20%;top:0}.quiet-orb-two{right:-24%;top:15%}.mood-history-head{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.quiet-orb{animation:none}}
+
+
+/* Expanded daily mood tracker fields */
+.mood-extra-fields{display:grid;gap:17px;margin:4px 0 8px}
+.mood-fieldset{border:0;border-top:1px solid var(--line);padding:13px 0 0;margin:0;min-width:0}
+.mood-fieldset legend{padding:0;font-size:.85rem;font-weight:800;color:var(--ink);margin-bottom:10px}
+.choice-pills{display:flex;flex-wrap:wrap;gap:8px}
+.choice-pill{border:1px solid var(--line);background:#fffaf7;color:var(--ink);border-radius:999px;padding:9px 13px;font:600 .78rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.choice-pill:hover,.choice-pill.selected{background:#fff0eb;border-color:var(--coral);color:var(--coral-dark)}
+.star-rating{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.star-rating button{border:0;background:transparent;color:#d9d1cc;font-size:1.75rem;line-height:1;padding:2px;cursor:pointer}
+.star-rating button.selected{color:#e7a83e}
+.rating-caption{font-size:.75rem;color:var(--muted);margin-left:8px}
+.mood-entry-details{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mood-entry-chip{display:inline-flex;background:#fff4ef;color:#79646a;border-radius:999px;padding:4px 8px;font-size:.68rem}
+@media(max-width:560px){.choice-pill{font-size:.73rem;padding:8px 10px}.star-rating button{font-size:1.6rem}}
+
+
+/* Virtual Quiet Room dedicated page */
+.quiet-room-page-section{padding-top:10px}
+.quiet-room-hero{min-height:410px;margin:0 0 28px}
+.quiet-room-hero .quiet-content h2{font:800 clamp(2.2rem,5vw,3.7rem)/1.06 Manrope;letter-spacing:-.05em;color:var(--ink);margin:14px 0}
+.quiet-room-hero .quiet-content h2 em{color:var(--coral);font-style:normal}
+.quiet-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.quiet-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;min-width:0}
+.quiet-panel h2{font:800 1.45rem Manrope;color:var(--ink);margin:9px 0}
+.quiet-panel>p{font-size:.86rem;line-height:1.65;color:var(--muted)}
+.soundscape-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}
+.soundscape-choice{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:9px;background:#fffaf7;padding:12px;color:var(--ink);cursor:pointer}
+.soundscape-choice>span{grid-row:1/3;display:grid;place-items:center;background:#fff0eb;border-radius:8px;width:36px;height:36px;color:var(--coral-dark);font-size:1.35rem}
+.soundscape-choice b{font-size:.83rem}
+.soundscape-choice small{font-size:.7rem;color:var(--muted);margin-top:2px}
+.soundscape-choice:hover,.soundscape-choice.active{background:#fff0eb;border-color:var(--coral)}
+.volume-row{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:700;color:var(--ink);margin-top:18px}
+.volume-slider{width:100%;accent-color:var(--coral);margin:12px 0 4px;cursor:pointer}
+.sound-actions,.breathing-actions,.journal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.quiet-control-button{border:1px solid var(--line);border-radius:7px;background:#fffdfb;color:var(--ink);padding:10px 14px;font:700 .78rem "DM Sans",sans-serif;cursor:pointer}
+.quiet-control-button:hover:not(:disabled){border-color:var(--coral);color:var(--coral-dark)}
+.quiet-control-button:disabled{opacity:.5;cursor:not-allowed}
+.quiet-control-primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.quiet-control-primary:hover:not(:disabled){background:var(--coral-dark);color:#fff}
+.quiet-control-stop{background:#fff3ef;color:var(--coral-dark)}
+.quiet-status,.quiet-timer-status{font-size:.74rem!important;color:var(--muted);min-height:1.2em;margin-top:12px}
+.breathing-stage{display:grid;place-items:center;padding:18px 0 10px;min-height:220px}
+.breathing-orb{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#fff 0,#f9dce5 44%,#c7d9e5 100%);box-shadow:0 12px 45px #bf9cae3d;color:#5e5360;font:700 .9rem Manrope;transition:transform 1s ease,box-shadow 1s ease}
+.breathing-orb.inhale{transform:scale(1.18);box-shadow:0 16px 55px #b59bbd65}
+.breathing-orb.hold{transform:scale(1.18)}
+.breathing-orb.exhale{transform:scale(.84)}
+.breathing-count{text-align:center;font-size:.8rem!important;min-height:1.4em}
+.breathing-actions{justify-content:center}
+.timer-select-label{display:block;font-size:.8rem;font-weight:700;color:var(--ink);margin:20px 0 7px}
+.quiet-select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fffdfb;color:var(--ink);padding:12px;font:600 .9rem "DM Sans",sans-serif}
+.quiet-timer-display{font:800 clamp(2.8rem,8vw,4.2rem) Manrope;color:var(--coral);text-align:center;letter-spacing:.04em;margin:22px 0 4px;font-variant-numeric:tabular-nums}
+.timer-panel .breathing-actions{justify-content:flex-start}
+.reflection-panel textarea{width:100%;min-height:135px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:#fffdfb;color:var(--ink);padding:13px;font:inherit;font-size:.88rem;line-height:1.6}
+.quiet-disclaimer{margin-top:20px}
+@media(max-width:760px){.quiet-feature-grid{grid-template-columns:1fr}.quiet-room-hero{min-height:360px}.quiet-panel{padding:21px}}
+@media(max-width:420px){.soundscape-grid{grid-template-columns:1fr}.breathing-orb{width:132px;height:132px}}
+
+
+/* Smarter schedule maker: unavailable periods, recovery time and exports */
+.schedule-settings{grid-template-columns:repeat(3,minmax(0,1fr))}
+.schedule-settings input[type="date"]{min-height:54px;width:100%;border:1px solid var(--line);border-radius:9px;background:#fffdfb;padding:12px;color:var(--ink);font:600 .92rem "DM Sans",sans-serif}
+.recovery-settings{margin:18px 0 20px;padding:16px 18px;border:1px solid #efddd5;border-left:4px solid var(--coral);border-radius:8px;background:#fff9f6}
+.recovery-settings label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;font-weight:700;color:var(--ink)}
+.recovery-settings select{border:1px solid var(--line);border-radius:7px;background:white;padding:9px 12px;color:var(--ink);font:600 .82rem "DM Sans",sans-serif}
+.recovery-settings p,.tool-hint{font-size:.76rem;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.break-row{display:grid;grid-template-columns:105px 105px minmax(160px,1fr) 32px;gap:10px;align-items:end;margin-bottom:10px}
+.break-row label{font-size:.78rem;font-weight:700;color:var(--ink);display:grid;gap:6px}
+.break-row .time-entry{min-width:0}
+.schedule-export-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.schedule-export-button{border:1px solid var(--line);border-radius:8px;padding:11px 15px;background:#fffdfb;color:var(--ink);font:700 .8rem "DM Sans",sans-serif;cursor:pointer}
+.schedule-export-button.primary{background:#fff0eb;border-color:#efc8c0;color:var(--coral-dark)}
+.schedule-export-button:hover{border-color:var(--coral)}
+.schedule-export-note{font-size:.74rem;line-height:1.6;color:var(--muted);margin:10px 0 0}
+.schedule-item.busy .schedule-label{color:#76627e}
+.schedule-item.blocked .schedule-label{color:#8d695d}
+.schedule-item.recovery .schedule-label{color:var(--coral-dark)}
+.schedule-item.task .schedule-label{color:var(--ink)}
+.schedule-validation{padding:12px 14px;border:1px solid #efc5bb;background:#fff4f0;border-radius:8px;color:#9d4e48;font-size:.82rem;line-height:1.6}
+@media(max-width:800px){
+ .schedule-settings{grid-template-columns:1fr 1fr}
+ .break-row{grid-template-columns:1fr 1fr 32px}
+ .break-row .reason-field{grid-column:1/3;grid-row:2}
+ .break-row .remove-row{grid-column:3;grid-row:1}
+}
+@media(max-width:560px){
+ .schedule-settings{grid-template-columns:1fr}
+ .recovery-settings label{align-items:flex-start;flex-direction:column}
+ .break-row{grid-template-columns:1fr 1fr 32px}
+ .schedule-export-actions{display:grid;grid-template-columns:1fr}
+}
+@media print{
+ body *{visibility:hidden!important}
+ #scheduleOutput,#scheduleOutput *{visibility:visible!important}
+ .tools-modal{display:block!important;position:static!important;padding:0!important;background:white!important}
+ .tools-panel{display:block!important;position:static!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;border-radius:0!important;background:white!important}
+ .tools-content{padding:0!important}
+ #scheduleOutput{position:fixed!important;inset:0!important;width:100%!important;padding:22px!important;background:#fff!important;overflow:visible!important}
+ .schedule-export-actions,.schedule-export-note{display:none!important}
+ .schedule-day{border:0!important;padding:0!important}
+}
+
+
+/* 12/24-hour time format and weekly weekday selection */
+.schedule-settings{grid-template-columns:repeat(4,minmax(0,1fr))}
+.time-format-select{display:block;width:100%;min-height:54px;border:1px solid var(--line);border-radius:9px;background:#fffdfb;color:var(--ink);padding:12px 14px;font:600 .92rem "DM Sans",sans-serif}
+.time-input-wrap{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.time-input-wrap .time-entry{flex:1;min-width:0}
+.time-period{width:76px;min-height:54px;border:1px solid var(--line);border-radius:9px;background:#fffdfb;color:var(--ink);padding:8px 10px;font:700 .82rem "DM Sans",sans-serif}
+.time-period[hidden]{display:none!important}
+.weekday-picker{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.weekday-label{font-size:.8rem;font-weight:800;color:var(--ink)}
+.weekday-circles{display:flex;align-items:center;gap:8px}
+.weekday-circle{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fffdfb;color:var(--muted);font:700 .72rem "DM Sans",sans-serif;display:grid;place-items:center;cursor:pointer;transition:all .16s}
+.weekday-circle.active{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 2px 8px #f47d7230}
+.weekday-circle:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.schedule-repeat-note{font-size:.73rem;color:var(--muted);margin:5px 0 12px}
+@media(max-width:800px){.schedule-settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.schedule-settings{grid-template-columns:1fr}.weekday-picker{align-items:flex-start;flex-direction:column}.weekday-circles{gap:6px}.weekday-circle{width:32px;height:32px}.time-period{width:70px}}
+
+
+/* Time format control belongs to the Busy Times section and governs every schedule time. */
+.schedule-settings{grid-template-columns:repeat(3,minmax(0,1fr))}
+.busy-subhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.busy-subhead>strong{margin-right:auto}
+.busy-format-control{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.busy-format-control .time-format-select{width:154px;min-height:38px;padding:7px 10px;font-size:.8rem}
+@media(max-width:560px){
+  .schedule-settings{grid-template-columns:1fr}
+  .busy-subhead{align-items:flex-start}
+  .busy-format-control{order:3;width:100%;justify-content:space-between}
+  .busy-format-control .time-format-select{width:150px}
+}
+
+
+/* Tools chooser and two independent tool popups */
+.tools-menu-panel{width:min(700px,100%)}
+.focus-popup-panel{width:min(720px,100%)}
+.tool-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.tool-choice{position:relative;min-height:190px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tool-choice:hover{transform:translateY(-2px);border-color:var(--coral);box-shadow:0 12px 30px #0000000c}
+.tool-choice-number{font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--coral)}
+.tool-choice strong{font:800 1.2rem Manrope;color:var(--ink)}
+.tool-choice small{font-size:.82rem;line-height:1.55;color:var(--muted);max-width:260px}
+.tool-choice-arrow{position:absolute;right:20px;bottom:18px;color:var(--coral);font-size:1.15rem}
+.schedule-time-format{display:flex;align-items:center;justify-content:flex-start;margin:0 0 16px}
+.schedule-time-format label{display:flex;align-items:center;gap:12px;font-size:.82rem;font-weight:800;color:var(--ink)}
+.schedule-time-format select{width:160px;min-width:160px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);padding:8px 12px;font:600 .84rem "DM Sans",sans-serif}
+.schedule-popup-content .tool-view{display:block}
+.focus-popup-panel .focus-card{margin-top:20px}
+@media(max-width:600px){.tool-choice-grid{grid-template-columns:1fr}.tool-choice{min-height:150px}.schedule-time-format label{width:100%;justify-content:space-between}.schedule-time-format select{min-width:130px}}
+
+
+/* Persistent light/dark appearance */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#f2edf3;--muted:#b7aebb;--coral:#f47d72;--coral-dark:#ff9388;
+  --peach:#2b202a;--cream:#151219;--lav:#2a2231;--purple:#c3a5e8;--line:#382f3c;--white:#211a26;
+}
+html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
+html[data-theme="dark"] .top{background:#1b1620f2;border-color:#352a38}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .brand-lockup .brand{color:#f7f1f7}
+html[data-theme="dark"] .brand-tagline{color:#d0c5d2}
+html[data-theme="dark"] .links{color:#d7cfd9}
+html[data-theme="dark"] .links a,html[data-theme="dark"] .nav-text-button{color:#d7cfd9}
+html[data-theme="dark"] .links a:hover,html[data-theme="dark"] .nav-text-button:hover{color:var(--coral)}
+html[data-theme="dark"] .values,html[data-theme="dark"] .quote-band,html[data-theme="dark"] .blog-section,
+html[data-theme="dark"] .chat-section,html[data-theme="dark"] .checkin-section{background:#241d27!important}
+html[data-theme="dark"] .feature,html[data-theme="dark"] .note-box,html[data-theme="dark"] .check-card,
+html[data-theme="dark"] .resource,html[data-theme="dark"] .quote,html[data-theme="dark"] .chatbox,
+html[data-theme="dark"] .blog-form-card,html[data-theme="dark"] .blog-stories,html[data-theme="dark"] .checkin-modal-panel,
+html[data-theme="dark"] .tools-panel,html[data-theme="dark"] .admin-panel,html[data-theme="dark"] .account-card,
+html[data-theme="dark"] .mood-tracker-card,html[data-theme="dark"] .mood-history-card,html[data-theme="dark"] .quiet-panel,
+html[data-theme="dark"] .support,html[data-theme="dark"] .pending-card,html[data-theme="dark"] .schedule-day,
+html[data-theme="dark"] .focus-card{background:#211a26!important;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .hero-note,html[data-theme="dark"] .feature-icon,html[data-theme="dark"] .support-card,
+html[data-theme="dark"] .blog-safety,html[data-theme="dark"] .result,html[data-theme="dark"] .tool-choice,
+html[data-theme="dark"] .mood-graph-box,html[data-theme="dark"] .mood-history,
+html[data-theme="dark"] .recovery-settings,html[data-theme="dark"] .start-buffer-setting,
+html[data-theme="dark"] .safety-followup,html[data-theme="dark"] .support-prompt{
+  background:#2b222e!important;color:var(--ink);border-color:var(--line)
+}
+html[data-theme="dark"] .popup-brandbar{background:#1b1620!important;border-color:var(--line)}
+html[data-theme="dark"] .tools-dropdown{background:#211a26;border-color:#443849;box-shadow:0 18px 48px #0008}
+html[data-theme="dark"] .tools-dropdown-link{color:var(--ink);border-color:#382f3c}
+html[data-theme="dark"] .tools-dropdown-link:hover{background:#302535}
+html[data-theme="dark"] .tools-dropdown-link small{color:var(--muted)}
+html[data-theme="dark"] .tools-dropdown-number,html[data-theme="dark"] .tools-dropdown-arrow{color:var(--coral)}
+html[data-theme="dark"] .account-btn,html[data-theme="dark"] .theme-toggle{background:transparent;color:#eee5ef;border-color:transparent}
+html[data-theme="dark"] .account-btn:hover,html[data-theme="dark"] .theme-toggle:hover{color:var(--coral)}
+html[data-theme="dark"] .mood,html[data-theme="dark"] .topic,html[data-theme="dark"] .next-choice,
+html[data-theme="dark"] .choice-pill,html[data-theme="dark"] .social-btn,html[data-theme="dark"] .account-auth-form input,
+html[data-theme="dark"] .tools-content input,html[data-theme="dark"] .tools-content select,html[data-theme="dark"] .tools-content textarea,
+html[data-theme="dark"] .time-entry,html[data-theme="dark"] .schedule-settings input,
+html[data-theme="dark"] .time-period,html[data-theme="dark"] .time-format-select,html[data-theme="dark"] .quiet-select,
+html[data-theme="dark"] #moodNote,html[data-theme="dark"] .reflection-panel textarea,
+html[data-theme="dark"] .reply-form input,html[data-theme="dark"] .reply-form textarea{
+  background:#1a1520!important;color:var(--ink)!important;border-color:#443849!important
+}
+html[data-theme="dark"] .mood.selected,html[data-theme="dark"] .topic.selected,html[data-theme="dark"] .next-choice.selected,
+html[data-theme="dark"] .choice-pill.selected{background:#3a2935!important;border-color:var(--coral)!important}
+html[data-theme="dark"] .progress{background:#382f3a}
+html[data-theme="dark"] .quote-band h2,html[data-theme="dark"] .section h2,html[data-theme="dark"] .section h3,
+html[data-theme="dark"] .feature h3,html[data-theme="dark"] .resource h3,html[data-theme="dark"] .tools-content h2{color:var(--ink)}
+html[data-theme="dark"] .chat-avatar,html[data-theme="dark"] .bubble.bot{background:#302738;color:var(--ink)}
+html[data-theme="dark"] .footer{background:#211a25;color:#d4cbd7}
+html[data-theme="dark"] .schedule-item{border-color:#3a303f}
+html[data-theme="dark"] .schedule-item .schedule-label{color:var(--ink)}
+html[data-theme="dark"] .schedule-item .schedule-detail{color:var(--muted)}
+html[data-theme="dark"] .remove-row,html[data-theme="dark"] .reject-btn{background:#38252d;color:#ffaaa0}
+html[data-theme="dark"] .approve-btn{background:#24372e;color:#b7e1c4}
+html[data-theme="dark"] .tools-close,html[data-theme="dark"] .account-close{background:#2a2230;color:var(--ink);border-color:#443849}
+html[data-theme="dark"] .account-avatar{background:#382832;color:var(--coral)}
+html[data-theme="dark"] .mood-entry-chip{background:#382b36;color:#ded0d9}
+html[data-theme="dark"] .quiet-room{background:linear-gradient(125deg,#252333 0%,#342532 43%,#242b2d 100%)}
+html[data-theme="dark"] .quiet-content{background:#201a25d9;border-color:#514252}
+html[data-theme="dark"] .quiet-content h2,html[data-theme="dark"] .quiet-content h3{color:var(--ink)}
+html[data-theme="dark"] .quiet-prompt{color:#d0c5d1}
+html[data-theme="dark"] .quiet-button,html[data-theme="dark"] .quiet-control-button{background:#2b2230;color:var(--ink);border-color:#4a3b4e}
+html[data-theme="dark"] .nav-btn,html[data-theme="dark"] .btn{color:#fff}
+html[data-theme="dark"] .tools-modal,html[data-theme="dark"] .admin-modal,html[data-theme="dark"] .account-modal,
+html[data-theme="dark"] .checkin-modal{background:#342a3bba}
+html[data-theme="dark"] .checkin-modal-panel,html[data-theme="dark"] .checkin-modal-frame{background:#211a26}
+html[data-theme="dark"] .checkin-modal-close{background:#302536!important;color:#f4edf5!important;border-color:#514252!important}
+html[data-theme="dark"] .checkin-modal{background:rgba(17,13,20,.78)!important;backdrop-filter:blur(8px)}
+html[data-theme="dark"] .resource-body,html[data-theme="dark"] .resource-body p{color:var(--muted)}
+html[data-theme="dark"] .mood-entry{border-color:#382f3c}
+html[data-theme="dark"] .mood-entry p{color:var(--muted)}
+/* Header theme switch */
+.header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+.theme-toggle{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#5e5662;display:grid;place-items:center;padding:8px;cursor:pointer;transition:background .18s,color .18s}
+.theme-toggle:hover{background:#f5eee9;color:var(--coral-dark)}
+.theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-icon-sun{display:none}
+html[data-theme="dark"] .theme-icon-sun{display:block}
+html[data-theme="dark"] .theme-icon-moon{display:none}
+html[data-theme="dark"] .theme-toggle{color:#eee5ef}
+.theme-toggle:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+/* Tools dropdown styled for Unsaid, with a light floating card */
+.nav-tools{position:relative;display:flex;align-items:center}
+.tools-trigger{display:inline-flex;align-items:center;gap:7px}
+.tools-trigger svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;transition:transform .18s}
+.tools-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;top:calc(100% + 17px);right:-28px;width:min(330px,calc(100vw - 32px));padding:10px;background:#fffdfb;border:1px solid #eee4df;border-radius:12px;box-shadow:0 16px 42px #261b241c;z-index:1000}
+.tools-dropdown[hidden]{display:none!important}
+.tools-dropdown-link{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:11px;padding:14px 13px;border-radius:8px;color:var(--ink);transition:background .16s}
+.tools-dropdown-link+.tools-dropdown-link{border-top:1px solid #f0e8e3}
+.tools-dropdown-link:hover{background:#fff4ef}
+.tools-dropdown-number{font-size:.67rem;font-weight:800;letter-spacing:.1em;color:var(--coral-dark)}
+.tools-dropdown-copy{display:grid;gap:3px}
+.tools-dropdown-copy strong{font:700 .9rem Manrope,sans-serif;color:var(--ink)}
+.tools-dropdown-copy small{font-size:.72rem;line-height:1.45;color:var(--muted)}
+.tools-dropdown-arrow{font-size:1rem;color:var(--coral-dark)}
+@media(max-width:650px){
+ .header-actions{gap:5px}
+ .theme-toggle{width:34px;height:34px;padding:7px}
+ .tools-dropdown{position:static;width:100%;margin-top:8px;box-shadow:none}
+ .nav-tools{width:100%;display:block}
+ .nav-tools .tools-trigger{width:100%;justify-content:flex-start}
+}
+
+
+/* Editable schedule planner */
+.schedule-editor{margin:18px 0 20px;padding:18px 18px 14px;border:1px solid var(--line);border-radius:10px;background:var(--cream)}
+.schedule-editor-heading h3{font:800 1.05rem Manrope,sans-serif;color:var(--ink);margin:5px 0}
+.schedule-editor-heading p{font-size:.78rem;line-height:1.55;color:var(--muted);margin:0 0 15px}
+.schedule-edit-columns{display:grid;grid-template-columns:112px 112px minmax(130px,1.1fr) minmax(150px,1fr) 30px;gap:9px;padding:0 0 7px;color:var(--muted);font-size:.68rem;font-weight:800}
+.schedule-edit-row{display:grid;grid-template-columns:112px 112px minmax(130px,1.1fr) minmax(150px,1fr) 30px;gap:9px;align-items:end;padding:10px 0;border-top:1px solid var(--line)}
+.schedule-edit-row label{display:grid;gap:5px;min-width:0;color:var(--muted);font-size:.68rem;font-weight:700}
+.schedule-edit-row input{width:100%;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);padding:9px 10px;font:600 .76rem "DM Sans",sans-serif}
+.schedule-edit-row input:focus{outline:2px solid #f47d7260;border-color:var(--coral)}
+.schedule-edit-row .time-input-wrap{display:flex;align-items:center;gap:4px;min-width:0}
+.schedule-edit-row .time-input-wrap .time-entry{flex:1;min-width:0}
+.schedule-edit-row .time-period{width:58px;min-height:40px;padding:5px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);font-size:.7rem}
+.schedule-edit-remove{width:30px;height:40px;border:0;border-radius:7px;background:#fff0ed;color:#d9665e;font-size:1.15rem;font-weight:700;cursor:pointer}
+.schedule-edit-remove:hover{background:#fbe0da}
+.schedule-editor-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.schedule-edit-feedback{font-size:.72rem;line-height:1.5;color:var(--muted)}
+.schedule-edit-feedback:empty{display:none}
+.schedule-preview-heading{margin-bottom:10px}
+.schedule-day{margin-top:18px}
+.schedule-export-actions{margin-top:18px}
+@media(max-width:760px){
+ .schedule-edit-columns{display:none}
+ .schedule-edit-row{grid-template-columns:1fr 1fr 32px;gap:8px}
+ .schedule-edit-row .schedule-edit-activity{grid-column:1/3;grid-row:2}
+ .schedule-edit-row .schedule-edit-note{grid-column:1/3;grid-row:3}
+ .schedule-edit-row .schedule-edit-remove{grid-column:3;grid-row:1}
+}
+@media(max-width:420px){
+ .schedule-editor{padding:14px 11px}
+ .schedule-edit-row input{padding:8px 7px;font-size:.72rem}
+}
+html[data-theme="dark"] .schedule-editor{background:#211a26;border-color:var(--line)}
+html[data-theme="dark"] .schedule-edit-row input,html[data-theme="dark"] .schedule-edit-row .time-period{background:#1a1520;color:var(--ink);border-color:#443849}
+html[data-theme="dark"] .schedule-edit-remove{background:#38252d;color:#ffaaa0}
+
+
+/* Global dark-theme form and control normalisation */
+html[data-theme="dark"] body,
+html[data-theme="dark"] main{background:#17131b;color:#f2edf3}
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .time-entry,
+html[data-theme="dark"] .time-period,
+html[data-theme="dark"] .time-format-select,
+html[data-theme="dark"] .schedule-settings input,
+html[data-theme="dark"] .schedule-settings select,
+html[data-theme="dark"] .schedule-edit-row input,
+html[data-theme="dark"] .schedule-edit-row select,
+html[data-theme="dark"] .account-auth-form input,
+html[data-theme="dark"] .tools-content input,
+html[data-theme="dark"] .tools-content select,
+html[data-theme="dark"] .tools-content textarea,
+html[data-theme="dark"] .reply-form input,
+html[data-theme="dark"] .reply-form textarea,
+html[data-theme="dark"] .chat-form input,
+html[data-theme="dark"] #moodNote,
+html[data-theme="dark"] .reflection-panel textarea{
+  background-color:#211a26!important;color:#f2edf3!important;border-color:#493d4d!important;
+  color-scheme:dark;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#a99eae!important;opacity:1}
+html[data-theme="dark"] fieldset,
+html[data-theme="dark"] .mood-fieldset,
+html[data-theme="dark"] .check-card,
+html[data-theme="dark"] .checkin-card,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .question,
+html[data-theme="dark"] .form-section,
+html[data-theme="dark"] .schedule-editor,
+html[data-theme="dark"] .schedule-settings,
+html[data-theme="dark"] .schedule-preview,
+html[data-theme="dark"] .resource-card,
+html[data-theme="dark"] .quiet-content,
+html[data-theme="dark"] .reflection-panel{
+  background-color:#211a26!important;color:#f2edf3!important;border-color:#493d4d!important;
+}
+html[data-theme="dark"] label,
+html[data-theme="dark"] legend,
+html[data-theme="dark"] .mood-tracker-label,
+html[data-theme="dark"] .mood-fieldset legend{color:#eee6f0!important}
+html[data-theme="dark"] option{background:#211a26;color:#f2edf3}
+html[data-theme="dark"] input[type="checkbox"],
+html[data-theme="dark"] input[type="radio"]{accent-color:#f47d72}
+html[data-theme="dark"] .tracker-mood,
+html[data-theme="dark"] .choice-pill,
+html[data-theme="dark"] .topic,
+html[data-theme="dark"] .next-choice,
+html[data-theme="dark"] .mood,
+html[data-theme="dark"] .tool-choice,
+html[data-theme="dark"] .social-btn{
+ background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important;
+}
+html[data-theme="dark"] .tracker-mood.selected,
+html[data-theme="dark"] .choice-pill.selected,
+html[data-theme="dark"] .mood.selected{background:#3a2935!important;border-color:#f47d72!important;color:#fff!important}
+html[data-theme="dark"] .mood-graph-box,
+html[data-theme="dark"] .mood-history,
+html[data-theme="dark"] .mood-entry,
+html[data-theme="dark"] .mood-history-card{background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important}
+html[data-theme="dark"] .mood-entry time,
+html[data-theme="dark"] .mood-entry p,
+html[data-theme="dark"] .mood-graph-heading span{color:#b9adbd!important}
+html[data-theme="dark"] .btn.secondary,
+html[data-theme="dark"] button.secondary{background:#302535!important;color:#f2edf3!important;border-color:#514454!important}
+html[data-theme="dark"] .progress{background:#493d4d!important}
+html[data-theme="dark"] .checkin-section,
+html[data-theme="dark"] .chat-section,
+html[data-theme="dark"] .support,
+html[data-theme="dark"] .mood-tracker-section,
+html[data-theme="dark"] .section{background:#17131b!important}
+html[data-theme="dark"] .support-card,
+html[data-theme="dark"] .note-box,
+html[data-theme="dark"] .result,
+html[data-theme="dark"] .chatbox,
+html[data-theme="dark"] .chat-form,
+html[data-theme="dark"] .resource,
+html[data-theme="dark"] .feature{background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important}
+
+
+/* Consistent dark-mode surfaces for every form control and popup on every page. */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] textarea, html[data-theme="dark"] select,
+html[data-theme="dark"] .choice-pill, html[data-theme="dark"] .quiet-button,
+html[data-theme="dark"] .quiet-prompt-button, html[data-theme="dark"] .soundscape-choice,
+html[data-theme="dark"] .mood-choice, html[data-theme="dark"] .resource-detail,
+html[data-theme="dark"] .result, html[data-theme="dark"] .note-box,
+html[data-theme="dark"] .checkin-option, html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .schedule-edit-row input,
+html[data-theme="dark"] .schedule-editor input,
+html[data-theme="dark"] .schedule-editor select {
+  background:#1a1520!important;color:#f1eaf2!important;border-color:#493d4d!important;color-scheme:dark;
+}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#a99cab!important;opacity:1}
+html[data-theme="dark"] .quiet-content{background:#211a26df!important;border-color:#493d4d!important;color:#f1eaf2!important}
+html[data-theme="dark"] .breathing-orb{background:radial-gradient(circle at 35% 30%,#66536d 0,#49354f 48%,#293b46 100%)!important;color:#f5edf6!important;box-shadow:0 12px 45px #0007!important;border:1px solid #74617a}
+html[data-theme="dark"] .soundscape-choice>span{background:#382b3a!important;color:#ff9b91!important;border:1px solid #594456}
+html[data-theme="dark"] .quiet-room-hero .quiet-content{background:#211a26df!important}
+html[data-theme="dark"] .quiet-orb{opacity:.22!important;filter:saturate(.55) brightness(.65)}
+html[data-theme="dark"] .quiet-control-stop{background:#382832!important;color:#ffaaa0!important}
+html[data-theme="dark"] .breathing-stage{background:transparent!important}
+html[data-theme="dark"] .quiet-room-section{background:#17131b!important}
+html[data-theme="dark"] .resource-top{filter:brightness(.78) saturate(.9)}
+html[data-theme="dark"] .popup-brandbar{justify-content:center!important}
+
+.popup-brandbar{display:flex!important;justify-content:center!important;align-items:center!important;position:sticky!important}
+.popup-brandbar .popup-brand{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+
+/* UNSAID accessibility and dark-mode refinement */
+html[data-theme="dark"]{
+  --cream:#1b1720;
+  --muted:#d0c5d2;
+  --line:#493d4d;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] main{background-color:#1b1720}
+html[data-theme="dark"] .hero-note p,
+html[data-theme="dark"] .value p,
+html[data-theme="dark"] .quiet-prompt,
+html[data-theme="dark"] .resource-body p,
+html[data-theme="dark"] .page-intro p,
+html[data-theme="dark"] .section-head p,
+html[data-theme="dark"] .feature p,
+html[data-theme="dark"] .support-card p{
+  color:#f0c1b9!important;
+}
+html[data-theme="dark"] .values,
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .quote-band,
+html[data-theme="dark"] .blog-section,
+html[data-theme="dark"] .chat-section,
+html[data-theme="dark"] .checkin-section,
+html[data-theme="dark"] .quiet-room-section{
+  background-color:#211b27!important;
+}
+html[data-theme="dark"] .tools-modal,
+html[data-theme="dark"] .admin-modal,
+html[data-theme="dark"] .account-modal,
+html[data-theme="dark"] .checkin-modal{
+  background:rgba(52,42,59,.78)!important;
+  backdrop-filter:blur(5px);
+}
+.popup-brandbar{min-height:82px!important}
+.popup-brand-lockup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.popup-brand-lockup .popup-brand{position:static!important;transform:none!important;display:block}
+.popup-brand-tagline{font:500 .62rem/1.2 "DM Sans",sans-serif;letter-spacing:.035em;color:#8b808b}
+html[data-theme="dark"] .popup-brand-tagline{color:#e0d3e3}
+html[data-theme="dark"] .popup-brand{color:#f7f1f7}
+
+</style>
+<style>
+
+/* Navigation-to-content spacing: halve the introduction's top gap. */
+main > section.page-intro { padding-top: 24px !important; }
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap nav">
+<div class="brand-lockup"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="brand-tagline">for the things you never said out loud.</span></div>
+<button aria-label="Toggle navigation" class="menu" id="menuBtn">☰</button>
+<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a>
+<a href="index.html#support">Find help</a><a href="resources.html">Resources</a><a href="quiet-room.html" aria-current="page">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
+  <button class="nav-text-button tools-trigger" id="openTools" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdown">
+    Tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+  </button>
+  <div class="tools-dropdown" id="toolsDropdown" hidden>
+    <a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker">
+      <span class="tools-dropdown-number">01</span>
+      <span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span>
+      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule">
+      <span class="tools-dropdown-number">01</span>
+      <span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span>
+      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus">
+      <span class="tools-dropdown-number">02</span>
+      <span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span>
+      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div></nav>
+<div class="header-actions">
+<button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
+  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+</button>
+<button class="account-btn" id="openAccount" type="button" aria-label="Account" title="Account">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.8-3.6 3.2-5.4 7.2-5.4s6.4 1.8 7.2 5.4"></path></svg>
+</button>
+<a class="nav-btn" href="wellbeing-checkin.html">Start check-in</a>
+</div>
+</div>
+</header>
+<main id="quietRoomPage">
+<section class="wrap page-intro">
+  <div class="eyebrow">UNSAID. · YOUR PERSONAL PAUSE</div>
+  <h1>Virtual Quiet Room<br><span>a little space to breathe.</span></h1>
+  <p>A calm, distraction-light space for a reset. Choose a soundscape, follow a gentle breathing rhythm, set a small pause timer or use a reflection prompt. Everything is optional.</p>
+  <div class="page-linkbar"><a href="index.html">← Back to homepage</a></div>
+</section>
+
+<section class="quiet-room-section quiet-room-page-section">
+  <div class="wrap">
+    <div class="quiet-room quiet-room-hero">
+      <div class="quiet-orb quiet-orb-one"></div><div class="quiet-orb quiet-orb-two"></div><div class="quiet-orb quiet-orb-three"></div>
+      <div class="quiet-content">
+        <div class="quiet-room-tag">YOUR MOMENT · NO RUSH</div>
+        <h2>Let the noise<br><em>settle for a moment.</em></h2>
+        <p class="quiet-prompt" id="quietPrompt">What is one thing you can give yourself permission to put down for now?</p>
+        <button class="quiet-prompt-button" type="button" id="newQuietPrompt">Give me another reflection prompt ↗</button>
+      </div>
+    </div>
+
+    <div class="quiet-feature-grid">
+      <article class="quiet-panel sound-panel">
+        <div class="eyebrow">01 · SOUNDScAPES</div>
+        <h2>Set the atmosphere.</h2>
+        <p>Pick a gentle background sound. Audio starts only when you choose it.</p>
+        <div class="soundscape-grid">
+          <button class="soundscape-choice" type="button" data-sound="soft"><span>〰</span><b>Soft tones</b><small>Slow, gentle notes</small></button>
+          <button class="soundscape-choice" type="button" data-sound="rain"><span>☂</span><b>Gentle rain</b><small>Soft filtered rainfall</small></button>
+          <button class="soundscape-choice" type="button" data-sound="ocean"><span>≈</span><b>Ocean waves</b><small>Slow rolling ambience</small></button>
+          <button class="soundscape-choice" type="button" data-sound="forest"><span>⌁</span><b>Forest breeze</b><small>Airy ambience and soft chirps</small></button>
+        </div>
+        <div class="volume-row">
+          <label for="quietVolume">Volume</label><output id="volumeValue" for="quietVolume">30%</output>
+        </div>
+        <input id="quietVolume" class="volume-slider" type="range" min="0" max="100" value="30" aria-label="Ambient sound volume">
+        <div class="sound-actions">
+          <button class="quiet-control-button" type="button" id="muteSound">Mute</button>
+          <button class="quiet-control-button quiet-control-stop" type="button" id="stopSound">Stop sound</button>
+        </div>
+        <p class="quiet-status" id="quietStatus" aria-live="polite">Sound is off. Choose a soundscape to begin.</p>
+      </article>
+
+      <article class="quiet-panel breathing-panel">
+        <div class="eyebrow">02 · GUIDED BREATHING</div>
+        <h2>Follow a gentle rhythm.</h2>
+        <p>Try a slow 4–2–6 rhythm. Keep breathing naturally; stop if it feels uncomfortable.</p>
+        <div class="breathing-stage" id="breathingStage">
+          <div class="breathing-orb" id="breathingOrb"><span id="breathingLabel">Ready?</span></div>
+        </div>
+        <p class="breathing-count" id="breathingCount">A calm moment starts when you are ready.</p>
+        <div class="breathing-actions">
+          <button class="quiet-control-button quiet-control-primary" type="button" id="startBreathing">Start</button>
+          <button class="quiet-control-button" type="button" id="pauseBreathing" disabled>Pause</button>
+          <button class="quiet-control-button" type="button" id="resetBreathing">Reset</button>
+        </div>
+      </article>
+
+      <article class="quiet-panel timer-panel">
+        <div class="eyebrow">03 · PAUSE TIMER</div>
+        <h2>Take a little break.</h2>
+        <p>Choose a short amount of time for a quiet pause, no tasks required.</p>
+        <label class="timer-select-label" for="quietTimerLength">How long would you like?</label>
+        <select id="quietTimerLength" class="quiet-select">
+          <option value="120">2 minutes</option><option value="300" selected>5 minutes</option><option value="600">10 minutes</option><option value="900">15 minutes</option>
+        </select>
+        <div class="quiet-timer-display" id="quietTimerDisplay">05:00</div>
+        <p class="quiet-timer-status" id="quietTimerStatus" aria-live="polite">Your timer is ready.</p>
+        <div class="breathing-actions">
+          <button class="quiet-control-button quiet-control-primary" type="button" id="startQuietTimer">Start timer</button>
+          <button class="quiet-control-button" type="button" id="resetQuietTimer">Reset</button>
+        </div>
+      </article>
+
+      <article class="quiet-panel reflection-panel">
+        <div class="eyebrow">04 · PRIVATE REFLECTION</div>
+        <h2>Write without pressure.</h2>
+        <p>Use this space to put a thought into words. It is saved only in this browser on this device.</p>
+        <textarea id="quietJournal" rows="5" maxlength="1500" placeholder="What's on your mind? You don't have to make it perfect..."></textarea>
+        <div class="journal-actions">
+          <button class="quiet-control-button quiet-control-primary" type="button" id="saveQuietJournal">Save reflection</button>
+          <button class="quiet-control-button" type="button" id="clearQuietJournal">Clear</button>
+        </div>
+        <p class="quiet-status" id="journalStatus" aria-live="polite"></p>
+      </article>
+    </div>
+    <p class="quiet-disclaimer">The Quiet Room is an optional relaxation and reflection space, not treatment or crisis support. If you feel unsafe or need urgent help, leave this activity and contact a trusted person or emergency support.</p>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-row"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><p>Check in. Understand. Find your next step.</p><div class="footer-links"><a href="wellbeing-checkin.html">Check-in</a><a href="#support">Find help</a><a href="resources.html">Resources</a><a href="blog.html">Unsaid</a></div></div><small>unsaid. is a student project prototype. It does not diagnose, treat or replace professional care. Support details should be verified before public use.</small></div></footer>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+$("#menuBtn")?.addEventListener("click", () => $("#navLinks")?.classList.toggle("open"));
+$$(".links a").forEach(a => a.addEventListener("click", () => $("#navLinks")?.classList.remove("open")));
+const chatLog = $("#chatLog");
+function addBubble(text, type) {
+  const node = document.createElement("div");
+  node.className = `bubble ${type}`;
+  node.textContent = text;
+  chatLog.appendChild(node);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+const crisisPattern = /\b(suicide|kill myself|end my life|want to die|hurt myself|self[- ]harm|overdose|can't stay safe|cannot stay safe)\b/i;
+async function sendMessage(message) {
+  const clean = message.trim();
+  if (!clean) return;
+  addBubble(clean, "user");
+  if (crisisPattern.test(clean)) {
+    addBubble("I'm sorry things feel so difficult. This chat cannot provide crisis care. If you may act on these thoughts or are in immediate danger, call India's emergency number 112 or go to the nearest emergency department. You can also contact Tele-MANAS at 14416 and reach out to someone you trust who can stay with you.", "bot");
+    return;
+  }
+  const pending = document.createElement("div");
+  pending.className = "bubble bot";
+  pending.textContent = "One moment…";
+  chatLog.appendChild(pending);
+  try {
+    const response = await fetch("/api/companion", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({message: clean})
+    });
+    const data = await response.json();
+    pending.textContent = data.reply || data.error || "Please use the support directory above.";
+  } catch {
+    pending.textContent = "The AI companion requires the optional unsaid. Node.js backend. You can still use the support information on this page.";
+  }
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+$("#chatForm")?.addEventListener("submit", e => {
+  e.preventDefault();
+  sendMessage($("#chatInput").value);
+  $("#chatInput").value = "";
+});
+</script>
+
+<div class="account-modal" id="accountModal" aria-hidden="true">
+  <div class="account-card account-auth-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <button class="account-close" id="closeAccount" type="button" aria-label="Close account panel">×</button>
+    <div class="eyebrow">YOUR SPACE · UNSAID.</div>
+    <h2 id="accountTitle">Welcome back.</h2>
+    <p class="account-intro">Sign in to your space or create an account to keep your experience together.</p>
+
+    <div class="auth-tabs" role="tablist" aria-label="Account access">
+      <button class="auth-tab active" type="button" data-auth-tab="signin" role="tab" aria-selected="true">Sign in</button>
+      <button class="auth-tab" type="button" data-auth-tab="signup" role="tab" aria-selected="false">Sign up</button>
+    </div>
+
+    <form id="accountAuthForm" class="account-auth-form">
+      <label class="signup-only" for="accountName" hidden>Your name</label>
+      <input class="signup-only" id="accountName" name="name" type="text" autocomplete="name" placeholder="Your name" hidden>
+      <label for="accountEmail">Email address</label>
+      <input id="accountEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="accountPassword">Password</label>
+      <input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+      <button class="btn auth-submit" id="authSubmit" type="submit">Sign in</button>
+      <p class="auth-feedback" id="authFeedback" aria-live="polite"></p>
+    </form>
+
+    <div class="auth-divider"><span>or continue with</span></div>
+    <div class="social-auth">
+      <button class="social-btn google-btn" id="connectGoogle" type="button"><strong class="google-word"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></strong></button>
+      <button class="social-btn facebook-btn" id="connectFacebook" type="button"><strong class="facebook-word">facebook</strong></button>
+    </div>
+    <button class="guest-link" id="accountDone" type="button">Continue as guest</button>
+    <small class="auth-disclaimer">Account creation and Google/Facebook sign-in are interface prototypes. Secure account storage and provider authentication need backend and OAuth configuration.</small>
+  </div>
+</div>
+
+
+<div class="checkin-modal" id="checkinModal" aria-hidden="true">
+  <div class="checkin-modal-panel" role="dialog" aria-modal="true" aria-label="Unsaid section">
+    <button class="checkin-modal-close" id="closeCheckin" type="button" aria-label="Close popup">×</button>
+    <iframe class="checkin-modal-frame" id="checkinFrame" title="Wellbeing check-in" src="about:blank"></iframe>
+  </div>
+</div>
+<script>
+(() => {
+  // Numeric-only input: 0830 becomes 08:30. The day-start field advances to day-end.
+  document.addEventListener("input", event => {
+    const field = event.target;
+    if (!field.matches(".time-entry")) return;
+    const digits = field.value.replace(/\D/g, "").slice(0, 4);
+    field.value = digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits;
+    const format = document.getElementById("timeFormat")?.value || "24";
+    if (field.id === "dayEnd" && format === "24" && field.value === "24:00") {
+      field.value = "23:59";
+    }
+    if (field.id === "dayStart" && field.value.length === 5 && /^([01]\d|2[0-3]):[0-5]\d$/.test(field.value)) {
+      document.getElementById("dayEnd")?.focus();
+    }
+  });
+
+  const modal = document.getElementById("checkinModal");
+  const frame = document.getElementById("checkinFrame");
+  const close = document.getElementById("closeCheckin");
+  if (!modal || !frame || !close) return;
+
+  const pageNames = new Set(["wellbeing-checkin.html", "resources.html"]);
+
+  function openPage(page, title) {
+    frame.title = title || "Unsaid section";
+    const next = new URL(page, window.location.href);
+    if (frame.src !== next.href) frame.src = next.href;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("checkin-modal-open");
+    close.focus();
+  }
+
+  function closePage() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("checkin-modal-open");
+  }
+
+  function handleHtmlLink(event, anchor) {
+    const raw = anchor.getAttribute("href");
+    if (!raw) return;
+    const url = new URL(raw, window.location.href);
+    const page = url.pathname.split("/").pop().toLowerCase();
+
+    if (pageNames.has(page)) {
+      event.preventDefault();
+      openPage(url.href, page === "resources.html" ? "Wellbeing resources" : "Wellbeing check-in");
+      return;
+    }
+
+    if (page === "index.html" || page === "" || url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) {
+      if (url.pathname.endsWith("index.html") || url.pathname === window.location.pathname) {
+        event.preventDefault();
+        closePage();
+        if (url.hash) {
+          history.replaceState(null, "", url.hash);
+          document.querySelector(url.hash)?.scrollIntoView({behavior:"smooth"});
+        } else {
+          history.replaceState(null, "", window.location.pathname);
+          window.scrollTo({top:0, behavior:"smooth"});
+        }
+      }
+    }
+  }
+
+  // Homepage links: check-in and resources open as an in-page panel.
+  document.addEventListener("click", event => {
+    const anchor = event.target.closest("a[href]");
+    if (anchor) handleHtmlLink(event, anchor);
+  });
+
+  // Also intercept navigation inside the loaded HTML page (iframe).
+  frame.addEventListener("load", () => {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || doc.__unsaidNavigationBound) return;
+      doc.__unsaidNavigationBound = true;
+      doc.addEventListener("click", event => {
+        const anchor = event.target.closest("a[href]");
+        if (anchor) handleHtmlLink(event, anchor);
+      });
+    } catch (error) {
+      // All supplied pages are same-origin; this guard keeps the UI stable if opened elsewhere.
+    }
+  });
+
+  close.addEventListener("click", closePage);
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closePage();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("open")) closePage();
+  });
+
+  // Expose a small hook for any future in-page buttons.
+  window.unsaidOpenSection = (page) => {
+    if (page === "resources") openPage("resources.html", "Wellbeing resources");
+    if (page === "checkin") openPage("wellbeing-checkin.html", "Wellbeing check-in");
+  };
+})();
+</script>
+
+
+<div class="tools-modal" id="toolsModal" aria-hidden="true">
+  <div class="tools-panel" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle">
+    <div class="popup-brandbar"><div class="popup-brand-lockup"><a class="popup-brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="popup-brand-tagline">for the things you never said out loud.</span></div><button type="button" class="tools-close" id="closeTools" aria-label="Close schedule maker">×</button></div>
+    <div class="tools-content schedule-popup-content">
+      <div class="eyebrow">A LITTLE STRUCTURE, NOT MORE PRESSURE</div>
+      <h2 id="scheduleTitle">Schedule maker<br><span>make room for what matters.</span></h2>
+      <div class="schedule-time-format"><label for="timeFormat">Time format
+            <select id="timeFormat" class="time-format-select" aria-label="Choose 12-hour or 24-hour time format">
+              <option value="24" selected>24-hour</option>
+              <option value="12">12-hour (AM/PM)</option>
+            </select>
+          </label></div>
+      <section class="tool-view active" id="scheduleTool">
+        <p class="tool-intro">Tell us when you're busy and why. We'll arrange your tasks around those commitments, with breaks included.</p>
+        <div class="schedule-settings">
+          <label class="schedule-date-field">Schedule date <input type="date" id="scheduleDate" aria-label="Choose the date for this schedule"></label>
+          <label>Day starts <span class="time-input-wrap"><input type="text" id="dayStart" class="time-entry day-time-control" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Type four digits; the colon is added automatically (24-hour time, e.g. 08:30)" aria-label="Day starts; enter four digits in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label>
+          <label>Day ends <span class="time-input-wrap"><input type="text" id="dayEnd" class="time-entry day-time-control" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Type four digits; the colon is added automatically (24-hour time, e.g. 08:30)" aria-label="Day ends; enter four digits in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label>
+        </div>
+        <div class="weekday-picker" id="weekdayPicker">
+          <span class="weekday-label">Repeat schedule on</span>
+          <div class="weekday-circles" role="group" aria-label="Choose weekdays">
+            <button type="button" class="weekday-circle active" data-weekday="MO" aria-pressed="true" aria-label="Monday">M</button>
+            <button type="button" class="weekday-circle active" data-weekday="TU" aria-pressed="true" aria-label="Tuesday">T</button>
+            <button type="button" class="weekday-circle active" data-weekday="WE" aria-pressed="true" aria-label="Wednesday">W</button>
+            <button type="button" class="weekday-circle active" data-weekday="TH" aria-pressed="true" aria-label="Thursday">TH</button>
+            <button type="button" class="weekday-circle active" data-weekday="FR" aria-pressed="true" aria-label="Friday">F</button>
+            <button type="button" class="weekday-circle" data-weekday="SA" aria-pressed="false" aria-label="Saturday">S</button>
+            <button type="button" class="weekday-circle" data-weekday="SU" aria-pressed="false" aria-label="Sunday">S</button>
+          </div>
+        </div>
+
+        <div class="tool-subhead busy-subhead"><strong>Your busy times</strong><button class="text-button" id="addBusy" type="button">+ Add busy time</button></div>
+        <div id="busyRows" class="busy-rows">
+          <div class="busy-row"><label>From<span class="time-input-wrap"><input type="text" class="time-entry busy-from" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Type four digits; the colon is added automatically (24-hour time, e.g. 08:30)" aria-label="Busy time starts; enter four digits in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label>To<span class="time-input-wrap"><input type="text" class="time-entry busy-to" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Type four digits; the colon is added automatically (24-hour time, e.g. 08:30)" aria-label="Busy time ends; enter four digits in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label class="reason-field">Why are you busy?<input type="text" class="busy-reason" placeholder="e.g. Lectures / commute"></label><button class="remove-row" type="button" aria-label="Remove busy time">×</button></div>
+        </div>
+
+        <div class="start-buffer-setting">
+          <label for="startBuffer">Ease into your day
+            <select id="startBuffer">
+              <option value="0">No extra buffer</option>
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">1 hour 30 minutes</option>
+            </select>
+          </label>
+          <p>Keep the beginning of your day free for breakfast, getting ready or travelling. No tasks will be placed in this window.</p>
+        </div>
+
+        <div class="recovery-settings">
+          <label for="recoveryDuration">After your final busy time, give yourself a reset break
+            <select id="recoveryDuration">
+              <option value="60">1 hour</option>
+              <option value="90" selected>1 hour 30 minutes</option>
+              <option value="120">2 hours</option>
+            </select>
+          </label>
+          <p>We'll protect this time after your last commitment. Your tasks will start after you've had a chance to travel, eat or rest.</p>
+        </div>
+        <div class="tool-subhead"><strong>Break times / unavailable periods</strong><button class="text-button" id="addBreak" type="button">+ Add break time</button></div>
+        <p class="tool-hint">Add meals, appointments, travel or any time you do not want tasks scheduled.</p>
+        <div id="breakRows" class="break-rows"></div>
+        <div class="tool-subhead"><strong>Tasks to fit in</strong><button class="text-button" id="addTask" type="button">+ Add task</button></div>
+        <div id="taskRows" class="task-rows">
+          <div class="task-row"><label>Task<input class="task-name" type="text" placeholder="e.g. Revise Python" value="Revise Python"></label><label>Minutes<input class="task-duration" type="number" min="10" max="360" step="5" value="60"></label></div>
+          <div class="task-row"><label>Task<input class="task-name" type="text" placeholder="e.g. Assignment work" value="Work on assignment"></label><label>Minutes<input class="task-duration" type="number" min="10" max="360" step="5" value="90"></label></div>
+        </div>
+        <button class="btn schedule-generate" id="generateSchedule" type="button">Build my schedule →</button>
+        <div class="schedule-output" id="scheduleOutput" aria-live="polite"></div>
+        <p class="tool-footnote">This is a planning aid, not a productivity test. Leave breathing room and adjust the plan to suit your energy.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="tools-modal" id="focusModal" aria-hidden="true">
+  <div class="tools-panel focus-popup-panel" role="dialog" aria-modal="true" aria-labelledby="focusTitle">
+    <div class="popup-brandbar"><div class="popup-brand-lockup"><a class="popup-brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="popup-brand-tagline">for the things you never said out loud.</span></div><button type="button" class="tools-close" id="closeFocus" aria-label="Close focus reset">×</button></div>
+    <div class="tools-content">
+      <div class="eyebrow">A MOMENT TO RESET</div>
+      <h2 id="focusTitle">Focus reset<br><span>one calm minute.</span></h2>
+      <section class="tool-view active" id="focusTool">
+        <p class="tool-intro">A small reset when your mind feels scattered. Try this simple 60-second pause.</p>
+        <div class="focus-card"><div class="focus-count" id="focusCount">60</div><p id="focusPrompt">Unclench your jaw. Let your shoulders drop. Breathe naturally.</p><button class="btn" id="startFocus" type="button">Start 60-second reset</button></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="admin-modal" id="adminModal" aria-hidden="true">
+  <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="popup-brandbar"><div class="popup-brand-lockup"><a class="popup-brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="popup-brand-tagline">for the things you never said out loud.</span></div><button type="button" class="tools-close" id="closeAdmin" aria-label="Close admin review">×</button></div>
+    <div class="admin-content">
+      <div class="eyebrow">MODERATION QUEUE · PROTOTYPE</div><h2 id="adminTitle">Review community stories</h2>
+      <p>Approve a submission to make it visible in the public blog section, or reject it. This browser-only demo stores posts on this device; it is not secure multi-user moderation.</p>
+      <div id="pendingStories" class="pending-list"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(() => {
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const STORAGE_KEY = "unsaid_blog_posts_v1";
+  const getPosts = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
+  const savePosts = posts => localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+  const safe = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function renderApproved() {
+    const root = $("#approvedStories");
+    if (!root) return;
+    const posts = getPosts().filter(p => p.status === "approved").sort((a,b) => b.createdAt-a.createdAt);
+    root.innerHTML = posts.length ? posts.map(p => `<article class="story-card"><small>${safe(p.category.toUpperCase())}</small><h4>${safe(p.title)}</h4><p>${safe(p.body)}</p><div class="story-meta">Shared by ${safe(p.name || "A community member")} · ${new Date(p.createdAt).toLocaleDateString()}</div></article>`).join("") : '<div class="empty-stories">No stories have been published yet. Your approved story may be the first.</div>';
+  }
+  function renderPending() {
+    const root = $("#pendingStories");
+    if (!root) return;
+    const posts = getPosts().filter(p => p.status === "pending").sort((a,b) => a.createdAt-b.createdAt);
+    root.innerHTML = posts.length ? posts.map(p => `<article class="pending-card"><small>${safe(p.category)} · ${new Date(p.createdAt).toLocaleString()}</small><h4>${safe(p.title)}</h4><div class="story-meta">By ${safe(p.name || "Anonymous")}</div><p>${safe(p.body)}</p><div class="pending-actions"><button class="approve-btn" data-approve="${p.id}">Approve</button><button class="reject-btn" data-reject="${p.id}">Reject</button></div></article>`).join("") : '<div class="empty-stories">No submissions are waiting for review.</div>';
+    $$("[data-approve]", root).forEach(b => b.addEventListener("click", () => moderate(b.dataset.approve, "approved")));
+    $$("[data-reject]", root).forEach(b => b.addEventListener("click", () => moderate(b.dataset.reject, "rejected")));
+  }
+  function moderate(id, status) {
+    savePosts(getPosts().map(p => p.id === id ? {...p, status} : p));
+    renderPending(); renderApproved();
+  }
+  $("#blogForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!$("#blogConsent").checked) return;
+    const post = {id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random())), name: $("#blogName").value.trim().slice(0,40), title: $("#blogTitle").value.trim().slice(0,90), category: $("#blogCategory").value, body: $("#blogBody").value.trim().slice(0,3000), createdAt: Date.now(), status:"pending"};
+    if (post.body.length < 30) { $("#blogFeedback").textContent = "Please write at least 30 characters."; return; }
+    savePosts([...getPosts(), post]);
+    $("#blogForm").reset();
+    $("#blogFeedback").textContent = "Thank you. Your story is saved for review and will not appear publicly until approved.";
+  });
+  $("#openAdmin")?.addEventListener("click", () => { renderPending(); $("#adminModal").classList.add("open"); $("#adminModal").setAttribute("aria-hidden","false"); });
+  const closeAdmin = () => { $("#adminModal")?.classList.remove("open"); $("#adminModal")?.setAttribute("aria-hidden","true"); };
+  $("#closeAdmin")?.addEventListener("click", closeAdmin);
+  $("#adminModal")?.addEventListener("click", e => { if (e.target.id === "adminModal") closeAdmin(); });
+
+  // Add or remove fixed commitments and personal unavailable periods.
+  const busyRowHTML = () => '<label>From<span class="time-input-wrap"><input type="text" class="time-entry busy-from" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="Busy time starts in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label>To<span class="time-input-wrap"><input type="text" class="time-entry busy-to" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="Busy time ends in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label class="reason-field">Why are you busy?<input type="text" class="busy-reason" placeholder="e.g. Lectures / commute"></label><button class="remove-row" type="button" aria-label="Remove busy time">×</button>';
+  const breakRowHTML = () => '<label>From<span class="time-input-wrap"><input type="text" class="time-entry break-from" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="Break starts in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label>To<span class="time-input-wrap"><input type="text" class="time-entry break-to" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="Break ends in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label class="reason-field">What is this break for?<input type="text" class="break-reason" placeholder="e.g. Lunch / commute / rest"></label><button class="remove-row" type="button" aria-label="Remove break time">×</button>';
+
+  $("#addBusy")?.addEventListener("click", () => {
+    const row = document.createElement("div"); row.className = "busy-row"; row.innerHTML = busyRowHTML();
+    $("#busyRows").append(row);
+    setPeriodVisibility();
+  });
+  $("#busyRows")?.addEventListener("click", e => {
+    if (e.target.classList.contains("remove-row")) e.target.closest(".busy-row").remove();
+  });
+  $("#addBreak")?.addEventListener("click", () => {
+    const row = document.createElement("div"); row.className = "break-row"; row.innerHTML = breakRowHTML();
+    $("#breakRows").append(row);
+    setPeriodVisibility();
+  });
+  $("#breakRows")?.addEventListener("click", e => {
+    if (e.target.classList.contains("remove-row")) e.target.closest(".break-row").remove();
+  });
+  $("#addTask")?.addEventListener("click", () => {
+    const row = document.createElement("div"); row.className = "task-row";
+    row.innerHTML = '<label>Task<input class="task-name" type="text" placeholder="e.g. Assignment work"></label><label>Minutes<input class="task-duration" type="number" min="10" max="360" step="5" value="45"></label>';
+    $("#taskRows").append(row);
+  });
+
+  const currentTimeFormat = () => $("#timeFormat")?.value || "24";
+  let lastTimeFormat = currentTimeFormat();
+
+  const parseTimeValue = (el, format=currentTimeFormat()) => {
+    if (!el) return null;
+    const match = el.value.trim().match(/^(\d{2}):(\d{2})$/);
+    if (!match) return null;
+    let hour = Number(match[1]), minute = Number(match[2]);
+    if (minute > 59) return null;
+    if (format === "12") {
+      if (hour < 1 || hour > 12) return null;
+      const period = el.closest(".time-input-wrap")?.querySelector("[data-time-period]")?.value || "AM";
+      hour = hour % 12;
+      if (period === "PM") hour += 12;
+    } else {
+      if (hour === 24 && minute === 0 && el.id === "dayEnd") {
+        el.value = "23:59";
+        hour = 23; minute = 59;
+      }
+      if (hour < 0 || hour > 23) return null;
+    }
+    return hour * 60 + minute;
+  };
+  const readTime = el => parseTimeValue(el);
+  const setPeriodVisibility = () => {
+    const is12 = currentTimeFormat() === "12";
+    document.querySelectorAll("[data-time-period]").forEach(select => { select.hidden = !is12; });
+  };
+  $("#timeFormat")?.addEventListener("change", () => {
+    const nextFormat = currentTimeFormat();
+    if (nextFormat === lastTimeFormat) { setPeriodVisibility(); return; }
+
+    // Preserve each entered time when switching between 24-hour and 12-hour display.
+    document.querySelectorAll(".time-entry").forEach(input => {
+      const minutes = parseTimeValue(input, lastTimeFormat);
+      if (minutes === null) return;
+      const hour24 = Math.floor(minutes / 60);
+      const minute = minutes % 60;
+      const period = input.closest(".time-input-wrap")?.querySelector("[data-time-period]");
+      if (nextFormat === "12") {
+        if (period) period.value = hour24 >= 12 ? "PM" : "AM";
+        const hour12 = hour24 % 12 || 12;
+        input.value = `${String(hour12).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
+      } else {
+        if (period) period.value = "AM";
+        input.value = `${String(hour24).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
+      }
+    });
+    lastTimeFormat = nextFormat;
+    setPeriodVisibility();
+  });
+  setPeriodVisibility();
+
+  const time = n => {
+    const hour24 = Math.floor(n/60)%24, minute = n%60;
+    if (currentTimeFormat() === "12") {
+      const suffix = hour24 >= 12 ? "PM" : "AM";
+      const hour12 = hour24 % 12 || 12;
+      return `${String(hour12).padStart(2,"0")}:${String(minute).padStart(2,"0")} ${suffix}`;
+    }
+    return `${String(hour24).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
+  };
+  const weekdayLabels = {MO:"Mon",TU:"Tue",WE:"Wed",TH:"Thu",FR:"Fri",SA:"Sat",SU:"Sun"};
+  const selectedWeekdays = () => $$(".weekday-circle.active").map(button=>button.dataset.weekday);
+  $$(".weekday-circle").forEach(button => button.addEventListener("click", () => {
+    const active = button.classList.toggle("active");
+    button.setAttribute("aria-pressed", String(active));
+  }));
+  const localDateString = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  };
+  const scheduleDateInput = $("#scheduleDate");
+  if (scheduleDateInput && !scheduleDateInput.value) scheduleDateInput.value = localDateString();
+
+  const collectIntervals = (rows, fromSelector, toSelector, reasonSelector, label, dayStart, dayEnd) => {
+    const list = [];
+    for (const row of rows) {
+      const fromEl = $(fromSelector, row), toEl = $(toSelector, row);
+      const fromValue = fromEl?.value.trim() || "", toValue = toEl?.value.trim() || "";
+      const reason = $(reasonSelector, row)?.value.trim() || "";
+      if (!fromValue && !toValue && !reason) continue;
+      if (!fromValue || !toValue) return {error:`Please complete both the From and To times for each ${label.toLowerCase()} entry.`};
+      const start = readTime(fromEl), end = readTime(toEl);
+      if (start === null || end === null) return {error:`Enter valid times using the selected ${currentTimeFormat()==="12"?"12-hour time with AM/PM":"24-hour HH:MM"} format.`};
+      if (end <= start) return {error:`The end time for ${label.toLowerCase()} must be later than its start time.`};
+      if (start < dayStart || end > dayEnd) return {error:`Your ${label.toLowerCase()} must fall within the day start and end times.`};
+      list.push({start,end,title:reason || (label === "Busy time" ? "Busy commitment" : "Personal break"),kind:label === "Busy time" ? "busy" : "blocked"});
+    }
+    list.sort((a,b)=>a.start-b.start);
+    for (let i=1;i<list.length;i++) {
+      if (list[i].start < list[i-1].end) return {error:`Two ${label.toLowerCase()} entries overlap. Adjust the times so each period is separate.`};
+    }
+    return {list};
+  };
+
+  const calendarEscape = value => String(value).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+  const downloadBlob = (blob, filename) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = filename; document.body.append(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  };
+  const toICSDateTime = (date, minuteValue) => {
+    const hh = String(Math.floor(minuteValue/60)).padStart(2,"0");
+    const mm = String(minuteValue%60).padStart(2,"0");
+    return `${date.replace(/-/g,"")}T${hh}${mm}00`;
+  };
+  const nextSelectedDate = (startDate, selectedDays) => {
+    const dayCodes = ["SU","MO","TU","WE","TH","FR","SA"];
+    const date = new Date(`${startDate}T12:00:00`);
+    for (let offset=0; offset<7; offset++) {
+      const candidate = new Date(date);
+      candidate.setDate(date.getDate()+offset);
+      if (selectedDays.includes(dayCodes[candidate.getDay()])) {
+        return `${candidate.getFullYear()}-${String(candidate.getMonth()+1).padStart(2,"0")}-${String(candidate.getDate()).padStart(2,"0")}`;
+      }
+    }
+    return startDate;
+  };
+  const exportScheduleICS = (items, date, selectedDays) => {
+    const stamp = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+    const firstDate = nextSelectedDate(date, selectedDays);
+    const byDay = ["MO","TU","WE","TH","FR","SA","SU"].filter(day=>selectedDays.includes(day)).join(",");
+    const events = items.map((it,i) => [
+      "BEGIN:VEVENT",
+      `UID:unsaid-${Date.now()}-${i}@unsaid.local`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART:${toICSDateTime(firstDate,it.start)}`,
+      `DTEND:${toICSDateTime(firstDate,it.end)}`,
+      `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
+      `SUMMARY:${calendarEscape(it.title)}`,
+      `DESCRIPTION:${calendarEscape(it.detail || "")}`,
+      "END:VEVENT"
+    ].join("\r\n"));
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Unsaid//Flexible Student Schedule//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",`X-WR-CALNAME:${calendarEscape("Unsaid schedule")}`,...events,"END:VCALENDAR"].join("\r\n");
+    downloadBlob(new Blob([ics],{type:"text/calendar;charset=utf-8"}),`unsaid-schedule-${date}.ics`);
+  };
+
+  const exportSchedulePDF = (items, date, selectedDays, unfinished) => {
+    const ascii = value => String(value ?? "")
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/[–—]/g,"-").replace(/[·•]/g,"-")
+      .replace(/[^\x20-\x7E]/g,"");
+    const esc = value => ascii(value).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+    const dateLabel = new Date(`${date}T12:00:00`).toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+    const repeatLabel = selectedDays.map(day=>weekdayLabels[day]).join("  /  ");
+    const sorted = [...items].sort((a,b)=>a.start-b.start);
+    const ops = [];
+    const color = (r,g,b) => `${r.toFixed(3)} ${g.toFixed(3)} ${b.toFixed(3)}`;
+    const rect = (x,y,w,h,rgb) => ops.push(`${color(...rgb)} rg ${x} ${y} ${w} ${h} re f`);
+    const strokeLine = (x1,y1,x2,y2,rgb,width=0.6) => ops.push(`${color(...rgb)} RG ${width} w ${x1} ${y1} m ${x2} ${y2} l S`);
+    const text = (value,x,y,size,font="F1",rgb=[0.16,0.14,0.17],align="left") => {
+      const clean = ascii(value).slice(0,110);
+      const width = clean.length * size * (font==="F3" ? 0.48 : 0.52);
+      const left = align==="center" ? x-width/2 : (align==="right" ? x-width : x);
+      ops.push(`${color(...rgb)} rg BT /${font} ${size.toFixed(2)} Tf 1 0 0 1 ${left.toFixed(2)} ${y.toFixed(2)} Tm (${esc(clean)}) Tj ET`);
+    };
+
+    // One A4 page, laid out to fit the complete edited plan.
+    rect(0,0,595,842,[0.996,0.980,0.965]);
+    text("unsaid.",297.5,798,30,"F3",[0.10,0.08,0.10],"center");
+    text("YOUR FLEXIBLE PLAN",297.5,775,8.2,"F2",[0.88,0.36,0.32],"center");
+    text("Today, at your pace",297.5,747,19,"F2",[0.16,0.14,0.17],"center");
+    text(dateLabel,297.5,729,8.5,"F1",[0.44,0.40,0.45],"center");
+    text(`Repeats every ${repeatLabel}`,297.5,713,7.5,"F1",[0.48,0.43,0.48],"center");
+    rect(262,697,71,2,[0.96,0.49,0.45]);
+
+    const rowTop = 680;
+    const bottom = unfinished.length ? 92 : 70;
+    const rowHeight = sorted.length ? Math.min(45,(rowTop-bottom)/sorted.length) : 40;
+    const timeSize = Math.max(4.8,Math.min(9.2,rowHeight*0.23));
+    const titleSize = Math.max(5.2,Math.min(10,rowHeight*0.25));
+    const detailSize = Math.max(4.2,Math.min(7.4,rowHeight*0.18));
+    const left = 47, right = 548, timeX = 59, titleX = 174;
+    strokeLine(left,rowTop,right,rowTop,[0.91,0.86,0.83],0.7);
+
+    sorted.forEach((item,index)=>{
+      const top = rowTop-index*rowHeight;
+      const y = top-rowHeight;
+      let bg = [1.000,0.993,0.985];
+      if (item.kind==="recovery" || item.kind==="short-break") bg=[1.000,0.944,0.918];
+      else if (item.kind==="busy") bg=[0.962,0.944,0.969];
+      else if (item.kind==="blocked") bg=[0.968,0.953,0.966];
+      rect(left,y,right-left,rowHeight,bg);
+      const baseline = y + rowHeight*0.61;
+      const detail = ascii(item.detail || "");
+      text(`${time(item.start)} - ${time(item.end)}`,timeX,baseline,timeSize,"F2",[0.86,0.36,0.32]);
+      const titleColor = item.kind==="busy" ? [0.44,0.37,0.48] : [0.16,0.14,0.17];
+      text(item.title || "Untitled activity",titleX,baseline,titleSize,"F2",titleColor);
+      if (rowHeight>=17 && detail) {
+        text(detail,titleX,y+rowHeight*0.25,detailSize,"F1",[0.46,0.42,0.47]);
+      }
+      strokeLine(left,y,right,y,[0.91,0.86,0.83],0.55);
+    });
+
+    if (unfinished.length) {
+      const pendingText = `Still to fit in: ${unfinished.join(", ")}`;
+      text(pendingText,49,80,6.5,"F1",[0.47,0.41,0.46]);
+    }
+    text("A gentle plan, with space for what matters.",297.5,43,7.2,"F1",[0.58,0.53,0.57],"center");
+
+    const content = ops.join("\n") + "\n";
+    const objects = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>",
+      `<< /Length ${content.length} >>\nstream\n${content}endstream`
+    ];
+    let pdf = "%PDF-1.4\n%UNSAID\n";
+    const offsets = [0];
+    objects.forEach((object,index)=>{
+      offsets.push(pdf.length);
+      pdf += `${index+1} 0 obj\n${object}\nendobj\n`;
+    });
+    const xrefOffset = pdf.length;
+    pdf += `xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
+    offsets.slice(1).forEach(offset=>{ pdf += `${String(offset).padStart(10,"0")} 00000 n \n`; });
+    pdf += `trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+    const blob = new Blob([pdf],{type:"application/pdf"});
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `unsaid-schedule-${date}.pdf`;
+    anchor.style.display = "none";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+  };
+
+  const formatEditorTime = minutes => {
+    if (currentTimeFormat()==="12") {
+      const hour24=Math.floor(minutes/60)%24, minute=minutes%60;
+      return {value:`${String(hour24%12||12).padStart(2,"0")}:${String(minute).padStart(2,"0")}`,period:hour24>=12?"PM":"AM"};
+    }
+    return {value:`${String(Math.floor(minutes/60)%24).padStart(2,"0")}:${String(minutes%60).padStart(2,"0")}`,period:"AM"};
+  };
+  const renderScheduleEditor = items => {
+    const root=$("#scheduleEditRows");
+    if(!root)return;
+    root.innerHTML=items.map((item,index)=>{
+      const start=formatEditorTime(item.start), end=formatEditorTime(item.end);
+      const twelve=currentTimeFormat()==="12";
+      return `<div class="schedule-edit-row" data-edit-index="${index}">
+        <label class="schedule-edit-time-label">From<span class="time-input-wrap"><input type="text" class="time-entry schedule-edit-start" value="${start.value}" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Activity starts"><select class="time-period" data-time-period aria-label="Start AM or PM" ${twelve?"":"hidden"}><option value="AM" ${start.period==="AM"?"selected":""}>AM</option><option value="PM" ${start.period==="PM"?"selected":""}>PM</option></select></span></label>
+        <label class="schedule-edit-time-label">To<span class="time-input-wrap"><input type="text" class="time-entry schedule-edit-end" value="${end.value}" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Activity ends"><select class="time-period" data-time-period aria-label="End AM or PM" ${twelve?"":"hidden"}><option value="AM" ${end.period==="AM"?"selected":""}>AM</option><option value="PM" ${end.period==="PM"?"selected":""}>PM</option></select></span></label>
+        <label class="schedule-edit-activity">Activity<input type="text" class="schedule-edit-title" maxlength="90" value="${safe(item.title||"")}" placeholder="Activity name"></label>
+        <label class="schedule-edit-note">Note<input type="text" class="schedule-edit-detail" maxlength="150" value="${safe(item.detail||"")}" placeholder="Optional note"></label>
+        <button type="button" class="schedule-edit-remove" aria-label="Remove activity" title="Remove activity">×</button>
+      </div>`;
+    }).join("");
+    setPeriodVisibility();
+  };
+  const renderSchedulePreview = (items,date,weekdays,unfinished=[]) => {
+    const preview=$("#schedulePreview");
+    if(!preview)return;
+    const formatDate=new Date(`${date}T12:00:00`).toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+    const repeatLabel=weekdays.map(day=>weekdayLabels[day]).join(" · ");
+    const sorted=[...items].sort((a,b)=>a.start-b.start);
+    preview.innerHTML=`<div class="eyebrow">YOUR FLEXIBLE PLAN · ${safe(formatDate)}</div>
+      <h3 style="margin:7px 0 5px;font-family:Manrope">Today, at your pace</h3>
+      <p class="schedule-repeat-note">Repeats every ${safe(repeatLabel)}</p>
+      ${sorted.map(it=>`<div class="schedule-item ${safe(it.kind||"task")}">
+        <div class="schedule-time">${time(it.start)}–${time(it.end)}</div>
+        <div><div class="schedule-label">${safe(it.title||"Untitled activity")}</div><div class="schedule-detail">${safe(it.detail||"")}</div></div>
+      </div>`).join("")}
+      ${unfinished.length?`<p class="tool-footnote"><b>Still to fit in:</b> ${unfinished.map(safe).join(", ")}. Adjust or remove activities to fit them in.</p>`:""}`;
+  };
+  const readScheduleEditor = () => {
+    const rows=$$(".schedule-edit-row");
+    const edited=[];
+    const dayStart=readTime($("#dayStart")), dayEnd=readTime($("#dayEnd"));
+    for(const row of rows){
+      const startEl=$(".schedule-edit-start",row), endEl=$(".schedule-edit-end",row);
+      const start=parseTimeValue(startEl), end=parseTimeValue(endEl);
+      const title=$(".schedule-edit-title",row).value.trim();
+      const detail=$(".schedule-edit-detail",row).value.trim();
+      if(start===null||end===null)return {error:"Enter valid start and end times using the selected time format."};
+      if(end<=start)return {error:`"${title||"An activity"}" must end after it starts.`};
+      if(dayStart!==null&&start<dayStart)return {error:"An activity cannot start before the day starts."};
+      if(dayEnd!==null&&end>dayEnd)return {error:"An activity cannot end after the day ends."};
+      if(!title)return {error:"Give every activity a name before saving the timetable."};
+      const original=window.unsaidScheduleItems?.[Number(row.dataset.editIndex)]||{};
+      edited.push({...original,start,end,title,detail});
+    }
+    const sorted=[...edited].sort((a,b)=>a.start-b.start);
+    for(let i=1;i<sorted.length;i++){
+      if(sorted[i].start<sorted[i-1].end)return {error:`"${sorted[i].title}" overlaps with "${sorted[i-1].title}". Adjust the times so activities do not overlap.`};
+    }
+    return {items:edited};
+  };
+  const updateScheduleFromEditor = () => {
+    const feedback=$("#scheduleEditFeedback");
+    const result=readScheduleEditor();
+    if(result.error){
+      if(feedback)feedback.textContent=result.error;
+      return false;
+    }
+    window.unsaidScheduleItems=result.items;
+    renderSchedulePreview(result.items,window.unsaidScheduleDate,window.unsaidScheduleWeekdays,window.unsaidScheduleUnfinished||[]);
+    if(feedback)feedback.textContent="Timetable updated. Calendar and PDF exports will use these changes.";
+    return true;
+  };
+  const addEditableScheduleItem = () => {
+    const rows=$$(".schedule-edit-row");
+    const dayStart=readTime($("#dayStart"))||480;
+    const dayEnd=readTime($("#dayEnd"))||1439;
+    const current=window.unsaidScheduleItems||[];
+    const latestEnd=current.length?Math.max(...current.map(item=>item.end)):dayStart;
+    let start=Math.min(latestEnd,Math.max(dayStart,dayEnd-45));
+    let end=Math.min(dayEnd,start+45);
+    if(end<=start){start=Math.max(dayStart,dayEnd-30);end=dayEnd;}
+    const newItem={start,end,title:"New activity",detail:"Add a note or reminder",kind:"task"};
+    current.push(newItem);
+    window.unsaidScheduleItems=current;
+    renderScheduleEditor(current);
+    updateScheduleFromEditor();
+    const lastTitle=$$(".schedule-edit-title").at(-1);
+    lastTitle?.focus();
+  };
+
+
+  $("#generateSchedule")?.addEventListener("click", () => {
+    const start = readTime($("#dayStart")), end = readTime($("#dayEnd"));
+    const output = $("#scheduleOutput");
+    const showError = message => { output.innerHTML = `<div class="schedule-validation">${safe(message)}</div>`; };
+    if (start === null || end === null) { showError(currentTimeFormat()==="12" ? "Enter both day times in HH:MM format and choose AM or PM." : "Enter both day times in 24-hour HH:MM format, for example 08:00 and 22:00."); return; }
+    if (end <= start) { showError("Your day-end time must be later than your day-start time."); return; }
+    const date = $("#scheduleDate")?.value || localDateString();
+    const weekdays = selectedWeekdays();
+    if (!weekdays.length) { showError("Select at least one weekday for this schedule."); return; }
+    const busyResult = collectIntervals($$(".busy-row"), ".busy-from", ".busy-to", ".busy-reason", "Busy time", start, end);
+    if (busyResult.error) { showError(busyResult.error); return; }
+    const breakResult = collectIntervals($$(".break-row"), ".break-from", ".break-to", ".break-reason", "Break time", start, end);
+    if (breakResult.error) { showError(breakResult.error); return; }
+
+    const busy = busyResult.list, manualBreaks = breakResult.list;
+    for (const b of busy) {
+      if (manualBreaks.some(br => br.start < b.end && br.end > b.start)) {
+        showError("A break time overlaps with a busy commitment. Please adjust one of the time ranges.");
+        return;
+      }
+    }
+
+    const tasks = $$(".task-row").map(row => ({
+      name: $(".task-name",row).value.trim(),
+      duration: Number($(".task-duration",row).value) || 0
+    })).filter(t=>t.name && t.duration>0);
+    if (!tasks.length) { showError("Add at least one task with a duration before building your schedule."); return; }
+
+    // Add a protected recovery window after the final commitment.
+    const recoveryMinutes = Number($("#recoveryDuration")?.value || 90);
+    const blockers = [
+      ...busy.map(b=>({...b,detail:"Existing commitment · unavailable",kind:"busy"})),
+      ...manualBreaks.map(b=>({...b,detail:"Unavailable time · user-added break",kind:"blocked"}))
+    ];
+    const startBufferMinutes = Number($("#startBuffer")?.value || 60);
+    const morningBufferEnd = Math.min(end, start + startBufferMinutes);
+    if (morningBufferEnd > start) {
+      blockers.push({
+        start, end:morningBufferEnd,
+        title:"Start-of-day buffer",
+        detail:`A protected ${morningBufferEnd-start}-minute window to get ready, eat or travel before tasks`,
+        kind:"recovery"
+      });
+    }
+    if (busy.length) {
+      const lastBusyEnd = Math.max(...busy.map(b=>b.end));
+      const recoveryEnd = Math.min(end,lastBusyEnd + recoveryMinutes);
+      if (recoveryEnd > lastBusyEnd) {
+        blockers.push({
+          start:lastBusyEnd,end:recoveryEnd,
+          title:"Recovery break after your commitments",
+          detail:`A protected ${recoveryEnd-lastBusyEnd}-minute window to travel, eat or unwind before tasks`,
+          kind:"recovery"
+        });
+      }
+    }
+
+    // Merge overlapping recovery and personal break blocks. Busy and personal break
+    // overlaps have already been rejected above.
+    blockers.sort((a,b)=>a.start-b.start);
+    const merged = [];
+    blockers.forEach(block=>{
+      const previous = merged[merged.length-1];
+      if (previous && block.start < previous.end) {
+        previous.end = Math.max(previous.end,block.end);
+        if (!previous.title.includes(block.title)) previous.title += ` + ${block.title}`;
+        previous.detail += `; ${block.detail}`;
+        if (block.kind==="recovery") previous.kind="recovery";
+        else if (previous.kind!=="busy" && block.kind==="blocked") previous.kind="blocked";
+      } else {
+        merged.push({...block});
+      }
+    });
+
+    const items = [];
+    const remainingTasks = tasks.map((task,index)=>({...task,index}));
+    const addTasksInGap = (gapStart,gapEnd) => {
+      let cursor = gapStart;
+      while (remainingTasks.length) {
+        const available = gapEnd - cursor;
+        if (available < 10) break;
+        // Fit a complete task in this free window; don't split it across commitments.
+        const taskIndex = remainingTasks.findIndex(task=>task.duration <= available);
+        if (taskIndex < 0) break;
+        const [task] = remainingTasks.splice(taskIndex,1);
+        items.push({start:cursor,end:cursor+task.duration,title:task.name,detail:`Focused work · ${task.duration} minutes`,kind:"task"});
+        cursor += task.duration;
+        if (remainingTasks.length && gapEnd-cursor >= 10) {
+          items.push({start:cursor,end:cursor+10,title:"Short break",detail:"A small rest between tasks",kind:"short-break"});
+          cursor += 10;
+        }
+      }
+    };
+
+    let cursor = start;
+    merged.forEach(block=>{
+      if (cursor < block.start) addTasksInGap(cursor,block.start);
+      items.push(block);
+      cursor = Math.max(cursor,block.end);
+    });
+    if (cursor < end) addTasksInGap(cursor,end);
+    items.sort((a,b)=>a.start-b.start);
+
+    if (!items.length) { showError("There is not enough time in the selected day to create a schedule. Try extending your day or reducing task durations."); return; }
+    const unfinished = remainingTasks.map(t=>t.name);
+    const formatDate = new Date(`${date}T12:00:00`).toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+    const repeatLabel = weekdays.map(day=>weekdayLabels[day]).join(" · ");
+    window.unsaidScheduleItems = items;
+    window.unsaidScheduleDate = date;
+    window.unsaidScheduleWeekdays = weekdays;
+
+    window.unsaidScheduleItems = items.map(item=>({...item}));
+    window.unsaidScheduleDate = date;
+    window.unsaidScheduleWeekdays = weekdays;
+    window.unsaidScheduleUnfinished = unfinished;
+
+    output.innerHTML = `<section class="schedule-editor">
+        <div class="schedule-editor-heading">
+          <div><div class="eyebrow">MAKE IT YOURS</div><h3>Customize your timetable</h3>
+          <p>Change any activity, adjust its times, add a new one or remove something. The preview and downloads update from your edits.</p></div>
+        </div>
+        <div class="schedule-edit-columns"><span>From</span><span>To</span><span>Activity</span><span>Note</span><span></span></div>
+        <div id="scheduleEditRows" class="schedule-edit-list"></div>
+        <div class="schedule-editor-footer">
+          <button class="schedule-export-button" type="button" id="addScheduleActivity">+ Add activity</button>
+          <span id="scheduleEditFeedback" class="schedule-edit-feedback" aria-live="polite">You can edit the generated plan before exporting it.</span>
+        </div>
+      </section>
+      <section class="schedule-day" id="schedulePreview" aria-live="polite"></section>
+      <div class="schedule-export-actions">
+        <button class="schedule-export-button primary" id="exportGoogleCalendar" type="button">Add to Google Calendar</button>
+        <button class="schedule-export-button" id="exportSchedulePDF" type="button">Download as PDF</button>
+      </div>
+      <p class="schedule-export-note">Your edits are used in the timetable preview, recurring Google Calendar file and single-page PDF. The PDF downloads directly.</p>`;
+
+    renderScheduleEditor(window.unsaidScheduleItems);
+    renderSchedulePreview(window.unsaidScheduleItems,date,weekdays,unfinished);
+
+    $("#scheduleEditRows")?.addEventListener("change", () => updateScheduleFromEditor());
+    $("#scheduleEditRows")?.addEventListener("click", event => {
+      if(!event.target.classList.contains("schedule-edit-remove"))return;
+      const row=event.target.closest(".schedule-edit-row");
+      const index=Number(row.dataset.editIndex);
+      const current=readScheduleEditor();
+      if(current.error){$("#scheduleEditFeedback").textContent=current.error;return;}
+      current.items.splice(index,1);
+      window.unsaidScheduleItems=current.items;
+      renderScheduleEditor(current.items);
+      updateScheduleFromEditor();
+    });
+    $("#addScheduleActivity")?.addEventListener("click",addEditableScheduleItem);
+    $("#timeFormat")?.addEventListener("change",()=>updateScheduleFromEditor());
+
+    $("#exportGoogleCalendar")?.addEventListener("click",()=>{
+      if(updateScheduleFromEditor())exportScheduleICS(window.unsaidScheduleItems,date,weekdays);
+    });
+    $("#exportSchedulePDF")?.addEventListener("click",()=>{
+      if(updateScheduleFromEditor())exportSchedulePDF(window.unsaidScheduleItems,date,weekdays,unfinished);
+    });
+
+  });
+
+  // 60-second gentle reset (no forced breathing).
+  let focusTimer=null, focusRemaining=60;
+  $("#startFocus")?.addEventListener("click", () => {
+    clearInterval(focusTimer); focusRemaining=60; $("#focusCount").textContent=focusRemaining;
+    const prompts=["Unclench your jaw. Let your shoulders drop. Breathe naturally.","Notice three things you can see around you.","Feel where your feet meet the floor.","Let your eyes rest on one steady object.","Ask yourself: what is one small next step?"];
+    $("#startFocus").textContent="Reset in progress…";
+    focusTimer=setInterval(()=>{ focusRemaining--; $("#focusCount").textContent=focusRemaining; if(focusRemaining===45) $("#focusPrompt").textContent=prompts[1]; if(focusRemaining===30) $("#focusPrompt").textContent=prompts[2]; if(focusRemaining===15) $("#focusPrompt").textContent=prompts[3]; if(focusRemaining<=0){clearInterval(focusTimer); $("#focusPrompt").textContent=prompts[4]; $("#startFocus").textContent="Start again";}},1000);
+  });
+const accountModal = document.getElementById("accountModal");
+  const closeAccount = () => { accountModal?.classList.remove("open"); accountModal?.setAttribute("aria-hidden","true"); };
+  document.getElementById("openAccount")?.addEventListener("click", () => {
+    accountModal?.classList.add("open"); accountModal?.setAttribute("aria-hidden","false");
+    document.getElementById("closeAccount")?.focus();
+  });
+  document.getElementById("closeAccount")?.addEventListener("click", closeAccount);
+  document.getElementById("accountDone")?.addEventListener("click", closeAccount);
+  accountModal?.addEventListener("click", e => { if(e.target===accountModal) closeAccount(); });
+
+  let authMode = "signin";
+  const authForm = document.getElementById("accountAuthForm");
+  const authTitle = document.getElementById("accountTitle");
+  const authSubmit = document.getElementById("authSubmit");
+  const authFeedback = document.getElementById("authFeedback");
+  const nameInput = document.getElementById("accountName");
+  const nameLabel = document.querySelector('label[for="accountName"]');
+  document.querySelectorAll("[data-auth-tab]").forEach(tab => tab.addEventListener("click", () => {
+    authMode = tab.dataset.authTab;
+    document.querySelectorAll("[data-auth-tab]").forEach(t => {
+      const active = t === tab;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    const signingUp = authMode === "signup";
+    nameInput.hidden = !signingUp;
+    nameLabel.hidden = !signingUp;
+    nameInput.required = signingUp;
+    document.getElementById("accountPassword").autocomplete = signingUp ? "new-password" : "current-password";
+    authTitle.textContent = signingUp ? "Create your space." : "Welcome back.";
+    authSubmit.textContent = signingUp ? "Create account" : "Sign in";
+    authFeedback.textContent = "";
+  }));
+  authForm?.addEventListener("submit", e => {
+    e.preventDefault();
+    authFeedback.textContent = authMode === "signup"
+      ? "Your details are ready. Connect a secure backend to create and save accounts."
+      : "Sign-in is a prototype here. Connect an authentication backend to verify your account.";
+  });
+  document.getElementById("connectGoogle")?.addEventListener("click", () => {
+    authFeedback.textContent = "Google sign-in needs Google OAuth credentials and a secure authentication backend.";
+  });
+  document.getElementById("connectFacebook")?.addEventListener("click", () => {
+    authFeedback.textContent = "Facebook sign-in needs Meta app credentials and a secure authentication backend.";
+  });
+
+  renderApproved();
+})();
+</script>
+
+<script>
+(() => {
+  const moodKey = "unsaid_mood_tracker_v1";
+  const moodNames = {Happy:"😄",Calm:"🙂",Okay:"😐",Stressed:"😣",Worried:"😟",Low:"😔"};
+  const moodButtons = [...document.querySelectorAll("[data-tracker-mood]")];
+  let selectedMood = "", selectedHealthy = "", selectedRating = 0, selectedSleep = "", selectedHydration = "";
+  const readMoods = () => { try { return JSON.parse(localStorage.getItem(moodKey) || "[]"); } catch { return []; } };
+  const writeMoods = entries => localStorage.setItem(moodKey, JSON.stringify(entries));
+  const historyRoot = document.getElementById("moodHistory");
+  const feedback = document.getElementById("moodFeedback");
+  const escHtml = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const renderMoods = () => {
+    if (!historyRoot) return;
+    const entries = readMoods().sort((a,b)=>b.createdAt-a.createdAt).slice(0,14);
+    historyRoot.innerHTML = entries.length ? entries.map(e=>{
+      const details = [
+        e.healthyEating ? `Eating: ${e.healthyEating}` : "",
+        e.dayRating ? `Day: ${"★".repeat(e.dayRating)}${"☆".repeat(5-e.dayRating)}` : "",
+        e.sleep ? `Sleep: ${e.sleep}` : "",
+        e.hydration ? `Hydration: ${e.hydration}` : ""
+      ].filter(Boolean);
+      return `<article class="mood-entry" data-mood-id="${escHtml(e.id)}"><div class="mood-entry-emoji">${moodNames[e.mood] || "🌿"}</div><div><strong>${escHtml(e.mood)}</strong><time>${new Date(e.createdAt).toLocaleString()}</time><p>${escHtml(e.note || "")}</p>${details.length?`<div class="mood-entry-details">${details.map(d=>`<span class="mood-entry-chip">${escHtml(d)}</span>`).join("")}</div>`:""}</div><button class="mood-delete" type="button" data-delete-mood="${escHtml(e.id)}" aria-label="Delete mood entry">×</button></article>`;
+    }).join("") : '<p class="empty-stories">Your saved mood check-ins will appear here.</p>';
+  };
+  const updateSaveState = () => { const save=document.getElementById("saveMood"); if(save)save.disabled=!selectedMood; };
+  const wireChoiceGroup = (selector, attribute, setValue) => {
+    document.querySelectorAll(selector).forEach(button => button.addEventListener("click",()=>{
+      setValue(button.dataset[attribute]);
+      button.parentElement.querySelectorAll(selector).forEach(b=>b.classList.toggle("selected",b===button));
+      updateSaveState();
+    }));
+  };
+  moodButtons.forEach(button=>button.addEventListener("click",()=>{
+    selectedMood=button.dataset.trackerMood;
+    moodButtons.forEach(b=>b.classList.toggle("selected",b===button));
+    updateSaveState();
+  }));
+  wireChoiceGroup("[data-healthy]","healthy",v=>selectedHealthy=v);
+  wireChoiceGroup("[data-sleep]","sleep",v=>selectedSleep=v);
+  wireChoiceGroup("[data-hydration]","hydration",v=>selectedHydration=v);
+  document.querySelectorAll("#dayRating [data-rating]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      selectedRating=Number(button.dataset.rating);
+      document.querySelectorAll("#dayRating [data-rating]").forEach(b=>{
+        b.classList.toggle("selected",Number(b.dataset.rating)<=selectedRating);
+        b.setAttribute("aria-checked",String(Number(b.dataset.rating)===selectedRating));
+      });
+      const caption=document.getElementById("ratingCaption");
+      if(caption)caption.textContent=`${selectedRating} out of 5 stars`;
+    });
+  });
+  document.getElementById("moodTrackerForm")?.addEventListener("submit",e=>{
+    e.preventDefault(); if(!selectedMood)return;
+    const entries=readMoods();
+    const today=new Date().toDateString();
+    const existing=entries.findIndex(x=>new Date(x.createdAt).toDateString()===today);
+    const entry={
+      id:existing>=0?entries[existing].id:String(Date.now()),
+      mood:selectedMood, healthyEating:selectedHealthy, dayRating:selectedRating,
+      sleep:selectedSleep, hydration:selectedHydration,
+      note:document.getElementById("moodNote").value.trim().slice(0,500), createdAt:Date.now()
+    };
+    if(existing>=0)entries[existing]=entry;else entries.push(entry);
+    writeMoods(entries);renderMoods();
+    feedback.textContent="Today's mood and wellbeing check-in have been saved on this device.";
+  });
+  historyRoot?.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-delete-mood]");if(!btn)return;
+    writeMoods(readMoods().filter(x=>x.id!==btn.dataset.deleteMood));renderMoods();
+  });
+  document.getElementById("clearMoodHistory")?.addEventListener("click",()=>{
+    if(confirm("Clear all mood tracker entries saved in this browser?")){writeMoods([]);renderMoods();feedback.textContent="Mood history cleared.";}
+  });
+  renderMoods();
+})();
+</script>
+
+
+<script>
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+  // Rotating reflection prompts.
+  const prompts = [
+    "What is one thing you can give yourself permission to put down for now?",
+    "What would you say to a friend who was having the kind of day you are having?",
+    "What is one small thing that could make the next hour gentler?",
+    "What can wait until tomorrow?",
+    "Name one thing around you that feels steady or comforting.",
+    "What is something you handled today, even if it felt difficult?",
+    "What would a kinder version of your inner voice say right now?"
+  ];
+  let promptIndex = 0;
+  $("#newQuietPrompt")?.addEventListener("click", () => {
+    promptIndex = (promptIndex + 1 + Math.floor(Math.random() * (prompts.length - 1))) % prompts.length;
+    $("#quietPrompt").textContent = prompts[promptIndex];
+  });
+
+  // Ambient sound engine: nothing plays until the user selects a soundscape.
+  let audioContext = null, masterGain = null, activeNodes = [], chirpTimer = null;
+  let currentVolume = 30, muted = false;
+  const volumeControl = $("#quietVolume");
+  const volumeValue = $("#volumeValue");
+
+  function setVolume(value) {
+    currentVolume = Math.max(0, Math.min(100, Number(value) || 0));
+    if (volumeControl) volumeControl.value = String(currentVolume);
+    if (volumeValue) volumeValue.textContent = `${currentVolume}%`;
+    if (masterGain && audioContext) {
+      masterGain.gain.setTargetAtTime(muted ? 0 : currentVolume / 100 * 0.34, audioContext.currentTime, 0.06);
+    }
+  }
+  volumeControl?.addEventListener("input", () => {
+    muted = false;
+    $("#muteSound").textContent = "Mute";
+    setVolume(volumeControl.value);
+  });
+
+  function ensureAudio() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) throw new Error("Ambient audio is not supported in this browser.");
+    audioContext = audioContext || new Ctx();
+    if (audioContext.state === "suspended") audioContext.resume();
+    masterGain = audioContext.createGain();
+    masterGain.gain.value = muted ? 0 : currentVolume / 100 * 0.34;
+    masterGain.connect(audioContext.destination);
+  }
+  function track(node) { activeNodes.push(node); return node; }
+  function noiseSource(filterType, frequency, q=0.7) {
+    const length = audioContext.sampleRate * 4;
+    const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i=0; i<length; i++) data[i] = (Math.random()*2-1) * 0.22;
+    const source = track(audioContext.createBufferSource());
+    source.buffer = buffer; source.loop = true;
+    const filter = track(audioContext.createBiquadFilter());
+    filter.type = filterType; filter.frequency.value = frequency; filter.Q.value = q;
+    source.connect(filter);
+    filter.connect(masterGain);
+    source.start();
+    return {source, filter};
+  }
+  function stopSound(updateStatus=true) {
+    if (chirpTimer) { clearInterval(chirpTimer); chirpTimer = null; }
+    activeNodes.forEach(node => {
+      try { node.stop?.(); } catch {}
+      try { node.disconnect?.(); } catch {}
+    });
+    activeNodes = [];
+    if (masterGain) { try { masterGain.disconnect(); } catch {} masterGain = null; }
+    $$("[data-sound]").forEach(button => button.classList.remove("active"));
+    if (updateStatus && $("#quietStatus")) $("#quietStatus").textContent = "Sound is off. Choose a soundscape to begin.";
+  }
+  function addBirdChirp() {
+    if (!audioContext || !masterGain) return;
+    const oscillator = track(audioContext.createOscillator());
+    const gain = track(audioContext.createGain());
+    const now = audioContext.currentTime;
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(850 + Math.random()*250, now);
+    oscillator.frequency.exponentialRampToValueAtTime(1550 + Math.random()*350, now + 0.22);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.035, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+    oscillator.connect(gain); gain.connect(masterGain);
+    oscillator.start(now); oscillator.stop(now + 0.58);
+    oscillator.onended = () => { try { oscillator.disconnect(); gain.disconnect(); } catch {} };
+  }
+  async function playSound(kind, button) {
+    stopSound(false);
+    try {
+      ensureAudio();
+      if (kind === "soft") {
+        [174.61, 220].forEach((frequency, index) => {
+          const oscillator = track(audioContext.createOscillator());
+          const gain = track(audioContext.createGain());
+          oscillator.type = "sine"; oscillator.frequency.value = frequency;
+          gain.gain.value = index === 0 ? 0.075 : 0.042;
+          oscillator.connect(gain); gain.connect(masterGain); oscillator.start();
+        });
+        $("#quietStatus").textContent = "Soft ambient tones are playing. Adjust the volume or stop whenever you like.";
+      } else if (kind === "rain") {
+        noiseSource("lowpass", 1050, 0.6);
+        $("#quietStatus").textContent = "Gentle rain ambience is playing. Adjust the volume or stop whenever you like.";
+      } else if (kind === "ocean") {
+        const length = audioContext.sampleRate * 5;
+        const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i=0; i<length; i++) data[i] = (Math.random()*2-1) * 0.22;
+        const source = track(audioContext.createBufferSource()); source.buffer = buffer; source.loop = true;
+        const filter = track(audioContext.createBiquadFilter()); filter.type = "lowpass"; filter.frequency.value = 420;
+        const swell = track(audioContext.createGain()); swell.gain.value = 0.58;
+        const lfo = track(audioContext.createOscillator()); lfo.type = "sine"; lfo.frequency.value = 0.11;
+        const depth = track(audioContext.createGain()); depth.gain.value = 0.23;
+        source.connect(filter); filter.connect(swell); swell.connect(masterGain);
+        lfo.connect(depth); depth.connect(swell.gain);
+        source.start(); lfo.start();
+        $("#quietStatus").textContent = "Slow ocean-like waves are playing. Adjust the volume or stop whenever you like.";
+      } else if (kind === "forest") {
+        noiseSource("bandpass", 950, 0.45);
+        addBirdChirp();
+        chirpTimer = setInterval(addBirdChirp, 4200);
+        $("#quietStatus").textContent = "Soft forest breeze and occasional bird-like notes are playing. Adjust the volume or stop whenever you like.";
+      }
+      button.classList.add("active");
+      if (muted) $("#quietStatus").textContent += " Audio is muted.";
+    } catch (error) {
+      stopSound(false);
+      $("#quietStatus").textContent = error.message || "Could not start audio in this browser.";
+    }
+  }
+  $$("[data-sound]").forEach(button => button.addEventListener("click", () => playSound(button.dataset.sound, button)));
+  $("#stopSound")?.addEventListener("click", () => stopSound());
+  $("#muteSound")?.addEventListener("click", () => {
+    muted = !muted;
+    $("#muteSound").textContent = muted ? "Unmute" : "Mute";
+    if (masterGain && audioContext) masterGain.gain.setTargetAtTime(muted ? 0 : currentVolume/100*0.34, audioContext.currentTime, 0.05);
+    $("#quietStatus").textContent = muted ? "Sound is muted. Choose Unmute to hear it again." : "Sound volume restored.";
+  });
+  setVolume(30);
+  window.addEventListener("pagehide", () => stopSound(false));
+
+  // Guided breathing, with pause and reset controls.
+  const phases = [
+    {label:"Breathe in", seconds:4, mode:"inhale"},
+    {label:"Pause gently", seconds:2, mode:"hold"},
+    {label:"Breathe out", seconds:6, mode:"exhale"}
+  ];
+  let breathTimer = null, phaseIndex = 0, phaseRemaining = phases[0].seconds, breathing = false;
+  function paintBreathing() {
+    const phase = phases[phaseIndex];
+    $("#breathingLabel").textContent = phase.label;
+    $("#breathingCount").textContent = `${phase.label} · ${phaseRemaining}s`;
+    $("#breathingOrb").className = `breathing-orb ${phase.mode}`;
+  }
+  function breathTick() {
+    if (phaseRemaining > 1) phaseRemaining--;
+    else { phaseIndex = (phaseIndex + 1) % phases.length; phaseRemaining = phases[phaseIndex].seconds; }
+    paintBreathing();
+  }
+  $("#startBreathing")?.addEventListener("click", () => {
+    if (breathing) return;
+    breathing = true;
+    $("#startBreathing").disabled = true; $("#pauseBreathing").disabled = false;
+    paintBreathing(); breathTimer = setInterval(breathTick, 1000);
+  });
+  $("#pauseBreathing")?.addEventListener("click", () => {
+    breathing = false; clearInterval(breathTimer); breathTimer = null;
+    $("#startBreathing").disabled = false; $("#pauseBreathing").disabled = true;
+    $("#breathingCount").textContent = "Paused. Resume when you feel ready.";
+    $("#breathingOrb").className = "breathing-orb";
+  });
+  $("#resetBreathing")?.addEventListener("click", () => {
+    breathing = false; clearInterval(breathTimer); breathTimer = null; phaseIndex = 0; phaseRemaining = phases[0].seconds;
+    $("#startBreathing").disabled = false; $("#pauseBreathing").disabled = true;
+    $("#breathingLabel").textContent = "Ready?"; $("#breathingCount").textContent = "A calm moment starts when you are ready.";
+    $("#breathingOrb").className = "breathing-orb";
+  });
+
+  // Short pause timer.
+  let timerInterval = null, timerRemaining = Number($("#quietTimerLength").value);
+  const formatTime = seconds => `${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
+  const paintTimer = () => { $("#quietTimerDisplay").textContent = formatTime(timerRemaining); };
+  $("#quietTimerLength")?.addEventListener("change", () => {
+    clearInterval(timerInterval); timerInterval = null;
+    timerRemaining = Number($("#quietTimerLength").value); paintTimer();
+    $("#quietTimerStatus").textContent = "Your timer is ready.";
+    $("#startQuietTimer").textContent = "Start timer";
+  });
+  $("#startQuietTimer")?.addEventListener("click", () => {
+    if (timerInterval) {
+      clearInterval(timerInterval); timerInterval = null;
+      $("#startQuietTimer").textContent = "Resume timer";
+      $("#quietTimerStatus").textContent = "Timer paused. Resume whenever you feel ready.";
+      return;
+    }
+    if (timerRemaining <= 0) timerRemaining = Number($("#quietTimerLength").value);
+    $("#startQuietTimer").textContent = "Pause timer";
+    timerInterval = setInterval(() => {
+      timerRemaining--; paintTimer();
+      if (timerRemaining <= 0) {
+        clearInterval(timerInterval); timerInterval = null;
+        $("#startQuietTimer").textContent = "Start again";
+        $("#quietTimerStatus").textContent = "Your pause is complete. Take your time before moving on.";
+      }
+    }, 1000);
+    $("#quietTimerStatus").textContent = "Timer running. You can pause or reset whenever you like.";
+  });
+  $("#resetQuietTimer")?.addEventListener("click", () => {
+    clearInterval(timerInterval); timerInterval = null;
+    timerRemaining = Number($("#quietTimerLength").value); paintTimer();
+    $("#startQuietTimer").textContent = "Start timer";
+    $("#quietTimerStatus").textContent = "Your timer is ready.";
+  });
+  paintTimer();
+
+  // Private reflection note, stored only in the current browser.
+  const journalKey = "unsaid_quiet_room_journal_v1";
+  const journal = $("#quietJournal");
+  try { journal.value = localStorage.getItem(journalKey) || ""; } catch {}
+  $("#saveQuietJournal")?.addEventListener("click", () => {
+    try {
+      localStorage.setItem(journalKey, journal.value.slice(0,1500));
+      $("#journalStatus").textContent = "Your reflection is saved on this device.";
+    } catch { $("#journalStatus").textContent = "This browser could not save the reflection."; }
+  });
+  $("#clearQuietJournal")?.addEventListener("click", () => {
+    journal.value = "";
+    try { localStorage.removeItem(journalKey); } catch {}
+    $("#journalStatus").textContent = "Your reflection has been cleared from this device.";
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const themeButton = document.getElementById("themeToggle");
+  const setTheme = (theme, persist=true) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (persist) { try { localStorage.setItem("unsaid-theme", theme); } catch(e) {} }
+    if (themeButton) {
+      const dark = theme === "dark";
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeButton.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+  };
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem("unsaid-theme") === "dark" ? "dark" : "light"; } catch(e) {}
+  setTheme(savedTheme, false);
+  themeButton?.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+  const navTools = document.getElementById("navTools");
+  const toolsTrigger = document.getElementById("openTools");
+  const toolsDropdown = document.getElementById("toolsDropdown");
+  const closeDropdown = () => {
+    if (!toolsDropdown || !toolsTrigger) return;
+    toolsDropdown.hidden = true;
+    toolsTrigger.setAttribute("aria-expanded","false");
+  };
+  toolsTrigger?.addEventListener("click", () => {
+    if (!toolsDropdown) return;
+    const open = toolsDropdown.hidden;
+    toolsDropdown.hidden = !open;
+    toolsTrigger.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", event => { if (navTools && !navTools.contains(event.target)) closeDropdown(); });
+
+  const scheduleModal = document.getElementById("toolsModal");
+  const focusModal = document.getElementById("focusModal");
+  const showModal = modal => {
+    if (!modal) return;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+    document.body.classList.add("popup-open");
+  };
+  const hideModal = modal => {
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+    if (!document.querySelector(".tools-modal.open, .account-modal.open, .admin-modal.open")) document.body.classList.remove("popup-open");
+  };
+  document.querySelectorAll("[data-tool-route]").forEach(link => {
+    link.addEventListener("click", event => {
+      const route = link.dataset.toolRoute;
+      if (route === "mood-tracker") {
+        event.preventDefault();
+        closeDropdown();
+        window.location.href = "mood-tracker.html";
+        return;
+      }
+      if (route === "schedule") {
+        event.preventDefault();
+        closeDropdown();
+        window.location.href = "schedule-maker.html";
+        return;
+      }
+      if (route === "focus") {
+        const target = focusModal;
+        if (!target) return;
+        event.preventDefault();
+        closeDropdown();
+        showModal(target);
+        target.querySelector(".tools-close")?.focus();
+      }
+    });
+  });
+  document.getElementById("closeTools")?.addEventListener("click", () => hideModal(scheduleModal));
+  document.getElementById("closeFocus")?.addEventListener("click", () => hideModal(focusModal));
+  scheduleModal?.addEventListener("click", event => { if (event.target === scheduleModal) hideModal(scheduleModal); });
+  focusModal?.addEventListener("click", event => { if (event.target === focusModal) hideModal(focusModal); });
+
+  if (scheduleModal && window.location.hash === "#schedule-tool") showModal(scheduleModal);
+  if (focusModal && window.location.hash === "#focus-reset") showModal(focusModal);
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    closeDropdown();
+    hideModal(scheduleModal);
+    hideModal(focusModal);
+    ["adminModal","accountModal"].forEach(id => {
+      const modal = document.getElementById(id);
+      if (modal?.classList.contains("open")) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden","true");
+      }
+    });
+    document.body.classList.remove("popup-open");
+  });
+})();
+</script>
+
+<script>
+(() => {
+  document.addEventListener("click", event => {
+    const logo = event.target.closest("a.brand, a.popup-brand, a.logo-text");
+    if (!logo) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === "function") {
+      event.stopImmediatePropagation();
+    }
+
+    // When a page is embedded in the homepage modal, ask the top-level page
+    // to navigate. This avoids loading index.html inside the iframe itself.
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "unsaid-navigate-home" }, "*");
+      return;
+    }
+
+    window.location.assign(new URL("index.html", window.location.href).href);
+  }, true);
+})();
+</script>
+
+</body>
+</html>
