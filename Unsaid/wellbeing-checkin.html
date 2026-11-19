@@ -403,12 +403,7 @@ main > section.page-intro { padding-top: 24px !important; }
       <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
     </a>
   </div>
-</div></nav>
-  
- <div class="header-actions"><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
-  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
-  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-</button></div></div>
+</div></nav></div>
 </header>
 <main>
 
@@ -574,17 +569,10 @@ $("#finish").onclick = () => {
 </script>
 <script>
 (() => {
-  const themeButton = document.getElementById("themeToggle");
   const setTheme = (theme, persist=true) => {
     document.documentElement.setAttribute("data-theme", theme);
     if (persist) { try { localStorage.setItem("unsaid-theme", theme); } catch(e) {} }
     try { window.parent.postMessage({ type: "unsaid-theme-change", theme }, "*"); } catch(e) {}
-    if (themeButton) {
-      const dark = theme === "dark";
-      themeButton.setAttribute("aria-pressed", String(dark));
-      themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-      themeButton.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
-    }
   };
   let savedTheme = document.documentElement.getAttribute("data-theme") || "light";
   try {
@@ -596,7 +584,6 @@ $("#finish").onclick = () => {
     }
   } catch(e) {}
   setTheme(savedTheme, false);
-  themeButton?.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
   const navTools = document.getElementById("navTools");
   const toolsTrigger = document.getElementById("openTools");

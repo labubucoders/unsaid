@@ -44,3 +44,40 @@ Navigation update:
 - The Unsaid. brand/logo links continue to open index.html.
 - All Resource/Resources links open resources.html.
 - Virtual Quiet Room Tools now contains one Mood Tracker option, linked to mood-tracker.html.
+
+Resources appearance update:
+- Removed the standalone theme-toggle control from resources.html. It follows the site's global theme instead.
+- The Resources/check-in popup close button now uses a dark surface and light icon in dark mode.
+
+Resources popup visual update:
+- In dark mode, the popup close control uses a near-black background and coral-red X.
+  Light mode keeps the original light close control.
+- Added a local study-desk image to the middle "Break a task down" resource card.
+
+Popup theme update:
+- Removed the local dark/light switch from the embedded wellbeing check-in page.
+- Resources already uses the parent website theme and has no local theme switch.
+- The check-in popup close X is a coral-red glyph on a transparent surface in dark mode.
+- The site-level theme control remains in the main navigation.
+
+Virtual Quiet Room and popup theme update:
+- Virtual Quiet Room Find help links go to index.html#support.
+- Check-in popup close controls use a near-black button surface and coral-red X
+  whenever dark mode is active; light-mode close styling remains unchanged.
+- Resources and Wellbeing Check-in pages do not expose their own local
+  dark/light theme toggle; they inherit the global site theme.
+- The Blog/Unsaid top navigation remains without a standalone Mood Tracker link.
+
+Blog replacement:
+- The uploaded redesigned community page is installed as blog.html (the Unsaid
+  navigation destination).
+- The Mood Tracker item is removed from the Blog page's full navigation menu,
+  including its Tools dropdown. The dedicated Mood Tracker page remains intact.
+- Blog page logo still leads to index.html; the Unsaid navigation text leads
+  to blog.html.
+
+Resources image update:
+- Added a locally stored sunset-bedroom image to the third "Make room for rest"
+  card in resources.html.
+- The card uses a responsive cover crop and descriptive alt text.
+- The existing breathing image and local study-desk image are preserved.

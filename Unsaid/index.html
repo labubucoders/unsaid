@@ -894,6 +894,75 @@ main > section.hero { padding-top: 27px !important; }
 }
 
 </style>
+<style>
+
+/* Check-in / Resources popup: red close glyph on a transparent surface in dark mode. */
+html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close,
+html[data-theme="dark"] body #closeCheckin {
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  border:1px solid transparent !important;
+  box-shadow:none !important;
+  color:#f47d72 !important;
+  -webkit-text-fill-color:#f47d72 !important;
+}
+html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close .checkin-close-glyph,
+html[data-theme="dark"] body #closeCheckin .checkin-close-glyph {
+  color:#f47d72 !important;
+  -webkit-text-fill-color:#f47d72 !important;
+  font-weight:800 !important;
+  opacity:1 !important;
+}
+html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close:hover,
+html[data-theme="dark"] body #closeCheckin:hover {
+  background:rgba(244,125,114,.10) !important;
+  background-color:rgba(244,125,114,.10) !important;
+  border-color:transparent !important;
+  color:#ff9a90 !important;
+  -webkit-text-fill-color:#ff9a90 !important;
+}
+html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close:hover .checkin-close-glyph,
+html[data-theme="dark"] body #closeCheckin:hover .checkin-close-glyph {
+  color:#ff9a90 !important;
+  -webkit-text-fill-color:#ff9a90 !important;
+}
+html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close:focus-visible,
+html[data-theme="dark"] body #closeCheckin:focus-visible {
+  outline:2px solid #f47d72 !important;
+  outline-offset:3px !important;
+}
+
+</style>
+<style>
+
+/* All wellbeing check-in popups: black close-button surface and coral-red X in dark mode. */
+html[data-theme="dark"] .checkin-modal-close,
+html[data-theme="dark"] #closeCheckin {
+  background:#09080d !important;
+  background-color:#09080d !important;
+  color:#f47d72 !important;
+  -webkit-text-fill-color:#f47d72 !important;
+  border:1px solid #443447 !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.46) !important;
+}
+html[data-theme="dark"] .checkin-modal-close:hover,
+html[data-theme="dark"] #closeCheckin:hover {
+  background:#18111d !important;
+  background-color:#18111d !important;
+  color:#ff9a90 !important;
+  -webkit-text-fill-color:#ff9a90 !important;
+  border-color:#87505a !important;
+}
+html[data-theme="dark"] .checkin-modal-close:focus-visible,
+html[data-theme="dark"] #closeCheckin:focus-visible {
+  outline:2px solid #f47d72 !important;
+  outline-offset:3px;
+}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -1085,7 +1154,7 @@ $("#chatForm")?.addEventListener("submit", e => {
 
 <div class="checkin-modal" id="checkinModal" aria-hidden="true">
   <div class="checkin-modal-panel" role="dialog" aria-modal="true" aria-label="Wellbeing check-in">
-    <button class="checkin-modal-close" id="closeCheckin" type="button" aria-label="Close wellbeing check-in">×</button>
+    <button class="checkin-modal-close" id="closeCheckin" type="button" aria-label="Close wellbeing check-in"><span class="checkin-close-glyph" aria-hidden="true">×</span></button>
     <iframe class="checkin-modal-frame" id="checkinFrame" title="Wellbeing check-in" src="about:blank"></iframe>
   </div>
 </div>

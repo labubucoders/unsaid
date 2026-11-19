@@ -758,30 +758,149 @@ html[data-theme="dark"] .popup-brand{color:#f7f1f7}
 main > section.page-intro { padding-top: 24px !important; }
 
 </style>
+<style>
+/* Editorial community page refresh */
+.blog-hero{position:relative;overflow:hidden;padding:72px 0 76px;background:linear-gradient(115deg,#fffaf6 0%,#fff6f0 58%,#f9e9e2 100%)}
+.blog-hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #f0d7ce;border-radius:50%;right:-170px;top:-215px}
+.blog-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;position:relative;z-index:1}
+.blog-kicker{font:500 1.05rem Manrope;color:#8b7475;margin:25px 0 0}
+.blog-hero h1{font:800 clamp(3rem,6vw,5.5rem)/.99 Manrope;letter-spacing:-.075em;margin:13px 0 22px}
+.blog-hero h1 span,.blog-section-heading h2 span{color:var(--coral)}
+.blog-hero-description{max-width:560px;color:var(--muted);font-size:1rem;line-height:1.9}
+.blog-hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+.blog-quiet-link{font-size:.84rem;font-weight:700;color:#6e5c68}
+.blog-hero-note{display:flex;gap:9px;align-items:center;margin-top:28px;color:#8c7d83;font-size:.76rem}.blog-hero-note span{color:var(--coral-dark);font-size:1.1rem}
+.blog-hero-art{min-height:350px;position:relative;display:grid;place-items:center}
+.blog-art-orbit{position:absolute;border:1px solid #edcfc5;border-radius:50%;transform:rotate(-19deg)}
+.blog-art-orbit-one{width:330px;height:255px}.blog-art-orbit-two{width:270px;height:350px;transform:rotate(34deg);border-color:#f2dcd3}
+.blog-art-card{position:relative;width:290px;min-height:285px;background:#f9e5dc;padding:40px 34px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 25px 60px #6d403016;transform:rotate(-3deg);border:1px solid #f1d6cc}
+.blog-art-spark{position:absolute;right:25px;top:20px;font-size:1.5rem;color:#d9786e}.blog-art-overline{font-size:.62rem;font-weight:800;letter-spacing:.17em;color:#a96861}
+.blog-art-card p{font:600 1.8rem/1.35 Manrope;color:#47373a;letter-spacing:-.045em;margin:22px 0}.blog-art-card p em{font:italic 1em Georgia,serif;color:#c76b62}
+.blog-art-signoff{font:italic 1rem Georgia,serif;color:#986c68}.blog-art-caption{position:absolute;bottom:0;right:0;font-size:.58rem;letter-spacing:.19em;color:#a58a87;font-weight:700}
+.blog-values-strip{background:#f8e8e0;border-block:1px solid #f2ded5;padding:21px 0}
+.blog-values-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.blog-values-inner>div{display:flex;align-items:center;gap:13px}
+.blog-value-mark{font:700 .72rem Manrope;color:#c96d64}.blog-values-inner strong,.blog-values-inner small{display:block}
+.blog-values-inner strong{font:700 .85rem Manrope;color:#59484a}.blog-values-inner small{font-size:.72rem;color:#947d7b;margin-top:3px}
+.blog-section{background:#fffaf6;padding:82px 0 94px}
+.blog-section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:36px}
+.blog-section-heading h2{font:800 clamp(2.25rem,4.2vw,3.6rem)/1.06 Manrope;letter-spacing:-.065em;margin:12px 0 0}
+.blog-section-heading>p{max-width:450px;color:var(--muted);font-size:.9rem;line-height:1.85;margin:0 0 4px}
+.blog-layout{grid-template-columns:minmax(310px,.88fr) minmax(0,1.12fr);gap:22px}
+.blog-form-card,.blog-stories{border:1px solid #eee2dc;border-radius:13px;padding:29px;background:#fff;box-shadow:0 16px 45px #4d30200a}
+.blog-card-topline{display:flex;align-items:center;gap:10px}.blog-card-icon{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#fff0eb;color:#c9665d;font-size:1.15rem}
+.blog-form-card h3,.blog-stories h3{font:800 1.4rem/1.2 Manrope;letter-spacing:-.04em;margin:15px 0 8px}
+.blog-form-intro,.blog-feed-subtitle{font-size:.81rem;line-height:1.7;color:var(--muted);margin:0 0 21px}
+.blog-form-card form{gap:9px}.blog-form-card label{font-size:.77rem}
+.blog-form-card input,.blog-form-card select,.blog-form-card textarea{border:1px solid #e9dfda;border-radius:8px;padding:12px 13px;background:#fffdfa;transition:border-color .2s,box-shadow .2s}
+.blog-form-card input:focus,.blog-form-card select:focus,.blog-form-card textarea:focus{outline:0;border-color:#e99a8f;box-shadow:0 0 0 3px #f47d721c}
+.blog-form-card textarea{min-height:150px}.blog-writing-hint{display:flex;gap:8px;color:#9a7772;font-size:.72rem;line-height:1.55;margin:2px 0 5px}
+.blog-form-card .consent-row{font-size:.72rem;line-height:1.55;gap:9px;margin:8px 0}.blog-form-card .consent-row input{accent-color:var(--coral);margin-top:2px}
+.blog-submit{width:100%;justify-content:space-between;padding:14px 17px;margin-top:3px}
+.blog-form-footnote{border-top:1px solid #f0e8e3;margin-top:19px;padding-top:14px;color:#9a8989;font-size:.69rem}
+.blog-stories{min-height:610px}.blog-stories-head{align-items:flex-start}.blog-stories h3{margin:10px 0 5px}.blog-feed-subtitle{margin:0}
+.blog-stories-head .text-button{border:1px solid #eee2dc;border-radius:7px;padding:9px 12px;white-space:nowrap;font-size:.73rem}
+.blog-feed-rule{display:flex;align-items:center;gap:12px;margin:25px 0 4px}.blog-feed-rule span{height:1px;background:#eee5df;flex:1}.blog-feed-rule small{font-size:.57rem;font-weight:800;letter-spacing:.15em;color:#b09a98}
+.story-card{padding:22px 0;border-top:1px solid #f0e8e3}.story-card h4{font-size:1.18rem;letter-spacing:-.025em}.story-card p{font-size:.87rem;line-height:1.85}
+.empty-stories{padding:50px 20px;text-align:center;color:#92858b;font-size:.82rem;line-height:1.8}
+.empty-stories-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto 15px;background:#fff0eb;color:#d4776c;font-size:1.3rem}
+.empty-stories strong{display:block;color:#594c53;font:700 1rem Manrope;margin-bottom:5px}
+.blog-safety{margin-top:23px;padding:16px 18px;border:1px solid #f1e1d9;border-radius:8px;background:#fff8f3;color:#8b7470;font-size:.72rem;line-height:1.7}
+.blog-safety strong{display:block;color:#a85d56;font:700 .78rem Manrope;margin-bottom:5px}.blog-safety p{margin:0}
+.blog-closing{background:#f8e8e0;padding:32px 0}.blog-closing-inner{display:flex;align-items:center;gap:18px}
+.blog-closing-heart{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff7f2;color:#ce7167;font-size:1.3rem;flex:0 0 auto}
+.blog-closing-inner>div{flex:1}.blog-closing-inner h2{font:800 1.25rem Manrope;letter-spacing:-.035em;margin:5px 0}
+.blog-closing-inner p{margin:0;color:#8c7472;font-size:.78rem;line-height:1.6}.blog-closing-inner>a{font-size:.78rem;font-weight:700;color:#9f5a53;white-space:nowrap}
+html[data-theme="dark"] .blog-hero{background:linear-gradient(115deg,#211b27,#2c222e)!important}
+html[data-theme="dark"] .blog-hero h1,html[data-theme="dark"] .blog-art-card p,html[data-theme="dark"] .blog-values-inner strong{color:#f6eee9}
+html[data-theme="dark"] .blog-hero-description,html[data-theme="dark"] .blog-kicker,html[data-theme="dark"] .blog-hero-note,html[data-theme="dark"] .blog-quiet-link{color:#d2c3ca}
+html[data-theme="dark"] .blog-art-card{background:#493541;border-color:#654653}html[data-theme="dark"] .blog-art-card p em{color:#f3a197}
+html[data-theme="dark"] .blog-art-overline,html[data-theme="dark"] .blog-art-signoff,html[data-theme="dark"] .blog-art-caption{color:#e4aaa2}
+html[data-theme="dark"] .blog-art-orbit{border-color:#654653}
+html[data-theme="dark"] .blog-values-strip,html[data-theme="dark"] .blog-closing{background:#2c222e!important;border-color:#493746}
+html[data-theme="dark"] .blog-values-inner small,html[data-theme="dark"] .blog-closing-inner p{color:#cbb8bf}
+html[data-theme="dark"] .blog-form-card,html[data-theme="dark"] .blog-stories{background:#211a26!important;border-color:#493b4b}
+html[data-theme="dark"] .blog-form-card input,html[data-theme="dark"] .blog-form-card select,html[data-theme="dark"] .blog-form-card textarea{background:#2a2230;color:#f5edf1;border-color:#554455}
+html[data-theme="dark"] .blog-form-intro,html[data-theme="dark"] .blog-feed-subtitle,html[data-theme="dark"] .story-card p{color:#cbbfc9}
+html[data-theme="dark"] .blog-writing-hint,html[data-theme="dark"] .blog-form-footnote,html[data-theme="dark"] .story-meta{color:#b9a9b6}
+html[data-theme="dark"] .blog-feed-rule span,html[data-theme="dark"] .story-card{border-color:#493b4b}html[data-theme="dark"] .empty-stories strong{color:#f0e6ed}
+html[data-theme="dark"] .blog-safety{background:#2a2230;border-color:#554455;color:#d3c1c5}
+html[data-theme="dark"] .blog-stories-head .text-button{border-color:#554455;color:#e9dfe8}
+html[data-theme="dark"] .blog-closing-heart{background:#493541;color:#f3aaa0}
+@media(max-width:900px){.blog-hero-grid{gap:24px}.blog-layout{grid-template-columns:1fr 1fr}.blog-form-card,.blog-stories{padding:22px}}
+@media(max-width:700px){.blog-hero{padding:50px 0}.blog-hero-grid{grid-template-columns:1fr;gap:15px}.blog-hero h1{font-size:clamp(2.8rem,12vw,4.2rem)}
+.blog-hero-art{min-height:300px}.blog-art-card{min-height:235px;width:245px;padding:28px}.blog-art-orbit-one{width:285px;height:215px}.blog-art-orbit-two{width:225px;height:290px}
+.blog-values-inner{grid-template-columns:1fr;gap:14px}.blog-section{padding:60px 0 68px}.blog-section-heading{display:block;margin-bottom:25px}.blog-section-heading>p{margin-top:16px}
+.blog-layout{grid-template-columns:1fr;gap:15px}.blog-form-card,.blog-stories{padding:21px}.blog-stories{min-height:0}
+.blog-closing-inner{align-items:flex-start;flex-wrap:wrap}.blog-closing-inner>div{min-width:calc(100% - 70px)}.blog-closing-inner>a{margin-left:64px}}
+@media(prefers-reduced-motion:no-preference){.blog-art-card{animation:blogFloat 7s ease-in-out infinite}@keyframes blogFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(-2deg)}}}
+
+/* Refined story-sharing panel */
+.blog-form-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#fff 0%,#fffaf7 100%);border-color:#efdfd8;padding:31px;box-shadow:0 18px 55px #5b39200d}
+.blog-form-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#d9786e,#f0b8a9 62%,#f7ded3)}
+.blog-form-heading-row{display:flex;align-items:center;gap:13px}.blog-form-heading-row .blog-card-icon{width:43px;height:43px;font-size:1.3rem;flex:0 0 auto}
+.blog-form-heading-row .eyebrow{font-size:.59rem;letter-spacing:.15em;color:#ad7771}.blog-form-heading-row h3{font-size:1.48rem;margin:5px 0 0;line-height:1.18}
+.blog-form-intro{margin:15px 0 17px;max-width:440px;font-size:.83rem;line-height:1.8}
+.blog-form-prompt{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;margin:0 0 20px;background:#fff1eb;border:1px solid #f5e2da;border-radius:9px}
+.blog-prompt-mark{font:2.2rem/1 Georgia,serif;color:#d77d72}.blog-form-prompt strong{font:700 .76rem Manrope;color:#805d5a}.blog-form-prompt p{font:italic .8rem/1.55 Georgia,serif;color:#8c7470;margin:4px 0 0}
+.blog-form-card form{gap:13px}.blog-field{display:flex;flex-direction:column;gap:7px}.blog-field label{font-weight:700;color:#5e5051}.blog-field label span{font-weight:400;color:#a08b88}
+.blog-form-card input,.blog-form-card select,.blog-form-card textarea{border-radius:9px;padding:12px 14px;background:#fff;border-color:#eadfd9;font-size:.82rem}
+.blog-form-card textarea{min-height:165px;line-height:1.7;resize:vertical}.blog-writing-hint{margin:1px 0 0;font-size:.7rem}
+.blog-consent-panel{padding:12px 13px;background:#fff9f5;border:1px solid #f1e6df;border-radius:8px}.blog-form-card .consent-row{margin:0;align-items:flex-start}
+.blog-submit{border-radius:9px;box-shadow:0 7px 18px #d9786e24}.blog-form-footnote{display:flex;align-items:center;gap:8px;color:#8f7773}.blog-form-footnote span{color:#d17b70;font-size:.9rem}
+html[data-theme="dark"] .blog-form-card{background:linear-gradient(155deg,#211a26,#2a202c)!important;border-color:#493b4b}
+html[data-theme="dark"] .blog-form-heading-row .eyebrow{color:#d6a09a}html[data-theme="dark"] .blog-form-prompt,html[data-theme="dark"] .blog-consent-panel{background:#342733;border-color:#55404c}
+html[data-theme="dark"] .blog-form-prompt strong,html[data-theme="dark"] .blog-field label{color:#f0e5e8}html[data-theme="dark"] .blog-form-prompt p{color:#d3bfc4}
+html[data-theme="dark"] .blog-form-card input,html[data-theme="dark"] .blog-form-card select,html[data-theme="dark"] .blog-form-card textarea{background:#2a2230;color:#f5edf1;border-color:#554455}
+@media(max-width:700px){.blog-form-card{padding:23px 19px}.blog-form-heading-row h3{font-size:1.3rem}.blog-form-prompt{padding:12px}}
+
+</style>
+<style>
+
+/* Shared popup close control: black background and coral-red X in dark mode. */
+html[data-theme="dark"] .checkin-modal-close,
+html[data-theme="dark"] #closeCheckin {
+  background:#09080d !important;
+  background-color:#09080d !important;
+  color:#f47d72 !important;
+  -webkit-text-fill-color:#f47d72 !important;
+  border:1px solid #443447 !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.46) !important;
+}
+html[data-theme="dark"] .checkin-modal-close:hover,
+html[data-theme="dark"] #closeCheckin:hover {
+  background:#18111d !important;
+  background-color:#18111d !important;
+  color:#ff9a90 !important;
+  -webkit-text-fill-color:#ff9a90 !important;
+  border-color:#87505a !important;
+}
+html[data-theme="dark"] .checkin-modal-close:focus-visible,
+html[data-theme="dark"] #closeCheckin:focus-visible {
+  outline:2px solid #f47d72 !important;
+  outline-offset:3px;
+}
+
+</style>
 </head>
 <body>
 <header class="top">
 <div class="wrap nav">
 <div class="brand-lockup"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="brand-tagline">for the things you never said out loud.</span></div>
 <button aria-label="Toggle navigation" class="menu" id="menuBtn">☰</button>
-<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a>
-<a href="mood-tracker.html">Mood Tracker</a><a href="index.html#support">Find help</a><a href="resources.html">Resources</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
+<nav class="links" id="navLinks"><a href="blog.html" aria-current="page">Unsaid</a>
+<a href="#support">Find help</a><a href="resources.html">Resources</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
   <button class="nav-text-button tools-trigger" id="openTools" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdown">
     Tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
   </button>
   <div class="tools-dropdown" id="toolsDropdown" hidden>
-    <a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker">
-      <span class="tools-dropdown-number">01</span>
-      <span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span>
-      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
-    </a>
+    
     <a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule">
-      <span class="tools-dropdown-number">01</span>
+      <span class="tools-dropdown-number">02</span>
       <span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span>
       <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
     </a>
     <a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus">
-      <span class="tools-dropdown-number">02</span>
+      <span class="tools-dropdown-number">03</span>
       <span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span>
       <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
     </a>
@@ -800,44 +919,42 @@ main > section.page-intro { padding-top: 24px !important; }
 </div>
 </header>
 <main id="blogPage">
-<section class="wrap page-intro">
-  <div class="eyebrow">UNSAID. · COMMUNITY</div>
-  <h1>A space to share<br><span>what feels unsaid.</span></h1>
-  <p>A supportive student community to share what you are going through, listen to others and respond with kindness. New posts are reviewed before publication.</p>
-  <div class="page-linkbar"><a href="index.html">← Back to homepage</a></div>
-</section>
-<section class="section blog-section" id="blog">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow">STUDENT COMMUNITY</div><h2>You do not have to<br><span>carry it alone.</span></h2></div>
-      <p>A supportive student community to share what you are going through, listen to others and respond with kindness. New posts are reviewed before publication.</p>
-    </div>
-    <div class="blog-layout">
-      <div class="blog-form-card">
-        <div class="eyebrow">START A CONVERSATION</div>
-        <h3>Share what has been on your mind.</h3>
-        <form id="blogForm">
-          <label for="blogName">Name or nickname <span>(optional)</span></label>
-          <input id="blogName" maxlength="40" placeholder="e.g. Just me" />
-          <label for="blogTitle">Conversation title</label>
-          <input id="blogTitle" maxlength="90" required placeholder="What would you like to talk about?" />
-          <label for="blogCategory">Choose a topic</label>
-          <select id="blogCategory"><option>College life</option><option>Stress & balance</option><option>Personal growth</option><option>Friendship & connection</option><option>Small wins</option><option>Other</option></select>
-          <label for="blogBody">Your message</label>
-          <textarea id="blogBody" rows="6" minlength="30" maxlength="3000" required placeholder="Share only what you feel comfortable sharing. Please avoid names or details that identify other people."></textarea>
-          <label class="consent-row"><input id="blogConsent" type="checkbox" required /> <span>I understand my post will be reviewed before it appears publicly. I will not include private information about someone else.</span></label>
-          <button class="btn" type="submit">Share with the community <span>→</span></button>
-          <p class="form-feedback" id="blogFeedback" aria-live="polite"></p>
-        </form>
-      </div>
-      <div class="blog-stories">
-        <div class="blog-stories-head"><div><div class="eyebrow">COMMUNITY POSTS</div><h3>Conversations</h3></div><button class="text-button" id="openAdmin" type="button">Moderation ↗</button></div>
-        <div id="approvedStories" class="story-list"><div class="empty-stories">No stories have been published yet. Your approved story may be the first.</div></div>
-        <div class="blog-safety">Please share with care. Posts that include harassment, identifying information, harmful instructions or medical claims should not be approved. Replies appear in the community and can be removed by a moderator. This is a prototype, not a crisis service; do not share identifying or highly sensitive information.</div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="blog-hero"><div class="wrap blog-hero-grid">
+<div class="blog-hero-copy"><div class="eyebrow">UNSAID. · THE STUDENT COMMUNITY</div><p class="blog-kicker">A little room to be real.</p>
+<h1>Some things are<br><span>easier said together.</span></h1>
+<p class="blog-hero-description">A thoughtful space for student stories, small wins, honest questions and the things that are difficult to say out loud. Read, reflect, or start a conversation at your own pace.</p>
+<div class="blog-hero-actions"><a class="btn" href="#start-writing">Share your thoughts <span aria-hidden="true">→</span></a><a class="blog-quiet-link" href="#community-posts">Read community posts ↓</a></div>
+<div class="blog-hero-note"><span>♡</span> No pressure to have it all figured out.</div></div>
+<aside class="blog-hero-art" aria-label="A reminder that your story matters"><div class="blog-art-orbit blog-art-orbit-one"></div><div class="blog-art-orbit blog-art-orbit-two"></div>
+<div class="blog-art-card"><span class="blog-art-spark">✳</span><span class="blog-art-overline">A NOTE TO YOU</span><p>You don't have to make your feelings sound <em>beautiful</em> for them to matter.</p><span class="blog-art-signoff">— unsaid.</span></div><span class="blog-art-caption">YOUR WORDS. YOUR PACE.</span></aside>
+</div></section>
+<section class="blog-values-strip"><div class="wrap blog-values-inner">
+<div><span class="blog-value-mark">01</span><span><strong>Share honestly</strong><small>Only what feels comfortable.</small></span></div>
+<div><span class="blog-value-mark">02</span><span><strong>Read with care</strong><small>Every experience deserves respect.</small></span></div>
+<div><span class="blog-value-mark">03</span><span><strong>Keep it kind</strong><small>Make this a safer space together.</small></span></div>
+</div></section>
+<section class="section blog-section" id="blog"><div class="wrap">
+<div class="blog-section-heading"><div><div class="eyebrow">A COMMUNITY, NOT A COMPETITION</div><h2>There is space for<br><span>your story here.</span></h2></div>
+<p>Some posts will be about difficult days. Others might be about progress no one else noticed. All of them can be a reminder that we are figuring things out together.</p></div>
+<div class="blog-layout">
+<section class="blog-form-card" id="start-writing" aria-labelledby="blogFormHeading">
+<div class="blog-form-heading-row"><div class="blog-card-icon">✎</div><div><span class="eyebrow">A SPACE FOR YOUR WORDS</span><h3 id="blogFormHeading">Your story, in your own words.</h3></div></div>
+<p class="blog-form-intro">Big feelings, little victories, questions you’re still figuring out — you can start anywhere. Share only what feels right.</p>
+<div class="blog-form-prompt"><span class="blog-prompt-mark">“</span><div><strong>Not sure where to begin?</strong><p>What’s something you wish someone understood about being you?</p></div></div>
+<form id="blogForm">
+<div class="blog-field"><label for="blogName">Name or nickname <span>· optional</span></label><input id="blogName" maxlength="40" placeholder="You can stay anonymous" autocomplete="nickname"/></div>
+<div class="blog-field"><label for="blogTitle">Give your story a title</label><input id="blogTitle" maxlength="90" required placeholder="A few words to introduce your story"/></div>
+<div class="blog-field"><label for="blogCategory">What is it about?</label><select id="blogCategory"><option>College life</option><option>Stress & balance</option><option>Personal growth</option><option>Friendship & connection</option><option>Small wins</option><option>Other</option></select></div>
+<div class="blog-field"><label for="blogBody">Write what’s on your mind</label><textarea id="blogBody" rows="7" minlength="30" maxlength="3000" required placeholder="There’s no perfect way to put it. Take your time, and share only what you feel comfortable making public."></textarea><div class="blog-writing-hint"><span>♡</span> A sentence, a paragraph, or a whole story — it all belongs.</div></div>
+<div class="blog-consent-panel"><label class="consent-row"><input id="blogConsent" type="checkbox" required/><span>I understand my post will be reviewed before it appears publicly. I will not include private information about someone else.</span></label></div>
+<button class="btn blog-submit" type="submit"><span>Share with the community</span><span aria-hidden="true">→</span></button><p class="form-feedback" id="blogFeedback" aria-live="polite"></p></form>
+<div class="blog-form-footnote"><span>♡</span> Your post is reviewed first. You’re in control of what you choose to share.</div></section>
+<section class="blog-stories" id="community-posts" aria-labelledby="storiesHeading"><div class="blog-stories-head"><div><div class="eyebrow">FROM THE COMMUNITY</div><h3 id="storiesHeading">Stories & conversations</h3><p class="blog-feed-subtitle">Real experiences, shared with care.</p></div><button class="text-button" id="openAdmin" type="button">Moderation ↗</button></div>
+<div class="blog-feed-rule"><span></span><small>THE COMMUNITY WALL</small><span></span></div>
+<div id="approvedStories" class="story-list"><div class="empty-stories"><span class="empty-stories-icon">✳</span><strong>The first page is still waiting.</strong><br/>No stories have been published yet. When a post is approved, it will find its place here. Yours could be the first.</div></div>
+<div class="blog-safety"><strong>♡ A gentle reminder</strong><p>Please share with care. Posts that include harassment, identifying information, harmful instructions or medical claims should not be approved. Replies appear in the community and can be removed by a moderator. This is a prototype, not a crisis service; do not share identifying or highly sensitive information.</p></div></section>
+</div></div></section>
+<section class="blog-closing"><div class="wrap blog-closing-inner"><span class="blog-closing-heart">♡</span><div><div class="eyebrow">A SMALL REMINDER</div><h2>You belong in the conversation.</h2><p>Take what you need from this space. Leave a little kindness for someone else.</p></div><a href="index.html">Explore unsaid. ↗</a></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-row"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><p>Check in. Understand. Find your next step.</p><div class="footer-links"><a href="wellbeing-checkin.html">Check-in</a><a href="index.html#support">Find help</a><a href="resources.html">Resources</a><a href="blog.html">Unsaid</a></div></div><small>unsaid. is a student project prototype. It does not diagnose, treat or replace professional care. Support details should be verified before public use.</small></div></footer>
 <script>

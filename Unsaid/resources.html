@@ -198,17 +198,7 @@ html[data-theme="dark"] .checkin-modal-panel,html[data-theme="dark"] .checkin-mo
 html[data-theme="dark"] .resource-body,html[data-theme="dark"] .resource-body p{color:var(--muted)}
 html[data-theme="dark"] .mood-entry{border-color:#382f3c}
 html[data-theme="dark"] .mood-entry p{color:var(--muted)}
-/* Header theme switch */
-.header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
-.theme-toggle{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#5e5662;display:grid;place-items:center;padding:8px;cursor:pointer;transition:background .18s,color .18s}
-.theme-toggle:hover{background:#f5eee9;color:var(--coral-dark)}
-.theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.theme-icon-sun{display:none}
-html[data-theme="dark"] .theme-icon-sun{display:block}
-html[data-theme="dark"] .theme-icon-moon{display:none}
-html[data-theme="dark"] .theme-toggle{color:#eee5ef}
-.theme-toggle:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-/* Tools dropdown styled for Unsaid, with a light floating card */
+/* Theme selection is controlled globally by the parent site. *//* Tools dropdown styled for Unsaid, with a light floating card */
 .nav-tools{position:relative;display:flex;align-items:center}
 .tools-trigger{display:inline-flex;align-items:center;gap:7px}
 .tools-trigger svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;transition:transform .18s}
@@ -341,8 +331,8 @@ html[data-theme="dark"] .popup-brandbar{justify-content:center!important}
 .resource-image{height:150px;background-size:cover;background-position:center;position:relative}
 .resource-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#20151a05,#20151a35)}
 .resource-breath{background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85')}
-.resource-study{background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85')}
-.resource-rest{background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=85')}
+.resource-study{background-image:linear-gradient(135deg,#e8dff6,#cfc0e7)}
+.resource-rest{background-image:linear-gradient(135deg,#f6e7bd,#f4d6a0)}
 @media(max-width:650px){.resource-image{height:132px}}
 
 .popup-brandbar{display:flex!important;justify-content:center!important;align-items:center!important;position:sticky!important}
@@ -484,6 +474,36 @@ body .top .nav > .brand-lockup > .brand-tagline {
 }
 
 </style>
+<style>
+
+/* Local study illustration in the middle Resources card. */
+.resource-study { overflow:hidden; }
+.resource-study .resource-study-image {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 54%;
+}
+
+</style>
+<style>
+
+/* Local restful-bedroom image for the third Resources card. */
+.resource-rest { overflow:hidden; }
+.resource-rest .resource-rest-image {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 52%;
+}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -514,10 +534,7 @@ body .top .nav > .brand-lockup > .brand-tagline {
   </div>
 </div></nav>
   
- <div class="header-actions"><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
-  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
-  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-</button></div></div>
+ </div>
 </header>
 <main>
 
@@ -530,8 +547,8 @@ body .top .nav > .brand-lockup > .brand-tagline {
 <section class="section wrap" id="resources"><div class="section-head"><div><div class="eyebrow">SELF-GUIDED WELLBEING</div><h2>Small things that<br/><span>may help today.</span></h2></div><p>These general ideas are optional. Choose what feels comfortable and stop anything that makes you uncomfortable.</p></div>
 <div class="resource-grid">
 <article class="resource"><div class="resource-top resource-image resource-breath" role="img" aria-label="Soft sunlight and a calm breathing moment"></div><div class="resource-body"><small>01 · RESET</small><h3>A breathing pause</h3><p>Try a gentle breathing rhythm for a minute. Keep it comfortable and do not force your breath.</p><button data-resource="breath">Explore breathing guide ↗</button></div></article>
-<article class="resource"><div class="resource-top resource-image resource-study" role="img" aria-label="A tidy study desk and notebook"></div><div class="resource-body"><small>02 · STUDY PRESSURE</small><h3>Break a task down</h3><p>Choose one small action you can take in the next ten minutes. You do not have to solve everything at once.</p><button data-resource="task">Explore a small-step plan ↗</button></div></article>
-<article class="resource"><div class="resource-top resource-image resource-rest" role="img" aria-label="A peaceful bedroom ready for rest"></div><div class="resource-body"><small>03 · REST</small><h3>Make room for rest</h3><p>A regular wind-down routine and consistent sleep schedule may support everyday wellbeing.</p><button data-resource="sleep">Explore sleep habits ↗</button></div></article>
+<article class="resource"><div class="resource-top resource-image resource-study"><img class="resource-study-image" src="assets/resource-study-desk.webp" alt="A cozy study desk with an open notebook, pen, textbook, tea and laptop in warm afternoon light"></div><div class="resource-body"><small>02 · STUDY PRESSURE</small><h3>Break a task down</h3><p>Choose one small action you can take in the next ten minutes. You do not have to solve everything at once.</p><button data-resource="task">Explore a small-step plan ↗</button></div></article>
+<article class="resource"><div class="resource-top resource-image resource-rest"><img class="resource-rest-image" src="assets/resource-rest-bedroom.webp" alt="A peaceful bedroom with soft cream bedding, warm bedside light, greenery and a sunset view"></div><div class="resource-body"><small>03 · REST</small><h3>Make room for rest</h3><p>A regular wind-down routine and consistent sleep schedule may support everyday wellbeing.</p><button data-resource="sleep">Explore sleep habits ↗</button></div></article>
 </div><div class="result hidden" id="resourceDetail"></div>
 </section>
 
@@ -585,30 +602,6 @@ $$("[data-resource]").forEach(b => b.addEventListener("click", () => {
 </script>
 <script>
 (() => {
-  const themeButton = document.getElementById("themeToggle");
-  const setTheme = (theme, persist=true) => {
-    document.documentElement.setAttribute("data-theme", theme);
-    if (persist) { try { localStorage.setItem("unsaid-theme", theme); } catch(e) {} }
-    try { window.parent.postMessage({ type: "unsaid-theme-change", theme }, "*"); } catch(e) {}
-    if (themeButton) {
-      const dark = theme === "dark";
-      themeButton.setAttribute("aria-pressed", String(dark));
-      themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-      themeButton.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
-    }
-  };
-  let savedTheme = document.documentElement.getAttribute("data-theme") || "light";
-  try {
-    const requestedTheme = new URLSearchParams(window.location.search).get("theme");
-    if (requestedTheme === "dark" || requestedTheme === "light") {
-      savedTheme = requestedTheme;
-    } else {
-      savedTheme = localStorage.getItem("unsaid-theme") === "dark" ? "dark" : "light";
-    }
-  } catch(e) {}
-  setTheme(savedTheme, false);
-  themeButton?.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-
   const navTools = document.getElementById("navTools");
   const toolsTrigger = document.getElementById("openTools");
   const toolsDropdown = document.getElementById("toolsDropdown");
