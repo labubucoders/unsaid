@@ -2375,6 +2375,40 @@ const accountModal = document.getElementById("accountModal");
   let selectedMood = "", selectedHealthy = "", selectedRating = 0, selectedSleep = "", selectedHydration = "";
   const readMoods = () => { try { return JSON.parse(localStorage.getItem(moodKey) || "[]"); } catch { return []; } };
   const writeMoods = entries => localStorage.setItem(moodKey, JSON.stringify(entries));
+
+  async function syncMoodsFromSupabase() {
+    if (typeof _supabase === "undefined") return;
+    try {
+      const { data: { session } } = await _supabase.auth.getSession();
+      const userId = session?.user?.id;
+      let query = _supabase.from("mood_entries").select("*").order("created_at", { ascending: false });
+      if (userId) {
+        query = query.or(`user_id.eq.${userId},user_id.is.null`);
+      }
+      const { data, error } = await query;
+      if (!error && Array.isArray(data) && data.length) {
+        const local = readMoods();
+        const map = new Map();
+        local.forEach(e => map.set(e.id, e));
+        data.forEach(d => {
+          map.set(d.id, {
+            id: d.id,
+            mood: d.mood,
+            healthyEating: d.healthy,
+            dayRating: d.rating,
+            sleep: d.sleep,
+            hydration: d.hydration,
+            note: d.note || "",
+            createdAt: new Date(d.created_at).getTime()
+          });
+        });
+        writeMoods([...map.values()]);
+        renderMoods();
+      }
+    } catch (err) {
+      console.warn("Error syncing moods from Supabase:", err);
+    }
+  }
   const historyRoot = document.getElementById("moodHistory");
   const feedback = document.getElementById("moodFeedback");
   const escHtml = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2473,7 +2507,7 @@ const accountModal = document.getElementById("accountModal");
       if(caption)caption.textContent=`${selectedRating} out of 5 stars`;
     });
   });
-  document.getElementById("moodTrackerForm")?.addEventListener("submit",e=>{
+  document.getElementById("moodTrackerForm")?.addEventListener("submit", async e=>{
     e.preventDefault(); if(!selectedMood)return;
     const entries=readMoods();
     const today=new Date().toDateString();
@@ -2486,16 +2520,51 @@ const accountModal = document.getElementById("accountModal");
     };
     if(existing>=0)entries[existing]=entry;else entries.push(entry);
     writeMoods(entries);renderMoods();
-    feedback.textContent="Today's mood and wellbeing check-in have been saved on this device.";
+
+    if (typeof _supabase !== "undefined") {
+      try {
+        const { data: { session } } = await _supabase.auth.getSession();
+        await _supabase.from("mood_entries").upsert({
+          id: entry.id,
+          user_id: session?.user?.id || null,
+          mood: entry.mood,
+          rating: entry.dayRating || null,
+          healthy: entry.healthyEating || null,
+          sleep: entry.sleep || null,
+          hydration: entry.hydration || null,
+          note: entry.note || null,
+          created_at: new Date(entry.createdAt).toISOString()
+        });
+      } catch (err) {
+        console.warn("Error saving mood to Supabase:", err);
+      }
+    }
+
+    feedback.textContent="Today's mood and wellbeing check-in have been saved.";
   });
-  historyRoot?.addEventListener("click",e=>{
+  historyRoot?.addEventListener("click", async e=>{
     const btn=e.target.closest("[data-delete-mood]");if(!btn)return;
-    writeMoods(readMoods().filter(x=>x.id!==btn.dataset.deleteMood));renderMoods();
+    const deleteId = btn.dataset.deleteMood;
+    writeMoods(readMoods().filter(x=>x.id!==deleteId));renderMoods();
+    if (typeof _supabase !== "undefined") {
+      try { await _supabase.from("mood_entries").delete().eq("id", deleteId); } catch(err){}
+    }
   });
-  document.getElementById("clearMoodHistory")?.addEventListener("click",()=>{
-    if(confirm("Clear all mood tracker entries saved in this browser?")){writeMoods([]);renderMoods();feedback.textContent="Mood history cleared.";}
+  document.getElementById("clearMoodHistory")?.addEventListener("click", async ()=>{
+    if(confirm("Clear all mood tracker entries saved in this browser?")){
+      writeMoods([]);renderMoods();feedback.textContent="Mood history cleared.";
+      if (typeof _supabase !== "undefined") {
+        try {
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session?.user?.id) {
+            await _supabase.from("mood_entries").delete().eq("user_id", session.user.id);
+          }
+        } catch(err){}
+      }
+    }
   });
   renderMoods();
+  syncMoodsFromSupabase();
 })();
 </script>
 
