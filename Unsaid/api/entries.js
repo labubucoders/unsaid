@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: 'Invalid message' });
     }
     const { error } = await supabase.from('entries').insert({ message });
-    if (error) return res.status(500).json({ error: 'Could not save' });
+    if (error) return res.status(500).json({ error: 'Could not save', detail: error.message });
     return res.status(201).json({ ok: true });
   }
 
@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
       .select('id, message, created_at')
       .order('created_at', { ascending: false })
       .limit(50);
-    if (error) return res.status(500).json({ error: 'Could not load' });
+    if (error) return res.status(500).json({ error: 'Could not load', detail: error.message });
     return res.status(200).json(data);
   }
 
