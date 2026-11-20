@@ -92,8 +92,6 @@ Visual saturation refresh:
 
 
 Student tools added:
-- energy-planner.html — Energy-Based Planner with energy selection, task entry, priority-aware plan generation, flexible breaks and locally saved task lists.
-- hostel-survival.html — Hostel Survival Space with situation-specific guidance, a roommate conversation helper, a self-paced adjustment journey and support-navigation signposting.
 - Both tools are linked from the Tools dropdown across the site's main pages and the standalone Schedule Maker page.
 - The tools provide reflection and practical planning, not diagnosis or professional care.
 

@@ -6,12 +6,6 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="unsaid. helps students check in with their wellbeing and find trusted support." name="description"/>
 <title>unsaid. — Mood tracker</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script>
-  const SUPABASE_URL = 'https://vcbywesvuerfsumspmzg.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZjYnl3ZXN2dWVyZnN1bXNwbXpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxMTAzNTUsImV4cCI6MjExMDY4NjM1NX0.VEuPoY3QBvflN8UW0aUmerv1jr503LejxoHLNx0-pyQ';
-  const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--ink:#24212a;--muted:#6f6872;--coral:#f47d72;--coral-dark:#d9665e;--peach:#ffe8dc;--cream:#fffaf6;--lav:#eee8fa;--purple:#7653a6;--line:#eee5df;--white:#fff}
@@ -1520,16 +1514,8 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
       <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
     </a>
   
-    <a href="energy-planner.html" class="tools-dropdown-link" data-tool-route="energy-planner">
-      <span class="tools-dropdown-number">04</span>
-      <span class="tools-dropdown-copy"><strong>Energy-Based Planner</strong><small>Plan around your energy, time and priorities.</small></span>
-      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
-    </a>
-    <a href="hostel-survival.html" class="tools-dropdown-link" data-tool-route="hostel-survival">
-      <span class="tools-dropdown-number">05</span>
-      <span class="tools-dropdown-copy"><strong>Hostel Survival Space</strong><small>Navigate homesickness, roommates and hostel life.</small></span>
-      <span class="tools-dropdown-arrow" aria-hidden="true">↗</span>
-    </a></div>
+    
+    </div>
 </div></nav>
 <div class="header-actions">
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
@@ -1764,7 +1750,7 @@ $("#chatForm")?.addEventListener("submit", e => {
       <button class="social-btn facebook-btn" id="connectFacebook" type="button"><strong class="facebook-word">facebook</strong></button>
     </div>
     <button class="guest-link" id="accountDone" type="button">Continue as guest</button>
-    <small class="auth-disclaimer">Your account is securely managed by Supabase. We never store your password in plain text.</small>
+    <small class="auth-disclaimer">Account creation and Google/Facebook sign-in are interface prototypes. Secure account storage and provider authentication need backend and OAuth configuration.</small>
   </div>
 </div>
 
@@ -2561,56 +2547,6 @@ const accountModal = document.getElementById("accountModal");
   const authFeedback = document.getElementById("authFeedback");
   const nameInput = document.getElementById("accountName");
   const nameLabel = document.querySelector('label[for="accountName"]');
-  const accountBtn = document.getElementById("openAccount");
-
-  /* ── Auth state listener ── */
-  _supabase.auth.onAuthStateChange((event, session) => {
-    if (session?.user) {
-      updateUIForLoggedInUser(session.user);
-    } else {
-      updateUIForLoggedOutUser();
-    }
-  });
-
-  /* Check session on load */
-  (async () => {
-    const { data: { session } } = await _supabase.auth.getSession();
-    if (session?.user) updateUIForLoggedInUser(session.user);
-  })();
-
-  function updateUIForLoggedInUser(user) {
-    const displayName = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "User";
-    if (accountBtn) {
-      accountBtn.innerHTML = `<span style="font:700 .78rem 'DM Sans';color:var(--coral-dark)">${displayName.charAt(0).toUpperCase()}</span>`;
-      accountBtn.title = "Signed in as " + (user.email || displayName);
-    }
-    /* Update the modal to show signed-in state */
-    const authCard = document.querySelector(".account-auth-card");
-    if (authCard) {
-      authCard.innerHTML = `
-        <button class="account-close" id="closeAccount" type="button" aria-label="Close account panel">×</button>
-        <div class="account-avatar"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-        <h2 style="text-align:center;font:800 1.55rem Manrope;margin:10px 0">Hey, ${displayName} 👋</h2>
-        <p style="text-align:center;color:var(--muted);font-size:.88rem">${user.email || ""}</p>
-        <button class="btn" id="signOutBtn" style="width:100%;justify-content:center;margin-top:18px;background:#62566a">Sign out</button>
-        <small style="text-align:center;display:block;margin-top:14px;color:var(--muted);font-size:.7rem">Signed in via ${user.app_metadata?.provider || "email"}</small>
-      `;
-      document.getElementById("closeAccount")?.addEventListener("click", closeAccount);
-      document.getElementById("signOutBtn")?.addEventListener("click", async () => {
-        await _supabase.auth.signOut();
-        window.location.reload();
-      });
-    }
-  }
-
-  function updateUIForLoggedOutUser() {
-    if (accountBtn) {
-      accountBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
-      accountBtn.title = "Account";
-    }
-  }
-
-  /* ── Tab switching ── */
   document.querySelectorAll("[data-auth-tab]").forEach(tab => tab.addEventListener("click", () => {
     authMode = tab.dataset.authTab;
     document.querySelectorAll("[data-auth-tab]").forEach(t => {
@@ -2627,65 +2563,17 @@ const accountModal = document.getElementById("accountModal");
     authSubmit.textContent = signingUp ? "Create account" : "Sign in";
     authFeedback.textContent = "";
   }));
-
-  /* ── Email/password sign-up & sign-in ── */
-  authForm?.addEventListener("submit", async (e) => {
+  authForm?.addEventListener("submit", e => {
     e.preventDefault();
-    const email = document.getElementById("accountEmail").value.trim();
-    const password = document.getElementById("accountPassword").value;
-    const name = nameInput?.value?.trim() || "";
-
-    authSubmit.disabled = true;
-    authFeedback.style.color = "var(--coral-dark)";
-    authFeedback.textContent = authMode === "signup" ? "Creating your account..." : "Signing in...";
-
-    if (authMode === "signup") {
-      const { data, error } = await _supabase.auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: name } }
-      });
-      if (error) {
-        authFeedback.textContent = error.message;
-      } else if (data.user && !data.session) {
-        authFeedback.style.color = "#34a853";
-        authFeedback.textContent = "✓ Check your email for a verification link!";
-      } else {
-        authFeedback.style.color = "#34a853";
-        authFeedback.textContent = "✓ Account created! Welcome.";
-        setTimeout(closeAccount, 1200);
-      }
-    } else {
-      const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        authFeedback.textContent = error.message;
-      } else {
-        authFeedback.style.color = "#34a853";
-        authFeedback.textContent = "✓ Signed in!";
-        setTimeout(closeAccount, 800);
-      }
-    }
-    authSubmit.disabled = false;
+    authFeedback.textContent = authMode === "signup"
+      ? "Your details are ready. Connect a secure backend to create and save accounts."
+      : "Sign-in is a prototype here. Connect an authentication backend to verify your account.";
   });
-
-  /* ── Google OAuth ── */
-  document.getElementById("connectGoogle")?.addEventListener("click", async () => {
-    authFeedback.textContent = "Redirecting to Google...";
-    const { error } = await _supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + window.location.pathname }
-    });
-    if (error) authFeedback.textContent = error.message;
+  document.getElementById("connectGoogle")?.addEventListener("click", () => {
+    authFeedback.textContent = "Google sign-in needs Google OAuth credentials and a secure authentication backend.";
   });
-
-  /* ── Facebook OAuth ── */
-  document.getElementById("connectFacebook")?.addEventListener("click", async () => {
-    authFeedback.textContent = "Redirecting to Facebook...";
-    const { error } = await _supabase.auth.signInWithOAuth({
-      provider: "facebook",
-      options: { redirectTo: window.location.origin + window.location.pathname }
-    });
-    if (error) authFeedback.textContent = error.message;
+  document.getElementById("connectFacebook")?.addEventListener("click", () => {
+    authFeedback.textContent = "Facebook sign-in needs Meta app credentials and a secure authentication backend.";
   });
 
   renderApproved();
@@ -2714,40 +2602,6 @@ const accountModal = document.getElementById("accountModal");
   let selectedMood = "", selectedHealthy = "", selectedRating = 0, selectedSleep = "", selectedHydration = "";
   const readMoods = () => { try { return JSON.parse(localStorage.getItem(moodKey) || "[]"); } catch { return []; } };
   const writeMoods = entries => localStorage.setItem(moodKey, JSON.stringify(entries));
-
-  async function syncMoodsFromSupabase() {
-    if (typeof _supabase === "undefined") return;
-    try {
-      const { data: { session } } = await _supabase.auth.getSession();
-      const userId = session?.user?.id;
-      let query = _supabase.from("mood_entries").select("*").order("created_at", { ascending: false });
-      if (userId) {
-        query = query.or(`user_id.eq.${userId},user_id.is.null`);
-      }
-      const { data, error } = await query;
-      if (!error && Array.isArray(data) && data.length) {
-        const local = readMoods();
-        const map = new Map();
-        local.forEach(e => map.set(e.id, e));
-        data.forEach(d => {
-          map.set(d.id, {
-            id: d.id,
-            mood: d.mood,
-            healthyEating: d.healthy,
-            dayRating: d.rating,
-            sleep: d.sleep,
-            hydration: d.hydration,
-            note: d.note || "",
-            createdAt: new Date(d.created_at).getTime()
-          });
-        });
-        writeMoods([...map.values()]);
-        renderMoods();
-      }
-    } catch (err) {
-      console.warn("Error syncing moods from Supabase:", err);
-    }
-  }
   const historyRoot = document.getElementById("moodHistory");
   const feedback = document.getElementById("moodFeedback");
   const escHtml = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2923,7 +2777,7 @@ const accountModal = document.getElementById("accountModal");
       if(caption)caption.textContent=`${selectedRating} out of 5 stars`;
     });
   });
-  document.getElementById("moodTrackerForm")?.addEventListener("submit", async e=>{
+  document.getElementById("moodTrackerForm")?.addEventListener("submit",e=>{
     e.preventDefault(); if(!selectedMood)return;
     const entries=readMoods();
     const today=new Date().toDateString();
@@ -2936,27 +2790,7 @@ const accountModal = document.getElementById("accountModal");
     };
     if(existing>=0)entries[existing]=entry;else entries.push(entry);
     writeMoods(entries);renderMoods();
-
-    if (typeof _supabase !== "undefined") {
-      try {
-        const { data: { session } } = await _supabase.auth.getSession();
-        await _supabase.from("mood_entries").upsert({
-          id: entry.id,
-          user_id: session?.user?.id || null,
-          mood: entry.mood,
-          rating: entry.dayRating || null,
-          healthy: entry.healthyEating || null,
-          sleep: entry.sleep || null,
-          hydration: entry.hydration || null,
-          note: entry.note || null,
-          created_at: new Date(entry.createdAt).toISOString()
-        });
-      } catch (err) {
-        console.warn("Error saving mood to Supabase:", err);
-      }
-    }
-
-    feedback.textContent="Today's mood and wellbeing check-in have been saved.";
+    feedback.textContent="Today's mood and wellbeing check-in have been saved on this device.";
   });
   const deleteDialog = document.getElementById("moodDeleteDialog");
   const deleteDialogTitle = document.getElementById("moodDeleteTitle");
@@ -3014,31 +2848,17 @@ const accountModal = document.getElementById("accountModal");
   deleteDialog?.addEventListener("click", e => {
     if (e.target === deleteDialog) closeMoodDeleteDialog();
   });
-  confirmDeleteButton?.addEventListener("click", async () => {
+  confirmDeleteButton?.addEventListener("click", () => {
     if (pendingDeleteAll) {
       writeMoods([]);
       renderMoods();
-      if (typeof _supabase !== "undefined") {
-        try {
-          const { data: { session } } = await _supabase.auth.getSession();
-          if (session?.user?.id) {
-            await _supabase.from("mood_entries").delete().eq("user_id", session.user.id);
-          }
-        } catch (err) {}
-      }
       feedback.textContent = "Mood history cleared.";
       closeMoodDeleteDialog();
       return;
     }
     if (!pendingMoodDeleteId) return;
-    const deleteId = pendingMoodDeleteId;
-    writeMoods(readMoods().filter(entry => entry.id !== deleteId));
+    writeMoods(readMoods().filter(entry => entry.id !== pendingMoodDeleteId));
     renderMoods();
-    if (typeof _supabase !== "undefined") {
-      try {
-        await _supabase.from("mood_entries").delete().eq("id", deleteId);
-      } catch (err) {}
-    }
     feedback.textContent = "Mood check-in deleted.";
     closeMoodDeleteDialog();
   });
@@ -3057,7 +2877,6 @@ const accountModal = document.getElementById("accountModal");
     }
   });
   renderMoods();
-  syncMoodsFromSupabase();
 })();
 </script>
 
