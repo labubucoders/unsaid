@@ -1211,12 +1211,88 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
 }
 
 </style>
+
+<style>
+/* Header: keep the logo centred; group the hamburger and theme switch on mobile. */
+.mobile-header-left { display: contents; }
+@media (min-width: 651px) {
+  .nav .links { order: 2; flex: 1 1 auto; justify-content: center; }
+  .mobile-header-left .menu { display: none; }
+  .mobile-header-left .theme-toggle { order: 3; flex: 0 0 auto; }
+  .nav .header-actions { order: 4; margin-left: 0; }
+}
+@media (max-width: 650px) {
+  .nav { position: relative; justify-content: center; gap: 0; }
+  .mobile-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+  .mobile-header-left .menu {
+    display: block;
+    position: static;
+    transform: none;
+    flex: 0 0 auto;
+    padding: 8px 3px;
+    line-height: 1;
+  }
+  .mobile-header-left .theme-toggle {
+    display: grid;
+    position: static;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+  }
+  .brand-lockup {
+    left: 50%;
+    z-index: 3;
+  }
+  .header-actions { right: 0; left: auto; gap: 5px; }
+
+  /* The phone navigation panel and its Tools submenu are both black. */
+  .links.open {
+    background: #000 !important;
+    color: #fff !important;
+    border-bottom: 1px solid #333 !important;
+  }
+  .links.open > a,
+  .links.open .nav-text-button { color: #fff !important; }
+  .links.open > a:hover,
+  .links.open .nav-text-button:hover { background: #222 !important; }
+  .tools-dropdown {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    background: #000 !important;
+    color: #fff !important;
+    border: 1px solid #333 !important;
+    box-shadow: none !important;
+  }
+  .tools-dropdown-link,
+  .tools-dropdown-copy strong { color: #fff !important; }
+  .tools-dropdown-copy small { color: #ccc !important; }
+  .tools-dropdown-link + .tools-dropdown-link { border-top: 1px solid #333 !important; }
+  .tools-dropdown-link:hover { background: #222 !important; }
+}
+</style>
 </head>
 <body>
 <header class="top">
 <div class="wrap nav">
 <div class="brand-lockup"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="brand-tagline">for the things you never said out loud.</span></div>
+<div class="mobile-header-left">
 <button aria-label="Toggle navigation" class="menu" id="menuBtn">☰</button>
+<button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
+  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+</button>
+</div>
 <nav class="links" id="navLinks"><a href="blog.html">Unsaid</a>
 <a href="#support">Find help</a><a href="resources.html">Resources</a><a href="rights.html">Rights</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
   <button class="nav-text-button tools-trigger" id="openTools" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdown">
@@ -1242,10 +1318,6 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
    </div>
 </div></nav>
 <div class="header-actions">
-<button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
-  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
-  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-</button>
 <button class="account-btn" id="openAccount" type="button" aria-label="Account" title="Account">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.8-3.6 3.2-5.4 7.2-5.4s6.4 1.8 7.2 5.4"></path></svg>
 </button>
