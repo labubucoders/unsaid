@@ -1250,35 +1250,37 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
     padding: 7px;
   }
   .brand-lockup {
-    left: 50%;
+    left: 52%;
     z-index: 3;
   }
   .header-actions { right: 0; left: auto; gap: 5px; }
 
-  /* The phone navigation panel and its Tools submenu are both black. */
+  /* Blue-violet gradient treatment for the mobile navigation and Tools panel. */
   .links.open {
-    background: #000 !important;
-    color: #fff !important;
-    border-bottom: 1px solid #333 !important;
+    background: linear-gradient(135deg, #202b40 0%, #25283a 58%, #30283d 100%) !important;
+    color: #f4f1fa !important;
+    border: 1px solid #46516a !important;
+    border-top: 1px solid #46516a !important;
+    box-shadow: 0 14px 32px rgba(8, 12, 25, .22);
   }
   .links.open > a,
-  .links.open .nav-text-button { color: #fff !important; }
+  .links.open .nav-text-button { color: #f4f1fa !important; }
   .links.open > a:hover,
-  .links.open .nav-text-button:hover { background: #222 !important; }
+  .links.open .nav-text-button:hover { background: rgba(164, 177, 211, .12) !important; }
   .tools-dropdown {
     position: static;
     width: 100%;
     margin-top: 8px;
-    background: #000 !important;
-    color: #fff !important;
-    border: 1px solid #333 !important;
-    box-shadow: none !important;
+    background: linear-gradient(145deg, #1d293d 0%, #25283a 62%, #30273c 100%) !important;
+    color: #f4f1fa !important;
+    border: 1px solid #46516a !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045) !important;
   }
   .tools-dropdown-link,
-  .tools-dropdown-copy strong { color: #fff !important; }
-  .tools-dropdown-copy small { color: #ccc !important; }
-  .tools-dropdown-link + .tools-dropdown-link { border-top: 1px solid #333 !important; }
-  .tools-dropdown-link:hover { background: #222 !important; }
+  .tools-dropdown-copy strong { color: #f4f1fa !important; }
+  .tools-dropdown-copy small { color: #c4c9d8 !important; }
+  .tools-dropdown-link + .tools-dropdown-link { border-top: 1px solid rgba(166,180,210,.18) !important; }
+  .tools-dropdown-link:hover { background: rgba(164,177,211,.12) !important; }
 }
 </style>
 </head>
