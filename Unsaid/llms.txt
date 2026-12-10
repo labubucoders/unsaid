@@ -1,0 +1,17 @@
+# Unsaid
+
+Student wellbeing and support resources for students in India. The site offers reflection tools, practical self-guided resources, community content, and routes to human support. It is not a diagnostic, treatment, or emergency service.
+
+## Main pages
+- [blog ](https://YOUR-DOMAIN.com/blog.html)
+- [conversation builder ](https://YOUR-DOMAIN.com/conversation-builder.html)
+- [energy planner ](https://YOUR-DOMAIN.com/energy-planner.html)
+- [hostel survival ](https://YOUR-DOMAIN.com/hostel-survival.html)
+- [Home ](https://YOUR-DOMAIN.com/)
+- [mood tracker ](https://YOUR-DOMAIN.com/mood-tracker.html)
+- [quiet room ](https://YOUR-DOMAIN.com/quiet-room.html)
+- [resources ](https://YOUR-DOMAIN.com/resources.html)
+- [rights ](https://YOUR-DOMAIN.com/rights.html)
+- [schedule maker ](https://YOUR-DOMAIN.com/schedule-maker.html)
+- [unsaid ](https://YOUR-DOMAIN.com/unsaid.html)
+- [wellbeing checkin ](https://YOUR-DOMAIN.com/wellbeing-checkin.html)
