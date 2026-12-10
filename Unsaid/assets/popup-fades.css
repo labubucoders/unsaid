@@ -1,0 +1,87 @@
+/* Keep popup transitions opacity-only; popup surfaces are overlays or absolutely positioned. */
+#toolsDropdown,#standaloneToolsMenu,#navLinks,#toast,.cookie-consent,
+.account-modal,.tools-modal,.admin-modal,.checkin-modal,
+[role="dialog"],.modal-window,.schedule-modal-backdrop,.mood-delete-dialog{
+  transition:opacity .24s cubic-bezier(.22,.61,.36,1)!important;
+}
+.popup-fade-entering,.popup-fade-leaving{
+  opacity:0!important;
+  pointer-events:none!important;
+  animation:none!important;
+}
+#toolsDropdown.popup-fade-leaving,#standaloneToolsMenu.popup-fade-leaving{
+  display:block!important;
+  visibility:visible!important;
+}
+#navLinks.popup-fade-leaving{
+  display:flex!important;
+  visibility:visible!important;
+}
+.account-modal.popup-fade-leaving,.tools-modal.popup-fade-leaving,
+.admin-modal.popup-fade-leaving,.checkin-modal.popup-fade-leaving,
+.schedule-modal-backdrop.popup-fade-leaving{
+  display:flex!important;
+  visibility:visible!important;
+}
+.modal-window.popup-fade-leaving,.mood-delete-dialog.popup-fade-leaving,
+#toast.popup-fade-leaving{
+  display:flex!important;
+  visibility:visible!important;
+}
+#cookieConsent.popup-fade-leaving{
+  display:block!important;
+  visibility:visible!important;
+}
+#toast,#toast.show,#toast.popup-fade-leaving{
+  transform:translateX(-50%)!important;
+  animation:none!important;
+}
+.account-modal.open,.account-modal.open .account-card{
+  animation:none!important;
+}
+.account-modal .account-card,.tools-modal .tools-panel,
+.admin-modal .admin-panel,.checkin-modal .checkin-modal-panel,
+.schedule-modal-backdrop .modal-window,
+.mood-delete-dialog .mood-delete-dialog-panel{
+  transition:opacity .24s cubic-bezier(.22,.61,.36,1)!important;
+  animation:none!important;
+  transform:none!important;
+}
+.popup-fade-entering .account-card,.popup-fade-leaving .account-card,
+.popup-fade-entering .tools-panel,.popup-fade-leaving .tools-panel,
+.popup-fade-entering .admin-panel,.popup-fade-leaving .admin-panel,
+.popup-fade-entering .checkin-modal-panel,.popup-fade-leaving .checkin-modal-panel,
+.popup-fade-entering .modal-window,.popup-fade-leaving .modal-window,
+.popup-fade-entering .mood-delete-dialog-panel,.popup-fade-leaving .mood-delete-dialog-panel{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+#toolsDropdown:not([hidden]),#toolsDropdown.is-closing,
+#toolsDropdown .tools-dropdown-link,#navLinks.open,
+#standaloneToolsMenu:not([hidden]){
+  animation:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #toolsDropdown,#standaloneToolsMenu,#navLinks,#toast,.cookie-consent,
+  .account-modal,.tools-modal,.admin-modal,.checkin-modal,
+  [role="dialog"],.modal-window,.schedule-modal-backdrop,.mood-delete-dialog,
+  .account-modal .account-card,.tools-modal .tools-panel,
+  .admin-modal .admin-panel,.checkin-modal .checkin-modal-panel,
+  .schedule-modal-backdrop .modal-window,.mood-delete-dialog .mood-delete-dialog-panel{
+    transition:none!important;
+  }
+  .popup-fade-entering,.popup-fade-leaving,
+  .popup-fade-entering *,.popup-fade-leaving *{
+    opacity:1!important;
+    animation:none!important;
+  }
+}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:page-crossfade-out .46s ease both}
+::view-transition-new(root){animation:page-crossfade-in .46s ease both}
+@keyframes page-crossfade-out{to{opacity:0}}
+@keyframes page-crossfade-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
