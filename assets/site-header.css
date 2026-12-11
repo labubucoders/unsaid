@@ -157,3 +157,29 @@ html,body{overscroll-behavior-y:contain}
 @keyframes pull-refresh-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 html[data-theme="dark"] .pull-refresh-spinner{border-color:rgba(255,146,135,.22);border-top-color:#ff9287;border-right-color:#ff9287}
 @media(prefers-reduced-motion:reduce){.pull-refresh-indicator{transition:none!important}.pull-refresh-indicator.is-ready .pull-refresh-spinner,.pull-refresh-indicator.is-refreshing .pull-refresh-spinner{animation-duration:1.4s!important}}
+
+@media(max-width:650px){
+ html{zoom:.9}
+ #navLinks.links{transition:opacity .24s ease,transform .24s ease!important}
+ #navLinks.popup-fade-entering{opacity:0!important;transform:translateX(-50%) scale(.96)!important}
+ #navLinks.popup-fade-leaving{opacity:0!important;transform:translateX(-50%) scale(0)!important}
+}
+
+#cookieConsent{transition:opacity .24s ease,transform .24s ease!important}
+#cookieConsent.visible{animation:cookie-choice-slide-in .82s cubic-bezier(.2,.8,.25,1) both}
+#cookieConsent.popup-fade-entering{transform:translateX(calc(-100vw - 100%))!important}
+#cookieConsent.popup-fade-leaving{
+ transform:translateX(calc(-100vw - 100%))!important;
+ transition-duration:.2s!important;
+ transition-timing-function:ease-in!important;
+}
+@keyframes cookie-choice-slide-in{
+ from{opacity:0;transform:translateX(calc(-100vw - 100%))}
+ to{opacity:1;transform:translateX(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ #navLinks.links{transition:none!important}
+ #navLinks.popup-fade-entering,#navLinks.popup-fade-leaving{transform:translateX(-50%)!important}
+ #cookieConsent.visible{animation:none!important;opacity:1!important;transform:none!important}
+ #cookieConsent.popup-fade-entering,#cookieConsent.popup-fade-leaving{transform:none!important}
+}
