@@ -116,6 +116,8 @@ html[data-theme="dark"] .top .links.open{background:linear-gradient(135deg,#121b
 /* Shared account-panel fade and sequential type-in motion for all pages. */
 .account-modal{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(30,23,32,.55);backdrop-filter:blur(5px)}
 .account-modal.open{display:flex;animation:account-backdrop-in .31s cubic-bezier(.22,.7,.25,1) both}
+.account-modal.open{overscroll-behavior:contain}
+html:has(.account-modal.open .account-auth-card),body:has(.account-modal.open .account-auth-card){overflow:hidden!important;overscroll-behavior:none}
 .account-modal.open .account-card{animation:account-panel-in .35s cubic-bezier(.2,.72,.2,1) both}
 .shared-account-note{position:relative;width:min(410px,calc(100vw - 32px));padding:34px 30px 30px;border:1px solid var(--line,#eee5df);border-radius:16px;background:var(--cream,#fffaf6);color:var(--ink,#24212a);box-shadow:0 22px 70px rgba(19,12,23,.25)}
 .shared-account-note .account-close{position:absolute;top:12px;right:14px;border:0;background:transparent;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
@@ -157,3 +159,89 @@ html,body{overscroll-behavior-y:contain}
 @keyframes pull-refresh-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 html[data-theme="dark"] .pull-refresh-spinner{border-color:rgba(255,146,135,.22);border-top-color:#ff9287;border-right-color:#ff9287}
 @media(prefers-reduced-motion:reduce){.pull-refresh-indicator{transition:none!important}.pull-refresh-indicator.is-ready .pull-refresh-spinner,.pull-refresh-indicator.is-refreshing .pull-refresh-spinner{animation-duration:1.4s!important}}
+
+/* Authentication popup inspired by the clean, high-contrast login reference. */
+.account-modal.open .account-card.account-auth-card{width:min(640px,calc(100vw - 28px))!important;max-width:640px!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:34px 26px 30px!important;border:0!important;border-radius:24px!important;background:#fff!important;color:#252525!important;text-align:left!important;box-shadow:0 18px 60px rgba(0,0,0,.2)!important;scale:.7071}
+.account-modal{background:rgba(20,20,20,.24)!important;backdrop-filter:blur(5px)}
+.account-auth-card .auth-brand-badge{display:grid;width:clamp(64px,12vw,92px);height:clamp(64px,12vw,92px);margin:0 auto 28px;border-radius:22px;background:#282828;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.account-auth-card .auth-brand-badge svg{width:55%;height:55%}
+.account-auth-card #accountTitle{margin:0 0 8px!important;color:#242424!important;text-align:center!important;font:700 clamp(1.55rem,4.4vw,2rem)/1.2 "DM Sans",sans-serif!important;letter-spacing:-.035em}
+.account-auth-card .account-intro{max-width:none!important;margin:0 auto 32px!important;color:#777!important;text-align:center!important;font-size:clamp(1rem,3.2vw,1.35rem)!important;line-height:1.4!important}
+#accountAuthForm{display:flex;flex-direction:column;gap:0}
+#accountAuthForm label{display:block;margin:0 0 9px!important;color:#303030!important;font-size:clamp(1rem,2.8vw,1.2rem)!important;font-weight:500!important}
+#accountAuthForm input{width:100%;height:60px;margin:0!important;padding:0 18px!important;border:1px solid transparent!important;border-radius:15px!important;background:#ededed!important;color:#252525!important;font:500 1rem "DM Sans",sans-serif!important;box-shadow:none!important}
+#accountAuthForm input::placeholder{color:#777;opacity:1}
+#accountAuthForm input:focus{border-color:#aaa!important;background:#f4f4f4!important;outline:3px solid rgba(30,30,30,.12)!important;outline-offset:1px}
+#accountAuthForm label[for="accountPassword"]{margin-top:22px!important}
+#accountAuthForm .pw-wrap{margin:0 0 7px!important}
+#accountAuthForm .pw-wrap input{padding-right:52px!important}
+#accountAuthForm .pw-toggle{right:12px;width:34px;height:34px;border-radius:8px;color:#686868}
+#accountAuthForm .pw-toggle:hover{background:#dedede}
+#accountAuthForm .pw-toggle .eye-slash{display:none}
+#accountAuthForm .pw-toggle.is-hidden .eye-slash{display:block}
+#accountAuthForm #forgotPasswordLink{color:#303030!important;font-size:clamp(.92rem,2.6vw,1.15rem)!important;font-weight:600!important;text-decoration:none}
+#accountAuthForm #forgotPasswordLink:hover{text-decoration:underline}
+#accountAuthForm>div:has(#forgotPasswordLink){margin:0 0 22px!important}
+.account-auth-card .auth-primary-btn{width:100%;min-height:60px;margin:0!important;border:0;border-radius:15px;background:linear-gradient(180deg,#383838,#242424);color:#fff;font:600 1.08rem "DM Sans",sans-serif;box-shadow:none;transition:filter .18s,transform .18s}
+.account-auth-card .auth-primary-btn:hover{background:linear-gradient(180deg,#444,#303030);filter:brightness(1.04);transform:translateY(-1px)}
+.account-auth-card .auth-primary-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.account-auth-card .auth-feedback{min-height:0;margin:0;color:#a33!important;font-size:.82rem}
+.account-auth-card .auth-or{gap:12px;margin:23px 0;color:#555;font-size:1rem;font-weight:500}
+.account-auth-card .auth-or::before,.account-auth-card .auth-or::after{height:2px;background:#e8e8e8}
+.account-auth-card .social-auth-row{gap:12px}
+.account-auth-card .social-auth-btn{min-width:0;min-height:58px;padding:10px 8px;border:1.5px solid #dedede;border-radius:14px;background:#fff;color:#252525;font:600 clamp(.78rem,2.7vw,1.05rem) "DM Sans",sans-serif;white-space:nowrap;box-shadow:none;transition:background .18s,border-color .18s}
+.account-auth-card .social-auth-btn:hover{border-color:#bdbdbd;background:#f8f8f8}
+.account-auth-card .social-auth-btn svg{width:24px;height:24px;flex:none}
+.account-auth-card .auth-switch-row{margin:28px 0 0;color:#777;text-align:center;font-size:clamp(.82rem,2.7vw,1.08rem);line-height:1.5}
+.account-auth-card .auth-switch-btn{color:#292929;font:inherit;font-weight:700}
+.account-auth-card .account-close{top:14px;right:14px;border:0;background:transparent;color:#777;box-shadow:none}
+html[data-theme="dark"] .account-modal.open .account-card.account-auth-card{background:#211a26!important;color:#f2edf3!important;box-shadow:0 18px 60px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] .account-auth-card #accountTitle,html[data-theme="dark"] #accountAuthForm label,html[data-theme="dark"] #accountAuthForm #forgotPasswordLink{color:#f2edf3!important}
+html[data-theme="dark"] .account-auth-card .account-intro,html[data-theme="dark"] .account-auth-card .auth-switch-row{color:#c7bdca!important}
+html[data-theme="dark"] #accountAuthForm input{border-color:#493d4d!important;background:#302a34!important;color:#f2edf3!important}
+html[data-theme="dark"] #accountAuthForm input:focus{border-color:#9c798f!important;background:#382f3c!important}
+html[data-theme="dark"] .account-auth-card .auth-or{color:#c7bdca}
+html[data-theme="dark"] .account-auth-card .auth-or::before,html[data-theme="dark"] .account-auth-card .auth-or::after{background:#493d4d}
+html[data-theme="dark"] .account-auth-card .social-auth-btn{border-color:#514454;background:#28212d;color:#f2edf3}
+html[data-theme="dark"] .account-auth-card .social-auth-btn:hover{background:#342a39}
+html[data-theme="dark"] .account-auth-card .auth-switch-btn{color:#f2edf3}
+html[data-theme="dark"] .account-auth-card .account-close{color:#c7bdca}
+@media(max-width:520px){
+ .account-modal.open .account-card.account-auth-card{padding:27px 22px 24px!important;border-radius:20px!important;scale:.85}
+ .account-auth-card .auth-brand-badge{margin-bottom:20px;border-radius:18px}
+ .account-auth-card .account-intro{margin-bottom:25px!important}
+ #accountAuthForm input{height:54px;padding-inline:15px!important}
+ #accountAuthForm label[for="accountPassword"]{margin-top:17px!important}
+ .account-auth-card .auth-primary-btn{min-height:54px}
+ .account-auth-card .auth-or{margin:20px 0}
+ .account-auth-card .social-auth-row{gap:8px}
+ .account-auth-card .social-auth-btn{min-height:52px;gap:6px;padding:8px 5px}
+ .account-auth-card .social-auth-btn svg{width:21px;height:21px}
+ .account-auth-card .auth-switch-row{margin-top:22px}
+}
+
+@media(max-width:650px){
+ html{zoom:.9}
+ #navLinks.links{transition:opacity .24s ease,transform .24s ease!important}
+ #navLinks.popup-fade-entering{opacity:0!important;transform:translateX(-50%) scale(.96)!important}
+ #navLinks.popup-fade-leaving{opacity:0!important;transform:translateX(-50%) scale(0)!important}
+}
+
+#cookieConsent{transition:opacity .24s ease,transform .24s ease!important}
+#cookieConsent.visible{animation:cookie-choice-slide-in .82s cubic-bezier(.2,.8,.25,1) both}
+#cookieConsent.popup-fade-entering{transform:translateX(calc(-100vw - 100%))!important}
+#cookieConsent.popup-fade-leaving{
+ transform:translateX(calc(-100vw - 100%))!important;
+ transition-duration:.2s!important;
+ transition-timing-function:ease-in!important;
+}
+@keyframes cookie-choice-slide-in{
+ from{opacity:0;transform:translateX(calc(-100vw - 100%))}
+ to{opacity:1;transform:translateX(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ #navLinks.links{transition:none!important}
+ #navLinks.popup-fade-entering,#navLinks.popup-fade-leaving{transform:translateX(-50%)!important}
+ #cookieConsent.visible{animation:none!important;opacity:1!important;transform:none!important}
+ #cookieConsent.popup-fade-entering,#cookieConsent.popup-fade-leaving{transform:none!important}
+}

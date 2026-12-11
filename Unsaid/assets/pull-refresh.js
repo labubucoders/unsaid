@@ -43,6 +43,16 @@
   if(!reduced.matches)document.body.style.transition='transform .32s cubic-bezier(.22,1,.36,1)';
   reset();
  };
+ const authModal=document.querySelector('.account-modal');
+ const authCard=authModal?.querySelector('.account-auth-card');
+ const authPopupOpen=()=>Boolean(authCard&&authModal?.classList.contains('open'));
+ const stopForAuthPopup=()=>{
+  if(!authPopupOpen())return false;
+  cancelStartY=null;clearTimeout(wheelTimer);wheelTimer=0;
+  if(refreshing)cancelRefresh();else if(pulling)reset();
+  return true;
+ };
+ if(authModal&&authCard)new MutationObserver(stopForAuthPopup).observe(authModal,{attributes:true,attributeFilter:['class']});
  const refresh=()=>{
   if(refreshing)return;refreshing=true;pulling=false;
   indicator.classList.remove('is-pulling','is-ready');indicator.classList.add('is-refreshing');indicator.setAttribute('aria-label','Refreshing page');indicator.setAttribute('aria-hidden','false');
@@ -51,10 +61,11 @@
   if(!reduced.matches){document.body.style.transition='transform .32s cubic-bezier(.22,1,.36,1)';document.body.style.transform=`translateY(${pullAmount}px)`}
   refreshTimer=setTimeout(()=>location.reload(),refreshDelay);
  };
- const finish=()=>{if(!pulling)return;if(pullAmount>=refreshThreshold)refresh();else reset()};
+ const finish=()=>{if(!pulling)return;if(stopForAuthPopup())return;if(pullAmount>=refreshThreshold)refresh();else reset()};
  const blocked=target=>target instanceof Element&&target.closest(interactive);
  document.addEventListener('touchstart',event=>{
   if(event.touches.length!==1)return;
+  if(stopForAuthPopup())return;
   if(refreshing){cancelStartY=event.touches[0].clientY;return}
   if(window.scrollY>0||blocked(event.target))return;
   clearBodyTransition();
@@ -62,6 +73,7 @@
  },{passive:true});
  document.addEventListener('touchmove',event=>{
   if(event.touches.length!==1)return;
+  if(stopForAuthPopup())return;
   if(refreshing){
    if(cancelStartY!==null&&event.touches[0].clientY<cancelStartY-12){event.preventDefault();cancelStartY=null;cancelRefresh()}
    return;
@@ -76,6 +88,7 @@
  // At the top, an upward two-finger trackpad scroll represents pulling the page down.
  document.addEventListener('wheel',event=>{
   if(event.ctrlKey||event.deltaY===0)return;
+  if(stopForAuthPopup())return;
   if(refreshing){
    if(event.deltaY>0&&!blocked(event.target)){event.preventDefault();cancelRefresh()}
    return;

@@ -7,6 +7,7 @@
  const candidates=new Set([...document.querySelectorAll(selector)].filter(el=>el.matches(independentMenus)||!el.parentElement?.closest(wrappers)));
  const isOpen=el=>{
   if(el.id==='navLinks'){
+   if(el.classList.contains('popup-fade-leaving')&&!el.classList.contains('open'))return false;
    const style=getComputedStyle(el);
    return style.display!=='none'&&style.visibility!=='hidden'&&el.getClientRects().length>0;
   }
@@ -37,7 +38,12 @@
   }
   states.set(el,'closing');el.classList.remove('popup-fade-entering');
   if(el.id==='toolsDropdown'||el.id==='standaloneToolsMenu')el.hidden=false;
+  if(el.id==='navLinks'){
+   el.classList.add('open');
+   el.getBoundingClientRect();
+  }
   el.classList.add('popup-fade-leaving');
+  if(el.id==='navLinks')el.classList.remove('open');
   const timer=setTimeout(()=>{
    if(isOpen(el)){open(el);return}
    states.set(el,'closed');el.classList.remove('popup-fade-leaving','popup-fade-entering');
