@@ -221,10 +221,9 @@ html[data-theme="dark"] .account-auth-card .account-close{color:#c7bdca}
 }
 
 @media(max-width:650px){
- html{zoom:.9}
+ html{zoom:.85}
  #navLinks.links{transition:opacity .24s ease,transform .24s ease!important}
- #navLinks.popup-fade-entering{opacity:0!important;transform:translateX(-50%) scale(.96)!important}
- #navLinks.popup-fade-leaving{opacity:0!important;transform:translateX(-50%) scale(0)!important}
+ #navLinks.popup-fade-entering{opacity:0!important;transform:translateX(-105%)!important}
 }
 
 #cookieConsent{transition:opacity .24s ease,transform .24s ease!important}
@@ -241,7 +240,154 @@ html[data-theme="dark"] .account-auth-card .account-close{color:#c7bdca}
 }
 @media(prefers-reduced-motion:reduce){
  #navLinks.links{transition:none!important}
- #navLinks.popup-fade-entering,#navLinks.popup-fade-leaving{transform:translateX(-50%)!important}
+ #navLinks.popup-fade-entering,#navLinks.popup-fade-leaving{transform:translateX(-105%)!important}
  #cookieConsent.visible{animation:none!important;opacity:1!important;transform:none!important}
  #cookieConsent.popup-fade-entering,#cookieConsent.popup-fade-leaving{transform:none!important}
+}
+
+html[data-text-size="small"]{font-size:90%}
+html[data-text-size="large"]{font-size:110%}
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after{
+ animation:none!important;
+ scroll-behavior:auto!important;
+ transition:none!important;
+}
+html[data-reduced-motion="true"]::view-transition-old(root),
+html[data-reduced-motion="true"]::view-transition-new(root){animation:none!important}
+.mobile-nav-footer{display:none}
+@media(max-width:650px){
+ .top #navLinks{
+  display:none;
+  position:fixed;
+  inset:68px auto auto 0;
+  width:min(280px,76vw);
+  height:auto;
+  max-height:calc(100dvh - 84px);
+  padding:12px 14px 14px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  align-items:stretch;
+  gap:0;
+  flex-direction:column;
+  transform:translateX(-105%);
+  transition:opacity .28s ease,transform .32s cubic-bezier(.22,.72,.2,1)!important;
+  background:#fffdfb!important;
+  border:1px solid #eee5df!important;
+  border-left:0!important;
+  border-radius:0 14px 14px 0!important;
+  box-shadow:0 16px 38px rgba(25,18,27,.18)!important;
+  z-index:1099;
+ }
+ .top #navLinks.open{display:flex;transform:translateX(0);animation:none!important}
+ html[data-theme="dark"] .top #navLinks.open{
+  background:linear-gradient(135deg,#121b2b 0%,#191b2b 58%,#211a2b 100%)!important;
+  border-color:#354158!important;
+ }
+ .top #navLinks.open>*{
+  animation:mobile-nav-link-enter .3s ease both;
+ }
+ .top #navLinks.open>:nth-child(2){animation-delay:.08s}
+ .top #navLinks.open>:nth-child(3){animation-delay:.16s}
+ .top #navLinks.open>:nth-child(4){animation-delay:.24s}
+ .top #navLinks.open>:nth-child(5){animation-delay:.32s}
+ .top #navLinks.open>:nth-child(6){animation-delay:.4s}
+ .top #navLinks.popup-fade-leaving{
+  animation:mobile-nav-panel-exit .2s ease .44s both!important;
+  transition:none!important;
+  pointer-events:none!important;
+ }
+ .top #navLinks.popup-fade-leaving>*{
+  animation:mobile-nav-link-exit .22s ease both!important;
+ }
+ .top #navLinks.popup-fade-leaving>:nth-child(1){animation-delay:.35s!important}
+ .top #navLinks.popup-fade-leaving>:nth-child(2){animation-delay:.28s!important}
+ .top #navLinks.popup-fade-leaving>:nth-child(3){animation-delay:.21s!important}
+ .top #navLinks.popup-fade-leaving>:nth-child(4){animation-delay:.14s!important}
+ .top #navLinks.popup-fade-leaving>:nth-child(5){animation-delay:.07s!important}
+ .top #navLinks.popup-fade-leaving>:nth-child(6){animation-delay:0s!important}
+ .top #navLinks>a,.top #navLinks .nav-tools>.nav-text-button{
+  width:100%;
+  padding:12px 8px;
+  border-bottom:1px solid var(--line,#eee5df);
+  text-align:left;
+ }
+ .top #navLinks .nav-tools{display:block}
+ .top #navLinks .nav-tools>.nav-text-button{justify-content:space-between}
+ .top #navLinks .tools-dropdown{
+  position:static;
+  width:100%;
+  margin:0;
+  padding:3px 0 8px 10px;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+ }
+ .top #navLinks .tools-dropdown-link{
+  display:block;
+  padding:8px 10px;
+  border:0;
+  color:var(--muted,#6f6872);
+ }
+ .top #navLinks .tools-dropdown-number,.top #navLinks .tools-dropdown-arrow{display:none}
+ .top #navLinks .tools-dropdown-copy strong{
+  color:#aa5f47!important;
+  font-size:.75rem;
+  font-weight:600;
+ }
+ .top #navLinks .tools-dropdown-copy small{
+  margin-top:1px;
+  color:var(--muted,#6f6872);
+  font-size:.65rem;
+  line-height:1.4;
+ }
+ .mobile-nav-footer{
+  display:grid;
+  gap:3px;
+  margin-top:20px;
+  border-top:1px solid var(--line,#eee5df);
+ }
+ .mobile-nav-action{
+  display:block;
+  width:100%;
+  padding:11px 8px;
+  border:0;
+  background:transparent;
+  color:var(--muted,#6f6872);
+  font:500 .78rem "DM Sans",Arial,sans-serif;
+  text-align:left;
+  text-decoration:none;
+ }
+ .mobile-nav-action:hover{color:var(--ink,#24212a);background:color-mix(in srgb,var(--line,#eee5df) 45%,transparent)}
+ html[data-theme="dark"] .top #navLinks>a,
+ html[data-theme="dark"] .top #navLinks .nav-tools>.nav-text-button{border-color:#382f3c}
+ html[data-theme="dark"] .top #navLinks .tools-dropdown-copy strong{color:#f2b29a!important}
+}
+@keyframes mobile-nav-link-enter{
+ from{opacity:0;transform:translateX(-8px)}
+ to{opacity:1;transform:translateX(0)}
+}
+@keyframes mobile-nav-link-exit{
+ to{opacity:0;transform:translateX(-8px)}
+}
+@keyframes mobile-nav-panel-exit{
+ to{opacity:0;transform:translateX(-105%)}
+}
+@keyframes tools-link-enter{
+ from{opacity:0;transform:translateX(-6px)}
+ to{opacity:1;transform:translateX(0)}
+}
+#toolsDropdown:not([hidden]):not(.popup-fade-leaving) .tools-dropdown-link{
+ animation:tools-link-enter .3s ease both;
+}
+#toolsDropdown:not([hidden]):not(.popup-fade-leaving) .tools-dropdown-link:nth-child(2){animation-delay:.12s}
+#toolsDropdown:not([hidden]):not(.popup-fade-leaving) .tools-dropdown-link:nth-child(3){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+ .top #navLinks.open>*,
+ .top #navLinks.popup-fade-leaving>*,
+ #toolsDropdown:not([hidden]) .tools-dropdown-link{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .top #navLinks{transition:none!important}
 }
