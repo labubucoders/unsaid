@@ -102,3 +102,9 @@ Student Rights section added:
 - rights.html — India-focused student rights and safety guide covering school students, college/university students, hostel residents, bullying/harassment, disability/accessibility, complaint steps and official support links.
 - Added a Rights link to the shared site navigation and available page footers.
 - Legal content is general educational information and should be checked against current official rules before publication.
+
+
+Installable app:
+- The site includes a web app manifest, app icons and a service worker for Chrome installation and a basic offline app shell.
+- Deploy over HTTPS, then use Chrome's Install Unsaid button when it appears or the browser's Install option. Local development on localhost is also supported.
+- Pages and the app shell are cached after they are visited; account, community and other server-backed features still require a network connection.
