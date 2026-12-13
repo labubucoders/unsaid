@@ -8,40 +8,125 @@
     if (!reducedMotion && typeof window.requestAnimationFrame === "function") {
       const walker = document.createTreeWalker(description, 4);
       const textNodes = [];
-      let totalCharacters = 0;
       let node;
 
       while ((node = walker.nextNode())) {
-        const characters = Array.from(node.nodeValue);
-        if (characters.some(character => !/\s/.test(character))) {
-          textNodes.push({ node, characters });
-          totalCharacters += characters.filter(character => !/\s/.test(character)).length;
-        }
+        textNodes.push({ node, characters: node.nodeValue.split(""), sentenceIndexes: [], wordIndexes: [] });
       }
 
-      if (totalCharacters) {
+      if (textNodes.some(({ characters }) => characters.some(character => !/\s/.test(character)))) {
+        const duration = 650;
+        const scrambleInterval = 50;
+        const wordRevealInterval = 12.65;
+        const sentenceRevealInterval = 88.55;
         const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        const duration = 900;
-        let start;
-        const scramble = timestamp => {
-          if (start === undefined) start = timestamp;
-          const progress = Math.min((timestamp - start) / duration, 1);
-          const revealedCharacters = Math.floor(progress * totalCharacters);
-          let characterIndex = 0;
+        const originalText = textNodes.map(({ characters }) => characters.join("")).join("");
+        const sentenceEnds = [];
+        const sentenceEndPattern = /[.!?]+["'’”)\]]*(?=\s|$)/g;
+        let sentenceMatch;
+        while ((sentenceMatch = sentenceEndPattern.exec(originalText))) {
+          const end = sentenceMatch.index + sentenceMatch[0].length;
+          if (end < originalText.length) sentenceEnds.push(end);
+        }
+        if (sentenceEnds[sentenceEnds.length - 1] !== originalText.length) {
+          sentenceEnds.push(originalText.length);
+        }
 
-          textNodes.forEach(({ node: textNode, characters }) => {
-            textNode.nodeValue = characters.map(character => {
-              if (/\s/.test(character)) return character;
-              const index = characterIndex++;
-              if (index < revealedCharacters) return character;
-              return alphabet[Math.floor(Math.random() * alphabet.length)];
+        let characterOffset = 0;
+        let sentenceIndex = 0;
+        textNodes.forEach(textNode => {
+          textNode.characters.forEach(() => {
+            textNode.sentenceIndexes.push(sentenceIndex);
+            characterOffset++;
+            if (characterOffset >= sentenceEnds[sentenceIndex] && sentenceIndex < sentenceEnds.length - 1) {
+              sentenceIndex++;
+            }
+          });
+        });
+
+        const sentenceWordCounts = Array(sentenceEnds.length).fill(0);
+        let currentWordIndex = -1;
+        let currentWordSentence = -1;
+        textNodes.forEach(textNode => {
+          textNode.characters.forEach((character, index) => {
+            if (/\s/.test(character)) {
+              textNode.wordIndexes.push(-1);
+              currentWordIndex = -1;
+              currentWordSentence = -1;
+              return;
+            }
+
+            const currentSentence = textNode.sentenceIndexes[index];
+            if (currentWordIndex === -1 || currentWordSentence !== currentSentence) {
+              currentWordSentence = currentSentence;
+              currentWordIndex = sentenceWordCounts[currentSentence]++;
+            }
+            textNode.wordIndexes.push(currentWordIndex);
+          });
+        });
+
+        let startedAt;
+        let scrambleFinishedAt;
+        let lastScramble = -Infinity;
+        let activeSentence = 0;
+        let revealedWords = 0;
+        let nextRevealAt;
+        let scrambledTextNodes;
+        const renderRevealedWords = () => {
+          textNodes.forEach(({ node: textNode, characters, sentenceIndexes, wordIndexes }, nodeIndex) => {
+            textNode.nodeValue = characters.map((character, index) => {
+              const sentence = sentenceIndexes[index];
+              const word = wordIndexes[index];
+              const isRevealed = sentence < activeSentence
+                || (sentence === activeSentence && word >= 0 && word < revealedWords);
+              return isRevealed ? character : scrambledTextNodes[nodeIndex][index];
             }).join("");
           });
+        };
+        const scrambleText = timestamp => {
+          if (startedAt === undefined) startedAt = timestamp;
 
-          if (progress < 1) window.requestAnimationFrame(scramble);
+          if (scrambleFinishedAt !== undefined) {
+            if (timestamp >= nextRevealAt) {
+              if (revealedWords < sentenceWordCounts[activeSentence]) {
+                revealedWords++;
+                nextRevealAt = timestamp + wordRevealInterval;
+                renderRevealedWords();
+              } else if (activeSentence < sentenceEnds.length - 1) {
+                activeSentence++;
+                revealedWords = 0;
+                nextRevealAt = timestamp + sentenceRevealInterval;
+              } else {
+                return;
+              }
+            }
+            window.requestAnimationFrame(scrambleText);
+            return;
+          }
+
+          if (timestamp - startedAt >= duration) {
+            scrambledTextNodes = textNodes.map(({ node: textNode }) => textNode.nodeValue.split(""));
+            scrambleFinishedAt = timestamp;
+            revealedWords = 1;
+            nextRevealAt = timestamp + wordRevealInterval;
+            renderRevealedWords();
+            window.requestAnimationFrame(scrambleText);
+            return;
+          }
+
+          if (timestamp - lastScramble >= scrambleInterval) {
+            textNodes.forEach(({ node: textNode, characters }) => {
+              textNode.nodeValue = characters.map(character => (
+                /\s/.test(character) ? character : alphabet[Math.floor(Math.random() * alphabet.length)]
+              )).join("");
+            });
+            lastScramble = timestamp;
+          }
+
+          window.requestAnimationFrame(scrambleText);
         };
 
-        window.requestAnimationFrame(scramble);
+        window.requestAnimationFrame(scrambleText);
       }
     }
   }
