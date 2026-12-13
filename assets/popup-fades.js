@@ -4,28 +4,11 @@
  const selector=`${wrappers},[role="dialog"],.modal-window`;
  const states=new WeakMap(),timers=new WeakMap(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const independentMenus='#toolsDropdown,#standaloneToolsMenu';
- const motionReduced=()=>reduced.matches||document.documentElement.dataset.reducedMotion==='true';
- const navLinks=document.getElementById('navLinks');
- if(navLinks&&!navLinks.querySelector('.mobile-nav-footer')){
-  const footer=document.createElement('div');
-  footer.className='mobile-nav-footer';
-  const account=document.createElement('button');
-  account.className='mobile-nav-action';
-  account.type='button';
-  account.textContent='My account';
-  const settings=document.createElement('a');
-  settings.className='mobile-nav-action';
-  settings.href='settings.html';
-  settings.textContent='Settings';
-  footer.append(account,settings);
-  navLinks.append(footer);
-  account.addEventListener('click',()=>{
-   navLinks.classList.remove('open');
-   document.getElementById('menuBtn')?.setAttribute('aria-expanded','false');
-   const opener=document.getElementById('openAccount');
-   if(opener)opener.click();
-   else window.location.assign('index.html?account=1');
-  });
+ const header=document.querySelector('.top');
+ if(header){
+  const syncHeader=()=>header.classList.toggle('is-scrolled',window.scrollY>24);
+  syncHeader();
+  window.addEventListener('scroll',syncHeader,{passive:true});
  }
  const candidates=new Set([...document.querySelectorAll(selector)].filter(el=>el.matches(independentMenus)||!el.parentElement?.closest(wrappers)));
  const isOpen=el=>{
@@ -46,8 +29,7 @@
   clearTimeout(timers.get(el));states.set(el,'open');
   if(el.hidden)el.hidden=false;
   el.inert=false;el.setAttribute('aria-hidden','false');el.classList.remove('popup-fade-leaving');
-  if(el.id==='navLinks')document.getElementById('menuBtn')?.setAttribute('aria-expanded','true');
-  if(motionReduced()){el.classList.remove('popup-fade-entering');return}
+  if(reduced.matches){el.classList.remove('popup-fade-entering');return}
   el.classList.add('popup-fade-entering');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(states.get(el)==='open')el.classList.remove('popup-fade-entering');
@@ -55,8 +37,7 @@
  };
  const close=el=>{
   el.inert=true;el.setAttribute('aria-hidden','true');
-  if(el.id==='navLinks')document.getElementById('menuBtn')?.setAttribute('aria-expanded','false');
-  if(motionReduced()){
+  if(reduced.matches){
    states.set(el,'closed');el.classList.remove('popup-fade-entering','popup-fade-leaving');
    if(el.id==='toolsDropdown'||el.id==='standaloneToolsMenu'){el.hidden=true;el.classList.remove('is-closing')}
    return;
@@ -73,7 +54,7 @@
    if(isOpen(el)){open(el);return}
    states.set(el,'closed');el.classList.remove('popup-fade-leaving','popup-fade-entering');
    if(el.id==='toolsDropdown'||el.id==='standaloneToolsMenu'){el.hidden=true;el.classList.remove('is-closing')}
-  },el.id==='navLinks'?660:240);
+  },240);
   timers.set(el,timer);
  };
  const sync=el=>{
@@ -94,7 +75,6 @@
   states.set(el,visible?'open':'closed');
   el.inert=!visible;
   el.setAttribute('aria-hidden',String(!visible));
-  if(el.id==='navLinks')document.getElementById('menuBtn')?.setAttribute('aria-expanded',String(visible));
  });
  const observer=new MutationObserver(records=>{
   for(const record of records){

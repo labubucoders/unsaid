@@ -1125,9 +1125,15 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
 @keyframes page-crossfade-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.tools-dropdown:not([hidden]),.tools-dropdown.is-closing{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site-header.css?v=17">
-<link rel="stylesheet" href="assets/popup-fades.css?v=4">
+<link rel="stylesheet" href="assets/site-header.css?v=22">
+<link rel="stylesheet" href="assets/popup-fades.css?v=3">
   <link rel="stylesheet" href="assets/site-loading.css?v=1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#f47d72">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/pwa-icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/pwa-install.css">
+  <link rel="stylesheet" href="./assets/password-suggestion.css">
 </head>
 <body>
 <!-- Shared site header: keep this markup identical to index.html. -->
@@ -1141,18 +1147,20 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
   <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
 </button>
 </div>
-<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a><a href="resources.html">Resources</a><a href="rights.html">Rights</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
+<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
   <button class="nav-text-button tools-trigger" id="openTools" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdown">
-    Tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+    Tools
   </button>
   <div class="tools-dropdown" id="toolsDropdown" hidden>
-<a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker"><span class="tools-dropdown-number">01</span><span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
-<a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule"><span class="tools-dropdown-number">02</span><span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
-<a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus"><span class="tools-dropdown-number">03</span><span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
+<a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker"><span class="tools-dropdown-number">01</span><span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span></a>
+<a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule"><span class="tools-dropdown-number">02</span><span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span></a>
+<a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus"><span class="tools-dropdown-number">03</span><span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span></a>
+<a href="resources.html" class="tools-dropdown-link" data-tool-route="resources"><span class="tools-dropdown-number">04</span><span class="tools-dropdown-copy"><strong>Resources</strong><small>Explore wellbeing and support resources.</small></span></a>
+<a href="rights.html" class="tools-dropdown-link" data-tool-route="rights"><span class="tools-dropdown-number">05</span><span class="tools-dropdown-copy"><strong>Rights</strong><small>Learn about student rights and safety.</small></span></a>
 </div>
 </div></nav>
 <div class="header-actions">
-<button class="account-btn" id="openAccount" type="button" aria-label="Account" title="Account">
+<button class="account-btn" id="openAccount" type="button" aria-label="Log in" title="Log in">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.8-3.6 3.2-5.4 7.2-5.4s6.4 1.8 7.2 5.4"></path></svg>
 </button>
 <a class="nav-btn" href="wellbeing-checkin.html">Check-in</a>
@@ -2625,6 +2633,8 @@ const accountModal = document.getElementById("accountModal");
 </script>
 <script src="assets/account-entry-motion.js"></script>
 <script src="assets/pull-refresh.js?v=11"></script>
-<script src="assets/theme-crossfade.js?v=2"></script><script src="assets/popup-fades.js?v=8"></script>  <script src="assets/site-loading.js?v=1"></script>
+<script src="assets/theme-crossfade.js?v=1"></script><script src="assets/popup-fades.js?v=9"></script>  <script src="assets/site-loading.js?v=1"></script>
+  <script src="./assets/pwa-install.js" defer></script>
+  <script src="./assets/password-suggestion.js" defer></script>
 </body>
 </html>

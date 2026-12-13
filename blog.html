@@ -4,8 +4,8 @@
 <script>try{if(localStorage.getItem("unsaid-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta name="description" content="Unsaid helps students in India check in with wellbeing, explore resources and find trusted people, campus services or professional support when they need it.">
-<title>Student Wellbeing Support in India | Unsaid</title>
+<meta name="description" content="Read student stories and conversations about wellbeing, stress, belonging and finding support. Share what feels comfortable with the Unsaid community.">
+<title>Student Wellbeing Stories &amp; Community | Unsaid</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
   let _supabase;
@@ -22,7 +22,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--ink:#24212a;--muted:#6f6872;--coral:#f47d72;--coral-dark:#d9665e;--peach:#ffe8dc;--cream:#fffaf6;--lav:#eee8fa;--purple:#7653a6;--line:#eee5df;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.top{position:sticky;top:0;z-index:20;background:#fffdfbf0;backdrop-filter:blur(14px);border-bottom:1px solid #f2eae5}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:0;font-family:Didot,"Bodoni 72","Times New Roman",serif;font-size:2.35rem;font-weight:400;line-height:1;letter-spacing:-.055em;color:#111}.brand-mark{display:none}.links{display:flex;gap:27px;align-items:center;color:#625c65;font-size:.84rem}.links a:hover{color:var(--coral-dark)}.nav-btn,.btn{border:0;border-radius:8px;padding:13px 19px;background:var(--coral);color:white;font-weight:700;font-size:.84rem;display:inline-flex;align-items:center;gap:12px;transition:.2s}.nav-btn:hover,.btn:hover{background:var(--coral-dark);transform:translateY(-1px)}.menu{display:none;background:none;border:0;font-size:1.5rem}.hero{padding:54px 0 68px}.hero h1{font:800 clamp(2.7rem,5vw,4.8rem)/1.04 Manrope,sans-serif;letter-spacing:-.065em;margin:18px 0 20px;max-width:660px}.hero h1 span{color:var(--coral)}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:800;color:var(--coral-dark)}.hero-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:42px;align-items:center}.hero-copy p{font-size:1.04rem;line-height:1.85;color:var(--muted);max-width:560px}.hero-actions{display:flex;align-items:center;gap:22px;margin-top:27px}.text-link{font-weight:700;font-size:.84rem;color:#63566c}.trust-note{margin-top:27px;font-size:.76rem;color:#8c838d}.trust-note b{color:var(--purple)}.hero-art{min-height:455px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;position:relative}.photo{border-radius:4px;background-size:cover;background-position:center;min-height:210px}.photo.one{background-image:linear-gradient(0deg,#21131c33,#21131c00),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85')}.photo.two{background-image:url('https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=900&q=85')}.photo.three{background-image:url('https://media.newindianexpress.com/TNIE/import/2024/1/13/original/DDA1.jpg?auto=format%2Ccompress%26enlarge=true%26fit=max%26h=675%26w=1200')}.photo.four{background-image:url('https://sandipanigroup.in/admin/uploads/courses/1781354027_b6.jpg')}.hero-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:205px;background:var(--peach);padding:20px 18px;box-shadow:0 12px 35px #5e332322;text-align:center}.hero-note strong{font:800 1.35rem Manrope}.hero-note p{font-size:.76rem;line-height:1.55;margin:8px 0 0;color:#8e5b56}.values{background:var(--peach);padding:46px 0}.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.value h3{font:700 1.25rem Manrope;margin:0 0 10px;color:#c85e57}.value p{margin:0;color:#946d68;font-size:.87rem;line-height:1.75}.section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:35px}.section-head h2{font:800 clamp(2rem,3.8vw,3.15rem)/1.1 Manrope;letter-spacing:-.055em;margin:10px 0 0}.section-head h2 span{color:var(--coral)}.section-head>p{max-width:430px;color:var(--muted);line-height:1.8;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{background:white;border:1px solid var(--line);padding:26px;border-radius:5px;min-height:230px;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:0 16px 35px #422d1710}.feature-icon{width:46px;height:46px;background:var(--peach);color:var(--coral-dark);border-radius:50%;display:grid;place-items:center;font-size:1.3rem}.feature h3{font:700 1.12rem Manrope;margin:20px 0 9px}.feature p{font-size:.85rem;line-height:1.75;color:var(--muted);margin:0}.checkin-section{background:#f7f1ed}.checkin-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;align-items:start}.checkin-intro p{color:var(--muted);line-height:1.85}.note-box{margin-top:24px;padding:17px;background:#fff;border-left:3px solid var(--coral);font-size:.78rem;line-height:1.65;color:#786d73}.check-card{background:#fff;border:1px solid #eee1dc;padding:30px;border-radius:8px;box-shadow:0 15px 45px #5d33200b}.progress-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--coral-dark);font-weight:800;letter-spacing:.1em}.progress{height:5px;background:#f3e9e5;border-radius:9px;margin:12px 0 27px;overflow:hidden}.progress i{display:block;height:100%;width:33%;background:var(--coral);transition:.3s}.check-card h3{font:700 1.45rem Manrope;margin:0 0 6px}.sub{font-size:.83rem;color:var(--muted);margin:0 0 20px}.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mood{background:#fffaf8;border:1px solid #eee2dd;border-radius:6px;padding:14px 7px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px}.mood span{font-size:1.6rem}.mood b{font-size:.74rem}.mood.selected,.topic.selected,.next-choice.selected{border-color:var(--coral);background:#fff0eb;box-shadow:0 0 0 1px #f47d7240}.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.topic,.next-choice{background:#fffaf8;border:1px solid #eee2dd;border-radius:6px;padding:13px;text-align:left;color:#49434a;font-size:.82rem}.topic.selected:before{content:"✓ ";color:var(--coral-dark);font-weight:800}.next-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-choice b,.next-choice small{display:block}.next-choice small{color:var(--muted);margin-top:5px;font-size:.7rem}.form-actions{display:flex;justify-content:space-between;align-items:center;margin-top:25px;gap:10px}.btn.secondary{background:white;color:#62566a;border:1px solid #e8dcd7}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.result{margin-top:20px;padding:20px;background:#fff2ed;border:1px solid #f1d3ca;border-radius:6px}.result h4{font:700 1.2rem Manrope;margin:0 0 8px}.result p{font-size:.84rem;line-height:1.7;color:#6d5e61}.result a{color:#b64f49;text-decoration:underline;font-weight:700;font-size:.82rem}.support{background:white}.support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.support-card{padding:26px;border:1px solid var(--line);background:#fffaf7}.support-card.urgent{background:#fff0e9;border-color:#f4c9bc}.support-card h3{font:700 1.2rem Manrope;margin:10px 0}.support-card p{font-size:.85rem;color:var(--muted);line-height:1.75}.number{font:800 2.1rem Manrope;color:var(--coral-dark);margin:12px 0}.small-link{font-size:.8rem;font-weight:700;color:#9b5550;text-decoration:underline}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource{border-radius:5px;overflow:hidden;background:#fff;border:1px solid var(--line)}.resource-top{height:145px;background:linear-gradient(135deg,#f9c6b5,#f7e5d9);display:grid;place-items:center;color:#b85e58;font-size:3rem}.resource:nth-child(2) .resource-top{background:linear-gradient(135deg,#e8dff6,#cfc0e7);color:#775b9a}.resource:nth-child(3) .resource-top{background:linear-gradient(135deg,#f6e7bd,#f4d6a0);color:#a77935}.resource-body{padding:22px}.resource-body small{font-size:.66rem;color:var(--coral-dark);font-weight:800;letter-spacing:.12em}.resource-body h3{font:700 1.1rem Manrope;margin:9px 0}.resource-body p{font-size:.82rem;color:var(--muted);line-height:1.7}.resource-body button{border:0;background:none;padding:0;color:#a34e48;font-weight:700;font-size:.8rem}.quote-band{background:#fbe4d9;padding:55px 0}.quote-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.quote-inner h2{font:800 2.5rem/1.1 Manrope;letter-spacing:-.05em;margin:8px 0}.quote-inner p{line-height:1.8;color:#8d6762}.quote-cards{display:grid;gap:10px}.quote{background:#fff9f5;padding:17px 20px;border-left:3px solid var(--coral);font-size:.9rem;color:#62565b}.chat-section{background:#f7f3ef}.chat-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.chat-layout p{color:var(--muted);line-height:1.8}.chatbox{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 15px 40px #5733220d}.chat-head{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.chat-avatar{width:37px;height:37px;border-radius:50%;background:var(--lav);color:var(--purple);display:grid;place-items:center}.chat-head b,.chat-head small{display:block}.chat-head small{font-size:.68rem;color:var(--muted)}.chat-log{height:210px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px}.bubble{padding:11px 13px;border-radius:10px;max-width:88%;font-size:.8rem;line-height:1.6;white-space:pre-wrap}.bubble.bot{background:#f4eff8;align-self:flex-start}.bubble.user{background:#f47d72;color:white;align-self:flex-end}.chat-form{display:flex;margin:0 14px 10px;border:1px solid #e9dfdb;border-radius:7px;overflow:hidden}.chat-form input{flex:1;min-width:0;border:0;padding:13px;outline:0}.chat-form button{width:46px;border:0;background:var(--coral);color:white;font-size:1.2rem}.chat-disclaimer{text-align:center;font-size:.65rem;color:#958a91;padding:0 12px 13px}.footer{background:#29232d;color:#fff;padding:37px 0}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer .brand{color:#fff}.footer p,.footer small{color:#c2b8c1;font-size:.75rem}.footer-links{display:flex;gap:18px;font-size:.76rem;color:#e4dce4}.footer small{display:block;margin-top:20px}.hidden{display:none!important}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.top{position:sticky;top:0;z-index:20;background:#fffdfbf0;backdrop-filter:blur(14px);border-bottom:1px solid #f2eae5}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:0;font-family:Didot,"Bodoni 72","Times New Roman",serif;font-size:2.35rem;font-weight:400;line-height:1;letter-spacing:-.055em;color:#111}.brand-mark{display:none}.links{display:flex;gap:27px;align-items:center;color:#625c65;font-size:.84rem}.links a:hover{color:var(--coral-dark)}.nav-btn,.btn{border:0;border-radius:8px;padding:13px 19px;background:var(--coral);color:white;font-weight:700;font-size:.84rem;display:inline-flex;align-items:center;gap:12px;transition:.2s}.nav-btn:hover,.btn:hover{background:var(--coral-dark);transform:translateY(-1px)}.menu{display:none;background:none;border:0;font-size:1.5rem}.hero{padding:54px 0 68px}.hero h1{font:800 clamp(2.7rem,5vw,4.8rem)/1.04 Manrope,sans-serif;letter-spacing:-.065em;margin:18px 0 20px;max-width:660px}.hero h1 span{color:var(--coral)}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:800;color:var(--coral-dark)}.hero-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:42px;align-items:center}.hero-copy p{font-size:1.04rem;line-height:1.85;color:var(--muted);max-width:560px}.hero-actions{display:flex;align-items:center;gap:22px;margin-top:27px}.text-link{font-weight:700;font-size:.84rem;color:#63566c}.trust-note{margin-top:27px;font-size:.76rem;color:#8c838d}.trust-note b{color:var(--purple)}.hero-art{min-height:455px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;position:relative}.photo{border-radius:4px;background-size:cover;background-position:center;min-height:210px}.photo.one{background-image:linear-gradient(0deg,#21131c33,#21131c00),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85')}.photo.two{background-image:url('https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=900&q=85')}.photo.three{background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85')}.photo.four{background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85')}.hero-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:205px;background:var(--peach);padding:20px 18px;box-shadow:0 12px 35px #5e332322;text-align:center}.hero-note strong{font:800 1.35rem Manrope}.hero-note p{font-size:.76rem;line-height:1.55;margin:8px 0 0;color:#8e5b56}.values{background:var(--peach);padding:46px 0}.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.value h3{font:700 1.25rem Manrope;margin:0 0 10px;color:#c85e57}.value p{margin:0;color:#946d68;font-size:.87rem;line-height:1.75}.section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:35px}.section-head h2{font:800 clamp(2rem,3.8vw,3.15rem)/1.1 Manrope;letter-spacing:-.055em;margin:10px 0 0}.section-head h2 span{color:var(--coral)}.section-head>p{max-width:430px;color:var(--muted);line-height:1.8;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{background:white;border:1px solid var(--line);padding:26px;border-radius:5px;min-height:230px;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:0 16px 35px #422d1710}.feature-icon{width:46px;height:46px;background:var(--peach);color:var(--coral-dark);border-radius:50%;display:grid;place-items:center;font-size:1.3rem}.feature h3{font:700 1.12rem Manrope;margin:20px 0 9px}.feature p{font-size:.85rem;line-height:1.75;color:var(--muted);margin:0}.checkin-section{background:#f7f1ed}.checkin-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;align-items:start}.checkin-intro p{color:var(--muted);line-height:1.85}.note-box{margin-top:24px;padding:17px;background:#fff;border-left:3px solid var(--coral);font-size:.78rem;line-height:1.65;color:#786d73}.check-card{background:#fff;border:1px solid #eee1dc;padding:30px;border-radius:8px;box-shadow:0 15px 45px #5d33200b}.progress-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--coral-dark);font-weight:800;letter-spacing:.1em}.progress{height:5px;background:#f3e9e5;border-radius:9px;margin:12px 0 27px;overflow:hidden}.progress i{display:block;height:100%;width:33%;background:var(--coral);transition:.3s}.check-card h3{font:700 1.45rem Manrope;margin:0 0 6px}.sub{font-size:.83rem;color:var(--muted);margin:0 0 20px}.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mood{background:#fffaf8;border:1px solid #eee2dd;border-radius:6px;padding:14px 7px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px}.mood span{font-size:1.6rem}.mood b{font-size:.74rem}.mood.selected,.topic.selected,.next-choice.selected{border-color:var(--coral);background:#fff0eb;box-shadow:0 0 0 1px #f47d7240}.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.topic,.next-choice{background:#fffaf8;border:1px solid #eee2dd;border-radius:6px;padding:13px;text-align:left;color:#49434a;font-size:.82rem}.topic.selected:before{content:"✓ ";color:var(--coral-dark);font-weight:800}.next-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-choice b,.next-choice small{display:block}.next-choice small{color:var(--muted);margin-top:5px;font-size:.7rem}.form-actions{display:flex;justify-content:space-between;align-items:center;margin-top:25px;gap:10px}.btn.secondary{background:white;color:#62566a;border:1px solid #e8dcd7}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.result{margin-top:20px;padding:20px;background:#fff2ed;border:1px solid #f1d3ca;border-radius:6px}.result h4{font:700 1.2rem Manrope;margin:0 0 8px}.result p{font-size:.84rem;line-height:1.7;color:#6d5e61}.result a{color:#b64f49;text-decoration:underline;font-weight:700;font-size:.82rem}.support{background:white}.support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.support-card{padding:26px;border:1px solid var(--line);background:#fffaf7}.support-card.urgent{background:#fff0e9;border-color:#f4c9bc}.support-card h3{font:700 1.2rem Manrope;margin:10px 0}.support-card p{font-size:.85rem;color:var(--muted);line-height:1.75}.number{font:800 2.1rem Manrope;color:var(--coral-dark);margin:12px 0}.small-link{font-size:.8rem;font-weight:700;color:#9b5550;text-decoration:underline}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource{border-radius:5px;overflow:hidden;background:#fff;border:1px solid var(--line)}.resource-top{height:145px;background:linear-gradient(135deg,#f9c6b5,#f7e5d9);display:grid;place-items:center;color:#b85e58;font-size:3rem}.resource:nth-child(2) .resource-top{background:linear-gradient(135deg,#e8dff6,#cfc0e7);color:#775b9a}.resource:nth-child(3) .resource-top{background:linear-gradient(135deg,#f6e7bd,#f4d6a0);color:#a77935}.resource-body{padding:22px}.resource-body small{font-size:.66rem;color:var(--coral-dark);font-weight:800;letter-spacing:.12em}.resource-body h3{font:700 1.1rem Manrope;margin:9px 0}.resource-body p{font-size:.82rem;color:var(--muted);line-height:1.7}.resource-body button{border:0;background:none;padding:0;color:#a34e48;font-weight:700;font-size:.8rem}.quote-band{background:#fbe4d9;padding:55px 0}.quote-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.quote-inner h2{font:800 2.5rem/1.1 Manrope;letter-spacing:-.05em;margin:8px 0}.quote-inner p{line-height:1.8;color:#8d6762}.quote-cards{display:grid;gap:10px}.quote{background:#fff9f5;padding:17px 20px;border-left:3px solid var(--coral);font-size:.9rem;color:#62565b}.chat-section{background:#f7f3ef}.chat-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.chat-layout p{color:var(--muted);line-height:1.8}.chatbox{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 15px 40px #5733220d}.chat-head{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.chat-avatar{width:37px;height:37px;border-radius:50%;background:var(--lav);color:var(--purple);display:grid;place-items:center}.chat-head b,.chat-head small{display:block}.chat-head small{font-size:.68rem;color:var(--muted)}.chat-log{height:210px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px}.bubble{padding:11px 13px;border-radius:10px;max-width:88%;font-size:.8rem;line-height:1.6;white-space:pre-wrap}.bubble.bot{background:#f4eff8;align-self:flex-start}.bubble.user{background:#f47d72;color:white;align-self:flex-end}.chat-form{display:flex;margin:0 14px 10px;border:1px solid #e9dfdb;border-radius:7px;overflow:hidden}.chat-form input{flex:1;min-width:0;border:0;padding:13px;outline:0}.chat-form button{width:46px;border:0;background:var(--coral);color:white;font-size:1.2rem}.chat-disclaimer{text-align:center;font-size:.65rem;color:#958a91;padding:0 12px 13px}.footer{background:#29232d;color:#fff;padding:37px 0}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer .brand{color:#fff}.footer p,.footer small{color:#c2b8c1;font-size:.75rem}.footer-links{display:flex;gap:18px;font-size:.76rem;color:#e4dce4}.footer small{display:block;margin-top:20px}.hidden{display:none!important}
 @media(max-width:850px){.links{gap:13px;font-size:.75rem}.hero-grid{gap:22px}.checkin-layout{gap:25px}.section-head{align-items:start;flex-direction:column}.chat-layout{gap:25px}}
 @media(max-width:650px){.wrap{width:min(100% - 30px,540px)}.nav{height:68px}.menu{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:20px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.nav-btn{padding:10px 12px;font-size:.75rem}.hero{padding:38px 0 48px}.hero-grid,.checkin-layout,.quote-inner,.chat-layout{grid-template-columns:1fr}.hero-art{min-height:390px}.values-grid,.feature-grid,.resource-grid{grid-template-columns:1fr}.values-grid{gap:22px}.section{padding:65px 0}.support-grid{grid-template-columns:1fr}.moods{grid-template-columns:repeat(2,1fr)}.check-card{padding:20px}.topic-list,.next-list{grid-template-columns:1fr}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
 /* unsaid wordmark */
@@ -153,6 +153,20 @@ body.checkin-modal-open{overflow:hidden}
   .brand-tagline{font-size:.39rem;letter-spacing:.065em}
   .nav-btn{margin-left:auto;position:relative;z-index:4;padding:10px 11px;font-size:.72rem;white-space:nowrap}
   .links{top:68px}
+}
+
+
+/* Popup surfaces enlarged by approximately 10%, constrained to the viewport. */
+.checkin-modal-panel{width:min(1210px,100%);height:min(99vh,990px)}
+.tools-panel,.admin-panel{width:min(990px,100%);max-height:99vh}
+@media(max-width:640px){
+  .checkin-modal{padding:4px}
+  .checkin-modal-panel{width:100%;height:98vh;border-radius:12px}
+  .checkin-modal-close{right:8px;top:8px}
+}
+@media(max-width:560px){
+  .tools-modal,.admin-modal{padding:4px}
+  .tools-panel,.admin-panel{width:100%;max-height:99vh;border-radius:12px}
 }
 
 
@@ -382,67 +396,20 @@ body.checkin-modal-open{overflow:hidden}
 .busy-row .time-entry{min-width:0}
 
 
-/* Mood tracker */
-.mood-tracker-section{background:#fffdfb}
-.mood-tracker-layout{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(280px,1.05fr);gap:24px;align-items:start}
-.mood-tracker-card,.mood-history-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
-.mood-tracker-card form{display:grid;gap:14px}
-.mood-tracker-label{font-weight:700;font-size:.84rem;color:var(--ink)}
-.mood-tracker-label span{font-weight:400;color:var(--muted)}
-.mood-tracker-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.tracker-mood{border:1px solid var(--line);background:#fffaf7;border-radius:8px;padding:13px 7px;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:1.4rem;color:var(--ink)}
-.tracker-mood span{font-size:.78rem;font-weight:700}
-.tracker-mood.selected{background:#fff0eb;border-color:var(--coral);box-shadow:0 0 0 1px #f47d7240}
-#moodNote{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;resize:vertical;background:#fffdfb;color:var(--ink)}
-.mood-feedback{margin:0;min-height:1.2em;font-size:.8rem;color:var(--coral-dark)}
-.mood-privacy,.quiet-disclaimer{font-size:.74rem;line-height:1.6;color:var(--muted)}
-.mood-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mood-history-head h3{font:700 1.25rem Manrope;margin:8px 0 16px}
-.mood-history{display:grid;gap:10px}
-.mood-entry{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
-.mood-entry-emoji{font-size:1.45rem}
-.mood-entry strong{font-size:.86rem}
-.mood-entry time{display:block;font-size:.72rem;color:var(--muted);margin-top:3px}
-.mood-entry p{font-size:.8rem;color:var(--muted);margin:6px 0 0;white-space:pre-wrap}
-.mood-delete{border:0;background:#fff3ef;color:var(--coral-dark);border-radius:6px;padding:6px 9px;cursor:pointer}
-/* Virtual Quiet Room */
-.quiet-room-section{background:#f8f2f5}
-.quiet-room{position:relative;isolation:isolate;overflow:hidden;min-height:470px;border-radius:18px;background:linear-gradient(125deg,#e6e9f3 0%,#f7e7ed 43%,#e5e9e8 100%);display:grid;place-items:center;padding:48px 24px}
-.quiet-orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(14px);opacity:.7;animation:quietFloat 14s ease-in-out infinite alternate}
-.quiet-orb-one{width:310px;height:310px;left:6%;top:8%;background:radial-gradient(circle at 40% 35%,#fff 0,#c9d9e5 40%,#b5c6d6 72%,transparent 74%)}
-.quiet-orb-two{width:360px;height:360px;right:5%;top:12%;background:radial-gradient(circle at 40% 40%,#f9dce8 0,#d9b2c8 45%,#ae9bbd 72%,transparent 74%);animation-delay:-4s}
-.quiet-orb-three{width:300px;height:300px;left:38%;bottom:-28%;background:radial-gradient(circle at 40% 40%,#fff1d8 0,#f1cfb8 48%,#d9c4cd 72%,transparent 74%);animation-delay:-7s}
-.quiet-content{max-width:680px;text-align:center;background:#ffffffb8;border:1px solid #ffffffc9;backdrop-filter:blur(12px);border-radius:16px;padding:36px 34px;box-shadow:0 16px 55px #5b536015}
-.quiet-room-tag{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:var(--coral-dark)}
-.quiet-content h3{font:800 clamp(2rem,5vw,3.4rem)/1.07 Manrope;letter-spacing:-.05em;color:var(--ink);margin:14px 0}
-.quiet-content h3 em{color:var(--coral);font-style:normal}
-.quiet-prompt{font:500 1rem/1.7 "DM Sans",sans-serif;color:#665c68;max-width:560px;margin:0 auto 22px}
-.quiet-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
-.quiet-button,.quiet-prompt-button{border:1px solid #dfd0d7;background:#fffdfb;color:var(--ink);border-radius:7px;padding:11px 15px;font:700 .8rem "DM Sans",sans-serif;cursor:pointer}
-.quiet-button:hover,.quiet-prompt-button:hover{border-color:var(--coral);color:var(--coral-dark)}
-.quiet-button.active{background:#fff0eb;border-color:var(--coral);color:var(--coral-dark)}
-.quiet-stop{background:#f8f1f3}
-.quiet-prompt-button{margin-top:16px;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
-.quiet-status{font-size:.72rem;color:#796f78;margin:5px 0 0}
-@keyframes quietFloat{from{transform:translate3d(-9px,4px,0) scale(.96)}to{transform:translate3d(12px,-9px,0) scale(1.05)}}
-@media(max-width:760px){.mood-tracker-layout{grid-template-columns:1fr}.quiet-room{min-height:520px;padding:20px 14px}.quiet-content{padding:28px 18px}.quiet-orb-one{left:-20%;top:0}.quiet-orb-two{right:-24%;top:15%}.mood-history-head{align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){.quiet-orb{animation:none}}
-
-
-/* Expanded daily mood tracker fields */
-.mood-extra-fields{display:grid;gap:17px;margin:4px 0 8px}
-.mood-fieldset{border:0;border-top:1px solid var(--line);padding:13px 0 0;margin:0;min-width:0}
-.mood-fieldset legend{padding:0;font-size:.85rem;font-weight:800;color:var(--ink);margin-bottom:10px}
-.choice-pills{display:flex;flex-wrap:wrap;gap:8px}
-.choice-pill{border:1px solid var(--line);background:#fffaf7;color:var(--ink);border-radius:999px;padding:9px 13px;font:600 .78rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
-.choice-pill:hover,.choice-pill.selected{background:#fff0eb;border-color:var(--coral);color:var(--coral-dark)}
-.star-rating{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.star-rating button{border:0;background:transparent;color:#d9d1cc;font-size:1.75rem;line-height:1;padding:2px;cursor:pointer}
-.star-rating button.selected{color:#e7a83e}
-.rating-caption{font-size:.75rem;color:var(--muted);margin-left:8px}
-.mood-entry-details{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.mood-entry-chip{display:inline-flex;background:#fff4ef;color:#79646a;border-radius:999px;padding:4px 8px;font-size:.68rem}
-@media(max-width:560px){.choice-pill{font-size:.73rem;padding:8px 10px}.star-rating button{font-size:1.6rem}}
+/* UnSaid community conversations and reply moderation */
+.comment-thread{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.comment-heading{font-size:.78rem;color:var(--ink)}
+.comment-item{padding:10px 0;border-bottom:1px solid #f2e9e5}
+.comment-item b{font-size:.78rem}
+.comment-item p{font-size:.8rem;line-height:1.55;margin:5px 0;color:var(--muted);white-space:pre-wrap}
+.comment-item small{font-size:.68rem;color:#9a8f97}
+.reply-form{display:grid;gap:8px;margin-top:14px}
+.reply-form input,.reply-form textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fffdfb;color:var(--ink);font:inherit;font-size:.82rem}
+.reply-form textarea{resize:vertical}
+.admin-subtitle{font:700 1rem Manrope;margin:22px 0 8px}
+.admin-comment{padding:10px 0 5px;border-top:1px solid var(--line)}
+.admin-comment p{font-size:.8rem}
+.admin-comment button{font-size:.72rem}
 
 
 /* Smarter schedule maker: unavailable periods, recovery time and exports */
@@ -537,40 +504,6 @@ body.checkin-modal-open{overflow:hidden}
 .schedule-popup-content .tool-view{display:block}
 .focus-popup-panel .focus-card{margin-top:20px}
 @media(max-width:600px){.tool-choice-grid{grid-template-columns:1fr}.tool-choice{min-height:150px}.schedule-time-format label{width:100%;justify-content:space-between}.schedule-time-format select{min-width:130px}}
-
-
-/* Mood History visual switcher: graphical bars and dotted rating pattern */
-.mood-history-actions{display:flex;align-items:center;gap:10px}
-.mood-view-toggle{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--cream);color:var(--ink);font-size:1.35rem;line-height:1;cursor:pointer;transition:transform .18s,border-color .18s,color .18s}
-.mood-view-toggle:hover{transform:rotate(90deg);border-color:var(--coral);color:var(--coral)}
-.mood-graph-box{margin:14px 0 16px;padding:14px 15px 12px;border:1px solid var(--line);border-radius:10px;background:var(--cream);min-height:184px;overflow:hidden}
-.mood-graph-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.mood-graph-heading strong{font-size:.78rem;color:var(--ink)}
-.mood-graph-heading span{font-size:.68rem;color:var(--muted)}
-.mood-graph-visual{min-height:128px;display:flex;align-items:stretch;justify-content:stretch}
-.mood-graph-empty{width:100%;min-height:128px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.78rem;border:1px dashed var(--line);border-radius:8px;padding:18px}
-.mood-graph-bars{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;align-items:end}
-.mood-graph-column{display:grid;grid-template-rows:1fr auto auto;gap:5px;min-width:0;text-align:center}
-.mood-bar-track{height:104px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent 19px,var(--line) 20px,var(--line) 21px);border-radius:5px 5px 0 0}
-.mood-bar{width:min(22px,70%);height:var(--bar-height);min-height:3px;border-radius:6px 6px 1px 1px;background:var(--bar-color,var(--coral));box-shadow:0 2px 7px #00000010}
-.mood-bar-value{font-size:.64rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
-.mood-chart-day{font-size:.62rem;color:var(--muted);white-space:nowrap}
-.mood-graph-dots{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;padding:8px 0 2px;background-image:radial-gradient(var(--line) .8px,transparent .8px);background-size:9px 9px;border-radius:7px}
-.mood-dot-column{display:grid;justify-items:center;gap:7px;min-width:0}
-.mood-dot-stack{min-height:94px;display:flex;flex-direction:column-reverse;justify-content:flex-start;align-items:center;gap:6px;padding:6px 0}
-.mood-rating-dot{width:9px;height:9px;border:1.5px solid var(--dot-color,var(--coral));border-radius:50%;background:transparent}
-.mood-rating-dot.filled{background:var(--dot-color,var(--coral));box-shadow:0 1px 5px #00000014}
-.mood-dot-day{font-size:.62rem;color:var(--muted);white-space:nowrap}
-.mood-history{border:1px dashed var(--line);border-radius:8px;padding:0 12px;background:var(--cream)}
-.mood-entry{border-top:1px dotted var(--line)}
-@media(max-width:560px){
-  .mood-history-head{align-items:center}
-  .mood-history-actions{gap:6px}
-  .mood-graph-box{padding:12px 9px}
-  .mood-graph-bars,.mood-graph-dots{gap:4px}
-  .mood-chart-day,.mood-dot-day{font-size:.55rem}
-  .mood-bar{width:16px}
-}
 
 
 /* Persistent light/dark appearance */
@@ -672,28 +605,11 @@ html[data-theme="dark"] .theme-toggle{color:#eee5ef}
 .tools-dropdown-copy small{font-size:.72rem;line-height:1.45;color:var(--muted)}
 .tools-dropdown-arrow{font-size:1rem;color:var(--coral-dark)}
 @media(max-width:650px){
-  .header-actions{gap:5px}
-  .theme-toggle{width:34px;height:34px;padding:7px}
-
-  .tools-dropdown{
-    position:static;
-    width:100%;
-    margin-top:8px;
-    box-shadow:none;
-    background:#111;
-    border:1px solid #333;
-  }
-
-  .tools-dropdown-link{color:#fff}
-  .tools-dropdown-link+.tools-dropdown-link{border-top:1px solid #333}
-  .tools-dropdown-link:hover{background:#222}
-  .tools-dropdown-number{color:var(--coral-dark)}
-  .tools-dropdown-copy strong{color:#fff}
-  .tools-dropdown-copy small{color:#ccc}
-  .tools-dropdown-arrow{color:var(--coral-dark)}
-
-  .nav-tools{width:100%;display:block}
-  .nav-tools .tools-trigger{width:100%;justify-content:flex-start}
+ .header-actions{gap:5px}
+ .theme-toggle{width:34px;height:34px;padding:7px}
+ .tools-dropdown{position:static;width:100%;margin-top:8px;box-shadow:none}
+ .nav-tools{width:100%;display:block}
+ .nav-tools .tools-trigger{width:100%;justify-content:flex-start}
 }
 
 
@@ -883,130 +799,112 @@ html[data-theme="dark"] .checkin-modal{
 html[data-theme="dark"] .popup-brand-tagline{color:#e0d3e3}
 html[data-theme="dark"] .popup-brand{color:#f7f1f7}
 
+</style>
+<style>
 
-/* Restored homepage bottom feature band (reference: Nov 19 screenshot) */
-.home-value-band {
-  width: 100%;
-  background: #ffebe2;
-  padding: 48px 0 44px;
-  color: #9b625b;
-}
-.home-value-inner {
-  width: min(1248px, calc(100% - 48px));
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px;
-}
-.home-value-item {
-  text-align: center;
-}
-.home-value-item h2 {
-  color: #bd6d64;
-  font-size: 1.28rem;
-  line-height: 1.25;
-  font-weight: 750;
-  margin: 0 0 12px;
-  letter-spacing: -.025em;
-}
-.home-value-item p {
-  color: #866d68;
-  font-size: .94rem;
-  line-height: 1.75;
-  margin: 0 auto;
-  max-width: 390px;
-}
-html[data-theme="dark"] .home-value-band {
-  background: #2b2021;
-}
-html[data-theme="dark"] .home-value-item h2 { color: #f08a7d; }
-html[data-theme="dark"] .home-value-item p { color: #d0b8b3; }
-@media (max-width: 760px) {
-  .home-value-band { padding: 34px 0; }
-  .home-value-inner { grid-template-columns: 1fr; gap: 26px; }
-  .home-value-item p { max-width: none; }
-}
+/* Navigation-to-content spacing: halve the introduction's top gap. */
+main > section.page-intro { padding-top: 24px !important; }
 
+</style>
+<style>
+/* Editorial community page refresh */
+.blog-hero{position:relative;overflow:hidden;padding:72px 0 76px;background:linear-gradient(115deg,#fffaf6 0%,#fff6f0 58%,#f9e9e2 100%)}
+.blog-hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #f0d7ce;border-radius:50%;right:-170px;top:-215px}
+.blog-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;position:relative;z-index:1}
+.blog-kicker{font:500 1.05rem Manrope;color:#8b7475;margin:25px 0 0}
+.blog-hero h1{font:800 clamp(3rem,6vw,5.5rem)/.99 Manrope;letter-spacing:-.075em;margin:13px 0 22px}
+.blog-hero h1 span,.blog-section-heading h2 span{color:var(--coral)}
+.blog-hero-description{max-width:560px;color:var(--muted);font-size:1rem;line-height:1.9}
+.blog-hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+.blog-quiet-link{font-size:.84rem;font-weight:700;color:#6e5c68}
+.blog-hero-note{display:flex;gap:9px;align-items:center;margin-top:28px;color:#8c7d83;font-size:.76rem}.blog-hero-note span{color:var(--coral-dark);font-size:1.1rem}
+.blog-hero-art{min-height:350px;position:relative;display:grid;place-items:center}
+.blog-art-orbit{position:absolute;border:1px solid #edcfc5;border-radius:50%;transform:rotate(-19deg)}
+.blog-art-orbit-one{width:330px;height:255px}.blog-art-orbit-two{width:270px;height:350px;transform:rotate(34deg);border-color:#f2dcd3}
+.blog-art-card{position:relative;width:290px;min-height:285px;background:#f9e5dc;padding:40px 34px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 25px 60px #6d403016;transform:rotate(-3deg);border:1px solid #f1d6cc}
+.blog-art-spark{position:absolute;right:25px;top:20px;font-size:1.5rem;color:#d9786e}.blog-art-overline{font-size:.62rem;font-weight:800;letter-spacing:.17em;color:#a96861}
+.blog-art-card p{font:600 1.8rem/1.35 Manrope;color:#47373a;letter-spacing:-.045em;margin:22px 0}.blog-art-card p em{font:italic 1em Georgia,serif;color:#c76b62}
+.blog-art-signoff{font:italic 1rem Georgia,serif;color:#986c68}.blog-art-caption{position:absolute;bottom:0;right:0;font-size:.58rem;letter-spacing:.19em;color:#a58a87;font-weight:700}
+.blog-values-strip{background:#f8e8e0;border-block:1px solid #f2ded5;padding:21px 0}
+.blog-values-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.blog-values-inner>div{display:flex;align-items:center;gap:13px}
+.blog-value-mark{font:700 .72rem Manrope;color:#c96d64}.blog-values-inner strong,.blog-values-inner small{display:block}
+.blog-values-inner strong{font:700 .85rem Manrope;color:#59484a}.blog-values-inner small{font-size:.72rem;color:#947d7b;margin-top:3px}
+.blog-section{background:#fffaf6;padding:82px 0 94px}
+.blog-section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:36px}
+.blog-section-heading h2{font:800 clamp(2.25rem,4.2vw,3.6rem)/1.06 Manrope;letter-spacing:-.065em;margin:12px 0 0}
+.blog-section-heading>p{max-width:450px;color:var(--muted);font-size:.9rem;line-height:1.85;margin:0 0 4px}
+.blog-layout{grid-template-columns:minmax(310px,.88fr) minmax(0,1.12fr);gap:22px}
+.blog-form-card,.blog-stories{border:1px solid #eee2dc;border-radius:13px;padding:29px;background:#fff;box-shadow:0 16px 45px #4d30200a}
+.blog-card-topline{display:flex;align-items:center;gap:10px}.blog-card-icon{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#fff0eb;color:#c9665d;font-size:1.15rem}
+.blog-form-card h3,.blog-stories h3{font:800 1.4rem/1.2 Manrope;letter-spacing:-.04em;margin:15px 0 8px}
+.blog-form-intro,.blog-feed-subtitle{font-size:.81rem;line-height:1.7;color:var(--muted);margin:0 0 21px}
+.blog-form-card form{gap:9px}.blog-form-card label{font-size:.77rem}
+.blog-form-card input,.blog-form-card select,.blog-form-card textarea{border:1px solid #e9dfda;border-radius:8px;padding:12px 13px;background:#fffdfa;transition:border-color .2s,box-shadow .2s}
+.blog-form-card input:focus,.blog-form-card select:focus,.blog-form-card textarea:focus{outline:0;border-color:#e99a8f;box-shadow:0 0 0 3px #f47d721c}
+.blog-form-card textarea{min-height:150px}.blog-writing-hint{display:flex;gap:8px;color:#9a7772;font-size:.72rem;line-height:1.55;margin:2px 0 5px}
+.blog-form-card .consent-row{font-size:.72rem;line-height:1.55;gap:9px;margin:8px 0}.blog-form-card .consent-row input{accent-color:var(--coral);margin-top:2px}
+.blog-submit{width:100%;justify-content:space-between;padding:14px 17px;margin-top:3px}
+.blog-form-footnote{border-top:1px solid #f0e8e3;margin-top:19px;padding-top:14px;color:#9a8989;font-size:.69rem}
+.blog-stories{min-height:610px}.blog-stories-head{align-items:flex-start}.blog-stories h3{margin:10px 0 5px}.blog-feed-subtitle{margin:0}
+.blog-stories-head .text-button{border:1px solid #eee2dc;border-radius:7px;padding:9px 12px;white-space:nowrap;font-size:.73rem}
+.blog-feed-rule{display:flex;align-items:center;gap:12px;margin:25px 0 4px}.blog-feed-rule span{height:1px;background:#eee5df;flex:1}.blog-feed-rule small{font-size:.57rem;font-weight:800;letter-spacing:.15em;color:#b09a98}
+.story-card{padding:22px 0;border-top:1px solid #f0e8e3}.story-card h4{font-size:1.18rem;letter-spacing:-.025em}.story-card p{font-size:.87rem;line-height:1.85}
+.empty-stories{padding:50px 20px;text-align:center;color:#92858b;font-size:.82rem;line-height:1.8}
+.empty-stories-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto 15px;background:#fff0eb;color:#d4776c;font-size:1.3rem}
+.empty-stories strong{display:block;color:#594c53;font:700 1rem Manrope;margin-bottom:5px}
+.blog-safety{margin-top:23px;padding:16px 18px;border:1px solid #f1e1d9;border-radius:8px;background:#fff8f3;color:#8b7470;font-size:.72rem;line-height:1.7}
+.blog-safety strong{display:block;color:#a85d56;font:700 .78rem Manrope;margin-bottom:5px}.blog-safety p{margin:0}
+.blog-closing{background:#f8e8e0;padding:32px 0}.blog-closing-inner{display:flex;align-items:center;gap:18px}
+.blog-closing-heart{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff7f2;color:#ce7167;font-size:1.3rem;flex:0 0 auto}
+.blog-closing-inner>div{flex:1}.blog-closing-inner h2{font:800 1.25rem Manrope;letter-spacing:-.035em;margin:5px 0}
+.blog-closing-inner p{margin:0;color:#8c7472;font-size:.78rem;line-height:1.6}.blog-closing-inner>a{font-size:.78rem;font-weight:700;color:#9f5a53;white-space:nowrap}
+html[data-theme="dark"] .blog-hero{background:linear-gradient(115deg,#211b27,#2c222e)!important}
+html[data-theme="dark"] .blog-hero h1,html[data-theme="dark"] .blog-art-card p,html[data-theme="dark"] .blog-values-inner strong{color:#f6eee9}
+html[data-theme="dark"] .blog-hero-description,html[data-theme="dark"] .blog-kicker,html[data-theme="dark"] .blog-hero-note,html[data-theme="dark"] .blog-quiet-link{color:#d2c3ca}
+html[data-theme="dark"] .blog-art-card{background:#493541;border-color:#654653}html[data-theme="dark"] .blog-art-card p em{color:#f3a197}
+html[data-theme="dark"] .blog-art-overline,html[data-theme="dark"] .blog-art-signoff,html[data-theme="dark"] .blog-art-caption{color:#e4aaa2}
+html[data-theme="dark"] .blog-art-orbit{border-color:#654653}
+html[data-theme="dark"] .blog-values-strip,html[data-theme="dark"] .blog-closing{background:#2c222e!important;border-color:#493746}
+html[data-theme="dark"] .blog-values-inner small,html[data-theme="dark"] .blog-closing-inner p{color:#cbb8bf}
+html[data-theme="dark"] .blog-form-card,html[data-theme="dark"] .blog-stories{background:#211a26!important;border-color:#493b4b}
+html[data-theme="dark"] .blog-form-card input,html[data-theme="dark"] .blog-form-card select,html[data-theme="dark"] .blog-form-card textarea{background:#2a2230;color:#f5edf1;border-color:#554455}
+html[data-theme="dark"] .blog-form-intro,html[data-theme="dark"] .blog-feed-subtitle,html[data-theme="dark"] .story-card p{color:#cbbfc9}
+html[data-theme="dark"] .blog-writing-hint,html[data-theme="dark"] .blog-form-footnote,html[data-theme="dark"] .story-meta{color:#b9a9b6}
+html[data-theme="dark"] .blog-feed-rule span,html[data-theme="dark"] .story-card{border-color:#493b4b}html[data-theme="dark"] .empty-stories strong{color:#f0e6ed}
+html[data-theme="dark"] .blog-safety{background:#2a2230;border-color:#554455;color:#d3c1c5}
+html[data-theme="dark"] .blog-stories-head .text-button{border-color:#554455;color:#e9dfe8}
+html[data-theme="dark"] .blog-closing-heart{background:#493541;color:#f3aaa0}
+@media(max-width:900px){.blog-hero-grid{gap:24px}.blog-layout{grid-template-columns:1fr 1fr}.blog-form-card,.blog-stories{padding:22px}}
+@media(max-width:700px){.blog-hero{padding:50px 0}.blog-hero-grid{grid-template-columns:1fr;gap:15px}.blog-hero h1{font-size:clamp(2.8rem,12vw,4.2rem)}
+.blog-hero-art{min-height:300px}.blog-art-card{min-height:235px;width:245px;padding:28px}.blog-art-orbit-one{width:285px;height:215px}.blog-art-orbit-two{width:225px;height:290px}
+.blog-values-inner{grid-template-columns:1fr;gap:14px}.blog-section{padding:60px 0 68px}.blog-section-heading{display:block;margin-bottom:25px}.blog-section-heading>p{margin-top:16px}
+.blog-layout{grid-template-columns:1fr;gap:15px}.blog-form-card,.blog-stories{padding:21px}.blog-stories{min-height:0}
+.blog-closing-inner{align-items:flex-start;flex-wrap:wrap}.blog-closing-inner>div{min-width:calc(100% - 70px)}.blog-closing-inner>a{margin-left:64px}}
+@media(prefers-reduced-motion:no-preference){.blog-art-card{animation:blogFloat 7s ease-in-out infinite}@keyframes blogFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(-2deg)}}}
 
-/* Embedded support/resources panel: keep the frame and controls in the active theme. */
-html[data-theme="dark"] .checkin-modal {
-  background: rgba(10, 8, 13, .78);
-}
-html[data-theme="dark"] .checkin-modal-panel {
-  background: #211a26 !important;
-  border-color: #443849;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .58);
-}
-html[data-theme="dark"] .checkin-modal-close {
-  background: #2a2230;
-  color: #f2edf3;
-  border-color: #514455;
-}
-html[data-theme="dark"] .checkin-modal-close:hover {
-  background: #3a2935;
-  color: #ff9388;
-}
-html[data-theme="dark"] .checkin-modal-frame {
-  background: #151219;
-}
+/* Refined story-sharing panel */
+.blog-form-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#fff 0%,#fffaf7 100%);border-color:#efdfd8;padding:31px;box-shadow:0 18px 55px #5b39200d}
+.blog-form-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#d9786e,#f0b8a9 62%,#f7ded3)}
+.blog-form-heading-row{display:flex;align-items:center;gap:13px}.blog-form-heading-row .blog-card-icon{width:43px;height:43px;font-size:1.3rem;flex:0 0 auto}
+.blog-form-heading-row .eyebrow{font-size:.59rem;letter-spacing:.15em;color:#ad7771}.blog-form-heading-row h3{font-size:1.48rem;margin:5px 0 0;line-height:1.18}
+.blog-form-intro{margin:15px 0 17px;max-width:440px;font-size:.83rem;line-height:1.8}
+.blog-form-prompt{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;margin:0 0 20px;background:#fff1eb;border:1px solid #f5e2da;border-radius:9px}
+.blog-prompt-mark{font:2.2rem/1 Georgia,serif;color:#d77d72}.blog-form-prompt strong{font:700 .76rem Manrope;color:#805d5a}.blog-form-prompt p{font:italic .8rem/1.55 Georgia,serif;color:#8c7470;margin:4px 0 0}
+.blog-form-card form{gap:13px}.blog-field{display:flex;flex-direction:column;gap:7px}.blog-field label{font-weight:700;color:#5e5051}.blog-field label span{font-weight:400;color:#a08b88}
+.blog-form-card input,.blog-form-card select,.blog-form-card textarea{border-radius:9px;padding:12px 14px;background:#fff;border-color:#eadfd9;font-size:.82rem}
+.blog-form-card textarea{min-height:165px;line-height:1.7;resize:vertical}.blog-writing-hint{margin:1px 0 0;font-size:.7rem}
+.blog-consent-panel{padding:12px 13px;background:#fff9f5;border:1px solid #f1e6df;border-radius:8px}.blog-form-card .consent-row{margin:0;align-items:flex-start}
+.blog-submit{border-radius:9px;box-shadow:0 7px 18px #d9786e24}.blog-form-footnote{display:flex;align-items:center;gap:8px;color:#8f7773}.blog-form-footnote span{color:#d17b70;font-size:.9rem}
+html[data-theme="dark"] .blog-form-card{background:linear-gradient(155deg,#211a26,#2a202c)!important;border-color:#493b4b}
+html[data-theme="dark"] .blog-form-heading-row .eyebrow{color:#d6a09a}html[data-theme="dark"] .blog-form-prompt,html[data-theme="dark"] .blog-consent-panel{background:#342733;border-color:#55404c}
+html[data-theme="dark"] .blog-form-prompt strong,html[data-theme="dark"] .blog-field label{color:#f0e5e8}html[data-theme="dark"] .blog-form-prompt p{color:#d3bfc4}
+html[data-theme="dark"] .blog-form-card input,html[data-theme="dark"] .blog-form-card select,html[data-theme="dark"] .blog-form-card textarea{background:#2a2230;color:#f5edf1;border-color:#554455}
+@media(max-width:700px){.blog-form-card{padding:23px 19px}.blog-form-heading-row h3{font-size:1.3rem}.blog-form-prompt{padding:12px}}
 
 </style>
 <style>
 
-/* Navigation-to-content spacing: reduce the first fold's top gap by 50%. */
-main > section.hero { padding-top: 27px !important; }
-
-
-@media (max-width: 760px) {
-  main > section.hero { padding-top: 19px !important; }
-}
-
-</style>
-<style>
-
-/* Check-in / Resources popup: red close glyph on a transparent surface in dark mode. */
-html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close,
-html[data-theme="dark"] body #closeCheckin {
-  -webkit-appearance:none !important;
-  appearance:none !important;
-  background:transparent !important;
-  background-color:transparent !important;
-  background-image:none !important;
-  border:1px solid transparent !important;
-  box-shadow:none !important;
-  color:#f47d72 !important;
-  -webkit-text-fill-color:#f47d72 !important;
-}
-html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close .checkin-close-glyph,
-html[data-theme="dark"] body #closeCheckin .checkin-close-glyph {
-  color:#f47d72 !important;
-  -webkit-text-fill-color:#f47d72 !important;
-  font-weight:800 !important;
-  opacity:1 !important;
-}
-html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close:hover,
-html[data-theme="dark"] body #closeCheckin:hover {
-  background:rgba(244,125,114,.10) !important;
-  background-color:rgba(244,125,114,.10) !important;
-  border-color:transparent !important;
-  color:#ff9a90 !important;
-  -webkit-text-fill-color:#ff9a90 !important;
-}
-html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close:hover .checkin-close-glyph,
-html[data-theme="dark"] body #closeCheckin:hover .checkin-close-glyph {
-  color:#ff9a90 !important;
-  -webkit-text-fill-color:#ff9a90 !important;
-}
-html[data-theme="dark"] body .checkin-modal-panel > .checkin-modal-close:focus-visible,
-html[data-theme="dark"] body #closeCheckin:focus-visible {
-  outline:2px solid #f47d72 !important;
-  outline-offset:3px !important;
-}
-
-</style>
-<style>
-
-/* All wellbeing check-in popups: black close-button surface and coral-red X in dark mode. */
+/* Shared popup close control: black background and coral-red X in dark mode. */
 html[data-theme="dark"] .checkin-modal-close,
 html[data-theme="dark"] #closeCheckin {
   background:#09080d !important;
@@ -1257,96 +1155,9 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
 
 </style>
 
-<style>
-/* Header: keep the logo centred; group the hamburger and theme switch on mobile. */
-.mobile-header-left { display: contents; }
-@media (min-width: 651px) {
-  .nav .links { order: 2; flex: 1 1 auto; justify-content: center; }
-  .mobile-header-left .menu { display: none; }
-  .mobile-header-left .theme-toggle { order: 3; flex: 0 0 auto; }
-  .nav .header-actions { order: 4; margin-left: 0; }
-}
-@media (max-width: 650px) {
-  .nav { position: relative; justify-content: center; gap: 0; }
-  .mobile-header-left {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-  }
-  .mobile-header-left .menu {
-    display: block;
-    position: static;
-    transform: none;
-    flex: 0 0 auto;
-    padding: 8px 3px;
-    line-height: 1;
-  }
-  .mobile-header-left .theme-toggle {
-    display: grid;
-    position: static;
-    flex: 0 0 34px;
-    width: 34px;
-    height: 34px;
-    padding: 7px;
-  }
-  .brand-lockup {
-    left: 49%;
-    z-index: 3;
-    max-width: calc(100vw - 250px);
-  }
-  .brand-lockup .brand {
-    font-size: clamp(1.7rem, 5.2vw, 2rem);
-  }
-  .brand-tagline {
-    font-size: clamp(.34rem, 1.25vw, .42rem);
-    white-space: nowrap;
-  }
-  .header-actions { right: 0; left: auto; gap: 5px; }
 
-  /* Blue-violet gradient treatment for the mobile navigation and Tools panel. */
-  .links.open {
-    background: linear-gradient(135deg, #121b2b 0%, #191b2b 58%, #211a2b 100%) !important;
-    color: #f4f1fa !important;
-    border: 1px solid #354158 !important;
-    border-top: 1px solid #46516a !important;
-    box-shadow: 0 14px 32px rgba(8, 12, 25, .22);
-  }
-  .links.open > a,
-  .links.open .nav-text-button { color: #f4f1fa !important; }
-  .links.open > a:hover,
-  .links.open .nav-text-button:hover { background: rgba(164, 177, 211, .12) !important; }
-  .tools-dropdown {
-    position: static;
-    width: 100%;
-    margin-top: 8px;
-    background: linear-gradient(145deg, #101a2a 0%, #191b2b 62%, #211829 100%) !important;
-    color: #f4f1fa !important;
-    border: 1px solid #354158 !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.045) !important;
-  }
-  .tools-dropdown-link,
-  .tools-dropdown-copy strong { color: #f4f1fa !important; }
-  .tools-dropdown-copy small { color: #c4c9d8 !important; }
-  .tools-dropdown-link + .tools-dropdown-link { border-top: 1px solid rgba(166,180,210,.18) !important; }
-  .tools-dropdown-link:hover { background: rgba(164,177,211,.12) !important; }
-}
-</style>
-
-
-<link rel="canonical" href="https://YOUR-DOMAIN.com/"><meta name="robots" content="max-image-preview:large, max-snippet:-1"><meta property="og:type" content="website"><meta property="og:title" content="Student Wellbeing Support in India | Unsaid"><meta property="og:description" content="Unsaid helps students in India check in with wellbeing, explore resources and find trusted people, campus services or professional support when they need it."><meta property="og:url" content="https://YOUR-DOMAIN.com/"><meta property="og:image" content="https://YOUR-DOMAIN.com/assets/unsaid-og.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Student Wellbeing Support in India | Unsaid"><meta name="twitter:description" content="Unsaid helps students in India check in with wellbeing, explore resources and find trusted people, campus services or professional support when they need it."><meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/unsaid-og.svg"><!-- SEO TODO: replace YOUR-DOMAIN.com before deployment. --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://YOUR-DOMAIN.com/#organization","name":"Unsaid","url":"https://YOUR-DOMAIN.com/"},{"@type":"WebPage","@id":"https://YOUR-DOMAIN.com/#webpage","url":"https://YOUR-DOMAIN.com/","name":"Student Wellbeing Support in India | Unsaid","description":"Unsaid helps students in India check in with wellbeing, explore resources and find trusted people, campus services or professional support when they need it.","isPartOf":{"@id":"https://YOUR-DOMAIN.com/#website"},"about":{"@id":"https://YOUR-DOMAIN.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.com/"}]},{"@type":"WebSite","@id":"https://YOUR-DOMAIN.com/#website","url":"https://YOUR-DOMAIN.com/","name":"Unsaid","publisher":{"@id":"https://YOUR-DOMAIN.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Unsaid support students?","acceptedAnswer":{"@type":"Answer","text":"Unsaid brings together a wellbeing check-in, reflection and planning tools, practical resources, community content and routes to human support. It is a student project prototype, not a diagnostic or treatment service."}},{"@type":"Question","name":"Does Unsaid diagnose or treat mental health conditions?","acceptedAnswer":{"@type":"Answer","text":"No. It offers general reflection and signposting and does not diagnose, treat or replace professional care. It is not an emergency service."}},{"@type":"Question","name":"Where can I find urgent help in India?","acceptedAnswer":{"@type":"Answer","text":"Call 112 if you are in immediate danger. For tele-mental health support, call the Government of India\u2019s Tele-MANAS number 14416."}}]}]}</script>
-<style>.seo-breadcrumb{max-width:1180px;margin:10px auto;padding:6px 24px;font-size:.82rem;color:#706874}.seo-breadcrumb a,.seo-related a{color:#a34e48;text-decoration:underline}.seo-faq{padding:42px 0;background:#f8f1ed}.seo-faq article{max-width:850px;margin:24px 0}.seo-faq h3{margin:0 0 8px}.seo-related{max-width:1180px;margin:32px auto;padding:24px;border-top:1px solid #eee5df}.seo-related h2{font-size:1.3rem}.seo-related div{display:flex;gap:10px 18px;flex-wrap:wrap}.seo-related a{font-size:.9rem}@media(max-width:650px){.seo-breadcrumb{padding:6px 15px}.seo-related{padding:20px 15px}}</style><style id="cookie-consent-styles">.cookie-consent{position:fixed;right:24px;bottom:24px;z-index:2000;width:min(390px,calc(100vw - 32px));padding:22px;background:var(--cream,#fffaf6);color:var(--ink,#24212a);border:1px solid var(--line,#eee5df);border-radius:14px;box-shadow:0 18px 55px #241b2a30;opacity:0;transform:translateY(-48px);pointer-events:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}.cookie-consent.visible{opacity:1;transform:translateY(0);pointer-events:auto}.cookie-consent.leaving{opacity:0;transform:translateY(-24px);transition-duration:.22s;transition-timing-function:ease-in}.cookie-consent h2{font-size:1.1rem;margin:0 0 8px}.cookie-consent p{font-size:.84rem;line-height:1.55;margin:0 0 16px}.cookie-actions{display:flex;gap:8px;flex-wrap:wrap}.cookie-actions button{border:1px solid var(--line,#eee5df);border-radius:8px;padding:9px 11px;background:transparent;color:inherit;font:inherit;font-size:.78rem;font-weight:700}.cookie-actions .cookie-primary{background:var(--coral,#d9665e);color:#fff;border-color:transparent}.cookie-settings{margin-top:12px;padding:12px;background:rgba(120,100,120,.08);border-radius:8px;font-size:.8rem}.cookie-settings[hidden]{display:none}@media(prefers-reduced-motion:reduce){.cookie-consent,.cookie-consent.leaving{transition:none!important;transform:none!important}.cookie-consent:not(.visible){opacity:0}.cookie-consent.visible{opacity:1}}</style><style id="dark-mode-patches">html[data-theme="dark"] .seo-faq{background:#211a26!important;color:#f2edf3!important}html[data-theme="dark"] .seo-faq h2,html[data-theme="dark"] .seo-faq h3{color:#f2edf3!important}html[data-theme="dark"] .seo-faq p{color:#c7bdca!important}html[data-theme="dark"] .seo-related{border-color:#493d4d!important;color:#f2edf3!important}html[data-theme="dark"] .seo-related h2{color:#f2edf3!important}html[data-theme="dark"] .seo-related a,html[data-theme="dark"] .seo-breadcrumb a{color:#ff9a8f!important}html[data-theme="dark"] .seo-breadcrumb{color:#c7bdca!important}html[data-theme="dark"] .cookie-consent{background:#211a26;color:#f2edf3;border-color:#493d4d;box-shadow:0 18px 55px #0009}html[data-theme="dark"] .cookie-settings{background:#302535}html[data-theme="dark"] .cookie-actions button{border-color:#514454;color:#f2edf3}html[data-theme="dark"] .cookie-actions .cookie-primary{background:#f1796e;color:#211a26}html[data-theme="dark"] .cookie-consent input{accent-color:#ff897d}</style><style id="homepage-slideshow-styles">
-.hero-art{overflow:hidden}.hero-art .slideshow-photo{position:relative;overflow:hidden;background:none!important;isolation:isolate}
-.hero-art .slideshow-photo::before,.hero-art .slideshow-photo::after{content:"";position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .72s cubic-bezier(.22,.72,.28,1),opacity .72s ease;will-change:transform,opacity}
-.hero-art .slideshow-photo::before{z-index:0;background-image:linear-gradient(0deg,#21131c33,#21131c00),var(--slide-image);opacity:1;transform:translateX(0)}
-.hero-art .slideshow-photo::after{z-index:1;background-image:linear-gradient(0deg,#21131c33,#21131c00),var(--next-image);opacity:0;transform:translateX(100%)}
-.hero-art .slideshow-photo.fading::before{opacity:0;transform:translateX(-100%)}.hero-art .slideshow-photo.fading::after{opacity:1;transform:translateX(0)}.hero-art .slideshow-photo.resetting::before,.hero-art .slideshow-photo.resetting::after{transition:none!important}.hero-art .hero-note{z-index:2}
-@media(prefers-reduced-motion:reduce){.hero-art .slideshow-photo::before,.hero-art .slideshow-photo::after{transition:none}}
-</style><style id="site-paper-texture">html{position:relative;background-color:#fffaf6;background-image:radial-gradient(ellipse at 18% 24%,rgba(150,112,82,.09) 0 1px,transparent 2px),radial-gradient(ellipse at 77% 68%,rgba(137,105,80,.075) 0 1px,transparent 2px),repeating-linear-gradient(0deg,rgba(125,94,69,.028) 0,rgba(125,94,69,.028) 1px,transparent 1px,transparent 4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");background-size:173px 181px,211px 197px,auto,180px 180px;background-attachment:fixed}body{background-color:transparent!important;background-image:none!important}html[data-theme="dark"]{background-color:#17131a;background-image:radial-gradient(ellipse at 18% 24%,rgba(235,206,174,.075) 0 1px,transparent 2px),radial-gradient(ellipse at 77% 68%,rgba(235,206,174,.06) 0 1px,transparent 2px),repeating-linear-gradient(0deg,rgba(235,206,174,.022) 0,rgba(235,206,174,.022) 1px,transparent 1px,transparent 4px),linear-gradient(rgba(23,19,26,.82),rgba(23,19,26,.82)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");background-size:173px 181px,211px 197px,auto,auto,180px 180px;background-attachment:fixed}</style><style id="site-subtle-shadows">.feature,.resource,.support-card,.check-card,.chatbox,.quote,.hero-note,.cookie-consent,.seo-faq article,.seo-related a,.card,.panel,.tool-card,.mood-card,.schedule-card{box-shadow:0 3px 12px rgba(44,31,38,.075)}button,.btn,.nav-btn,input,select,textarea{box-shadow:0 1px 4px rgba(44,31,38,.07)}html[data-theme="dark"] .feature,html[data-theme="dark"] .resource,html[data-theme="dark"] .support-card,html[data-theme="dark"] .check-card,html[data-theme="dark"] .chatbox,html[data-theme="dark"] .quote,html[data-theme="dark"] .hero-note,html[data-theme="dark"] .cookie-consent,html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .tool-card,html[data-theme="dark"] .mood-card,html[data-theme="dark"] .schedule-card{box-shadow:0 3px 14px rgba(0,0,0,.2)}html[data-theme="dark"] button,html[data-theme="dark"] .btn,html[data-theme="dark"] .nav-btn,html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{box-shadow:0 1px 5px rgba(0,0,0,.16)}.seo-related a{padding:3px 7px;border-radius:6px}</style><style id="shared-tools-motion-and-plain-controls">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/blog.html"><meta name="robots" content="max-image-preview:large, max-snippet:-1"><meta property="og:type" content="website"><meta property="og:title" content="Student Wellbeing Stories &amp; Community | Unsaid"><meta property="og:description" content="Read student stories and conversations about wellbeing, stress, belonging and finding support. Share what feels comfortable with the Unsaid community."><meta property="og:url" content="https://YOUR-DOMAIN.com/blog.html"><meta property="og:image" content="https://YOUR-DOMAIN.com/assets/unsaid-og.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Student Wellbeing Stories &amp; Community | Unsaid"><meta name="twitter:description" content="Read student stories and conversations about wellbeing, stress, belonging and finding support. Share what feels comfortable with the Unsaid community."><meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/unsaid-og.svg"><!-- SEO TODO: replace YOUR-DOMAIN.com before deployment. --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://YOUR-DOMAIN.com/#organization","name":"Unsaid","url":"https://YOUR-DOMAIN.com/"},{"@type":"WebPage","@id":"https://YOUR-DOMAIN.com/blog.html#webpage","url":"https://YOUR-DOMAIN.com/blog.html","name":"Student Wellbeing Stories & Community | Unsaid","description":"Read student stories and conversations about wellbeing, stress, belonging and finding support. Share what feels comfortable with the Unsaid community.","isPartOf":{"@id":"https://YOUR-DOMAIN.com/#website"},"about":{"@id":"https://YOUR-DOMAIN.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.com/"},{"@type":"ListItem","position":2,"name":"Student wellbeing stories","item":"https://YOUR-DOMAIN.com/blog.html"}]}]}</script>
+<style>.seo-breadcrumb{max-width:1180px;margin:10px auto;padding:6px 24px;font-size:.82rem;color:#706874}.seo-breadcrumb a,.seo-related a{color:#a34e48;text-decoration:underline}.seo-related{max-width:1180px;margin:32px auto;padding:24px;border-top:1px solid #eee5df}.seo-related h2{font-size:1.3rem}.seo-related div{display:flex;gap:10px 18px;flex-wrap:wrap}.seo-related a{font-size:.9rem}@media(max-width:650px){.seo-breadcrumb{padding:6px 15px}.seo-related{padding:20px 15px}}</style><style id="cookie-consent-styles">.cookie-consent{position:fixed;right:24px;bottom:24px;z-index:2000;width:min(390px,calc(100vw - 32px));padding:22px;background:var(--cream,#fffaf6);color:var(--ink,#24212a);border:1px solid var(--line,#eee5df);border-radius:14px;box-shadow:0 18px 55px #241b2a30;opacity:0;transform:translateY(-48px);pointer-events:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}.cookie-consent.visible{opacity:1;transform:translateY(0);pointer-events:auto}.cookie-consent.leaving{opacity:0;transform:translateY(-24px);transition-duration:.22s;transition-timing-function:ease-in}.cookie-consent h2{font-size:1.1rem;margin:0 0 8px}.cookie-consent p{font-size:.84rem;line-height:1.55;margin:0 0 16px}.cookie-actions{display:flex;gap:8px;flex-wrap:wrap}.cookie-actions button{border:1px solid var(--line,#eee5df);border-radius:8px;padding:9px 11px;background:transparent;color:inherit;font:inherit;font-size:.78rem;font-weight:700}.cookie-actions .cookie-primary{background:var(--coral,#d9665e);color:#fff;border-color:transparent}.cookie-settings{margin-top:12px;padding:12px;background:rgba(120,100,120,.08);border-radius:8px;font-size:.8rem}.cookie-settings[hidden]{display:none}@media(prefers-reduced-motion:reduce){.cookie-consent,.cookie-consent.leaving{transition:none!important;transform:none!important}.cookie-consent:not(.visible){opacity:0}.cookie-consent.visible{opacity:1}}</style><style id="dark-mode-patches">html[data-theme="dark"] .seo-faq{background:#211a26!important;color:#f2edf3!important}html[data-theme="dark"] .seo-faq h2,html[data-theme="dark"] .seo-faq h3{color:#f2edf3!important}html[data-theme="dark"] .seo-faq p{color:#c7bdca!important}html[data-theme="dark"] .seo-related{border-color:#493d4d!important;color:#f2edf3!important}html[data-theme="dark"] .seo-related h2{color:#f2edf3!important}html[data-theme="dark"] .seo-related a,html[data-theme="dark"] .seo-breadcrumb a{color:#ff9a8f!important}html[data-theme="dark"] .seo-breadcrumb{color:#c7bdca!important}html[data-theme="dark"] .cookie-consent{background:#211a26;color:#f2edf3;border-color:#493d4d;box-shadow:0 18px 55px #0009}html[data-theme="dark"] .cookie-settings{background:#302535}html[data-theme="dark"] .cookie-actions button{border-color:#514454;color:#f2edf3}html[data-theme="dark"] .cookie-actions .cookie-primary{background:#f1796e;color:#211a26}html[data-theme="dark"] .cookie-consent input{accent-color:#ff897d}</style><style id="site-paper-texture">html{position:relative;background-color:#fffaf6;background-image:radial-gradient(ellipse at 18% 24%,rgba(150,112,82,.09) 0 1px,transparent 2px),radial-gradient(ellipse at 77% 68%,rgba(137,105,80,.075) 0 1px,transparent 2px),repeating-linear-gradient(0deg,rgba(125,94,69,.028) 0,rgba(125,94,69,.028) 1px,transparent 1px,transparent 4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");background-size:173px 181px,211px 197px,auto,180px 180px;background-attachment:fixed}body{background-color:transparent!important;background-image:none!important}html[data-theme="dark"]{background-color:#17131a;background-image:radial-gradient(ellipse at 18% 24%,rgba(235,206,174,.075) 0 1px,transparent 2px),radial-gradient(ellipse at 77% 68%,rgba(235,206,174,.06) 0 1px,transparent 2px),repeating-linear-gradient(0deg,rgba(235,206,174,.022) 0,rgba(235,206,174,.022) 1px,transparent 1px,transparent 4px),linear-gradient(rgba(23,19,26,.82),rgba(23,19,26,.82)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");background-size:173px 181px,211px 197px,auto,auto,180px 180px;background-attachment:fixed}</style><style id="site-subtle-shadows">.feature,.resource,.support-card,.check-card,.chatbox,.quote,.hero-note,.cookie-consent,.seo-faq article,.seo-related a,.card,.panel,.tool-card,.mood-card,.schedule-card{box-shadow:0 3px 12px rgba(44,31,38,.075)}button,.btn,.nav-btn,input,select,textarea{box-shadow:0 1px 4px rgba(44,31,38,.07)}html[data-theme="dark"] .feature,html[data-theme="dark"] .resource,html[data-theme="dark"] .support-card,html[data-theme="dark"] .check-card,html[data-theme="dark"] .chatbox,html[data-theme="dark"] .quote,html[data-theme="dark"] .hero-note,html[data-theme="dark"] .cookie-consent,html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .tool-card,html[data-theme="dark"] .mood-card,html[data-theme="dark"] .schedule-card{box-shadow:0 3px 14px rgba(0,0,0,.2)}html[data-theme="dark"] button,html[data-theme="dark"] .btn,html[data-theme="dark"] .nav-btn,html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{box-shadow:0 1px 5px rgba(0,0,0,.16)}.seo-related a{padding:3px 7px;border-radius:6px}</style><style id="shared-tools-motion-and-plain-controls">
 .tools-dropdown:not([hidden]){display:block;transform-origin:top right;animation:tools-menu-enter .52s cubic-bezier(.2,.72,.2,1) both}
 .tools-dropdown-link{animation:tools-item-enter .46s cubic-bezier(.2,.72,.2,1) both}
 .tools-dropdown-link:nth-child(2){animation-delay:.055s}.tools-dropdown-link:nth-child(3){animation-delay:.11s}
@@ -1368,37 +1179,15 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
 @keyframes page-crossfade-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.tools-dropdown:not([hidden]),.tools-dropdown.is-closing{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site-header.css?v=17">
-<!-- From Uiverse.io by vaibhavchandranv - https://uiverse.io/vaibhavchandranv/swift-ladybug-51
-MIT License, Copyright (c) vaibhavchandranv (vaibhav chandra) -->
-<style id="unsaid-companion-card-style">/* Scoped adaptation of the supplied Uiverse card, preserving the live assistant form. */
-.chatbox.unsaid-companion-window{width:100%;min-height:370px;overflow:hidden;translate:-6px -6px;background:var(--cream)!important;color:var(--ink)!important;border:3px solid #000!important;border-radius:0!important;box-shadow:12px 12px 0 #000!important;transition:all .3s ease}
-.chatbox.unsaid-companion-window:hover{translate:-6px 0}
-.unsaid-companion-window .chat-head{min-height:52px;padding:9px 12px;background:#fff!important;color:#111!important;border:0!important;border-bottom:3px solid #000!important;gap:10px}
-.unsaid-companion-window .chat-head b{font-weight:900;color:#111!important}.unsaid-companion-window .chat-head small{color:#333!important}
-.unsaid-companion-window .chat-avatar{background:#ff66a3!important;color:#111!important;border:2px solid #000;width:32px;height:32px;flex:none}
-.unsaid-companion-window .chat-log{min-height:230px;padding:14px 12px 8px;background:var(--cream)!important;color:var(--ink)!important}
-.unsaid-companion-window .bubble.bot{background:#fff!important;color:#18121a!important;border:2px solid #000!important;border-radius:0!important;font-weight:600}
-.unsaid-companion-window .bubble.user{background:#4ade80!important;color:#111!important;border:2px solid #000!important;border-radius:0!important}
-.unsaid-companion-window .chat-form{margin:0 12px 8px;border:2px solid #000!important;border-radius:0!important;background:#fff!important}
-.unsaid-companion-window .chat-form input{background:#fff!important;color:#111!important;box-shadow:none!important}
-.unsaid-companion-window .chat-form button{background:#4ade80!important;color:#111!important;border:2px solid #000!important;border-radius:0!important;box-shadow:3px 3px 0 #000!important;transition:all .3s ease;translate:0 0}
-.unsaid-companion-window .chat-form button:hover{background:#1ac2ff!important;translate:1.5px 1.5px;box-shadow:1.5px 1.5px 0 #000!important}
-.unsaid-companion-window .chat-form button:active{translate:3px 3px;box-shadow:0 0 0 #000!important}
-.unsaid-companion-window .chat-disclaimer{padding:0 12px 10px;color:#20151c!important;font-weight:600}
-@media(max-width:650px){.chatbox.unsaid-companion-window{min-height:350px}}
-</style>
-<style id="unsaid-companion-skeleton-style">/* Gray reply placeholder sized to the Companion's typical three-line message. */
-.unsaid-companion-window .bubble.bot.companion-skeleton{width:min(92%,560px);min-height:82px;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:15px!important;background:#f2eee9!important;border:1px solid #d5cec8!important;color:transparent!important}
-.companion-skeleton-line{display:block;height:10px;border-radius:5px;background:#c9c2bd;opacity:.62;animation:companion-skeleton-pulse 1.25s ease-in-out infinite}
-.companion-skeleton-line:nth-child(2){width:86%;animation-delay:.08s}.companion-skeleton-line:nth-child(3){width:61%;animation-delay:.16s}
-@keyframes companion-skeleton-pulse{0%,100%{opacity:.48}50%{opacity:.82}}
-.companion-reply-ready{animation:companion-reply-fade-in .24s ease-out both}
-@keyframes companion-reply-fade-in{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.companion-skeleton-line,.companion-reply-ready{animation:none!important}.companion-skeleton-line{opacity:.68}}
-</style>
-<link rel="stylesheet" href="assets/popup-fades.css?v=4">
+<link rel="stylesheet" href="assets/site-header.css?v=22">
+<link rel="stylesheet" href="assets/popup-fades.css?v=3">
   <link rel="stylesheet" href="assets/site-loading.css?v=1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#f47d72">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/pwa-icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/pwa-install.css">
+  <link rel="stylesheet" href="./assets/password-suggestion.css">
 </head>
 <body>
 <!-- Shared site header: keep this markup identical to index.html. -->
@@ -1412,94 +1201,67 @@ MIT License, Copyright (c) vaibhavchandranv (vaibhav chandra) -->
   <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
 </button>
 </div>
-<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a><a href="resources.html">Resources</a><a href="rights.html">Rights</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
+<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
   <button class="nav-text-button tools-trigger" id="openTools" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdown">
-    Tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+    Tools
   </button>
   <div class="tools-dropdown" id="toolsDropdown" hidden>
-<a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker"><span class="tools-dropdown-number">01</span><span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
-<a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule"><span class="tools-dropdown-number">02</span><span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
-<a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus"><span class="tools-dropdown-number">03</span><span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
+<a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker"><span class="tools-dropdown-number">01</span><span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span></a>
+<a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule"><span class="tools-dropdown-number">02</span><span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span></a>
+<a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus"><span class="tools-dropdown-number">03</span><span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span></a>
+<a href="resources.html" class="tools-dropdown-link" data-tool-route="resources"><span class="tools-dropdown-number">04</span><span class="tools-dropdown-copy"><strong>Resources</strong><small>Explore wellbeing and support resources.</small></span></a>
+<a href="rights.html" class="tools-dropdown-link" data-tool-route="rights"><span class="tools-dropdown-number">05</span><span class="tools-dropdown-copy"><strong>Rights</strong><small>Learn about student rights and safety.</small></span></a>
 </div>
 </div></nav>
 <div class="header-actions">
-<button class="account-btn" id="openAccount" type="button" aria-label="Account" title="Account">
+<button class="account-btn" id="openAccount" type="button" aria-label="Log in" title="Log in">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.8-3.6 3.2-5.4 7.2-5.4s6.4 1.8 7.2 5.4"></path></svg>
 </button>
 <a class="nav-btn" href="wellbeing-checkin.html">Check-in</a>
 </div>
 </div>
 </header>
-<main id="home">
-<section class="hero wrap">
-<div class="hero-grid">
-<div class="hero-copy">
-<div class="eyebrow">A STUDENT WELLBEING &amp; SUPPORT PLATFORM</div>
-<h1>You are not alone.<br/><span>It's okay to pause.</span></h1>
-<p>When academics, responsibilities and everyday life feel like a lot, knowing where to start can be difficult. unsaid. helps you check in with yourself and find a next step that feels right.</p>
-<div class="hero-actions"><a class="btn" href="mood-tracker.html">Mood tracker <b>→</b></a><a class="text-link" href="blog.html">Explore Unsaid.</a></div>
-<div class="trust-note"><b>♡</b> No labels. No diagnosis. Just a clearer path to support.</div>
-</div>
-<div aria-label="Supportive community photographs" class="hero-art">
-<div class="photo one slideshow-photo is-loading" data-panel="0" aria-busy="true"></div><div class="photo two slideshow-photo is-loading" data-panel="1" aria-busy="true"></div><div class="photo three slideshow-photo is-loading" data-panel="2" aria-busy="true"></div><div class="photo four slideshow-photo is-loading" data-panel="3" aria-busy="true"></div>
-<div class="hero-note"><strong>You matter.</strong><p>Your feelings deserve care, and asking for support is a valid next step.</p></div>
-</div>
-</div>
-</section>
-
-<section class="home-value-band" aria-label="What Unsaid offers">
-  <div class="home-value-inner">
-    <article class="home-value-item">
-      <h2>Awareness</h2>
-      <p>Explore clear, approachable wellbeing information and make space for honest conversations without stigma.</p>
-    </article>
-    <article class="home-value-item">
-      <h2>Accessibility</h2>
-      <p>Bring useful self-guided resources and support pathways together in one simple, student-friendly place.</p>
-    </article>
-    <article class="home-value-item">
-      <h2>Connection</h2>
-      <p>Make it easier to find a trusted person, campus support or qualified professional when you need one.</p>
-    </article>
-  </div>
-</section>
-
-<!-- Mood tracker is a dedicated page: mood-tracker.html -->
-
-
-
-
-<section class="section wrap">
-<div class="section-head"><div><div class="eyebrow">A GENTLER WAY TO BEGIN</div><h2>Support starts with<br/><span>one small step.</span></h2></div><p>unsaid. is designed around the selected hackathon challenge: helping students reflect on wellbeing and discover relevant, verified support resources.</p></div>
-<div class="feature-grid">
-<article class="feature"><div class="feature-icon">◉</div><h3>Guided check-in</h3><p>Reflect on how you have been feeling and choose the areas where you would like support.</p></article>
-<article class="feature"><div class="feature-icon">⌖</div><h3>Support navigation</h3><p>Explore relevant next steps: self-guided ideas, trusted people, campus services or professional help.</p></article>
-<article class="feature"><div class="feature-icon">♡</div><h3>Trusted help directory</h3><p>Find emergency contacts, national support and pathways to college counselling.</p></article>
-<article class="feature"><div class="feature-icon">⌁</div><h3>Everyday resources</h3><p>Try a breathing pause, break down a task or explore healthy sleep habits.</p></article>
-<article class="feature"><div class="feature-icon">☏</div><h3>Conversation starters</h3><p>Find simple words to begin a conversation with a friend, mentor or counsellor.</p></article>
-<article class="feature"><div class="feature-icon">✧</div><h3>Optional AI companion</h3><p>Ask general wellbeing questions and explore where to find support. Not therapy or crisis care.</p></article>
-</div>
-</section>
-
-<section class="support section" id="support"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">FIND HELP &amp; HUMAN SUPPORT</div><h2>You don't have to<br/><span>figure it out alone.</span></h2></div><p>These are starting points for finding support in India. If you are in immediate danger, seek emergency help now.</p></div>
-<div class="support-grid">
-<article class="support-card urgent"><div class="eyebrow">IMMEDIATE HELP · INDIA</div><h3>Emergency response</h3><p>If you or someone else is in immediate danger, contact emergency services or go to the nearest emergency department.</p><div class="number">112</div><a class="small-link" href="tel:112">Call emergency services ↗</a></article>
-<article class="support-card"><div class="eyebrow">MENTAL HEALTH SUPPORT · INDIA</div><h3>Tele-MANAS</h3><p>Government of India's tele-mental health support service. Confirm current availability and language options when calling.</p><div class="number">14416</div><a class="small-link" href="tel:14416">Call 14416 ↗</a><p>Alternative number: 1800-891-4416</p></article>
-<article class="support-card"><div class="eyebrow">CAMPUS SUPPORT</div><h3>College counsellor or student welfare office</h3><p>Ask your institution about its counselling cell, faculty mentor, student welfare office or campus health centre.</p><a class="small-link" href="#conversation">How to start the conversation ↗</a></article>
-<article class="support-card"><div class="eyebrow">A TRUSTED CONNECTION</div><h3>Someone you trust</h3><p>A friend, family member, mentor or trusted adult can be a helpful first point of connection.</p><a class="small-link" href="#conversation">Find words to reach out ↗</a></article>
-</div>
-<p class="sub" style="margin-top:20px">Verify support contacts and local referral details before public deployment. unsaid. is not an emergency response service.</p>
+<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> › </span><span aria-current="page">Student wellbeing stories</span></nav>
+<main id="blogPage">
+<section class="blog-hero"><div class="wrap blog-hero-grid">
+<div class="blog-hero-copy"><div class="eyebrow">UNSAID. · THE STUDENT COMMUNITY</div><p class="blog-kicker">A little room to be real.</p>
+<h1>Some things are<br><span>easier said together.</span></h1>
+<p class="blog-hero-description">A thoughtful space for student stories, small wins, honest questions and the things that are difficult to say out loud. Read, reflect, or start a conversation at your own pace.</p>
+<div class="blog-hero-actions"><a class="btn" href="#start-writing">Share your thoughts <span aria-hidden="true">→</span></a><a class="blog-quiet-link" href="#community-posts">Read community posts ↓</a></div>
+<div class="blog-hero-note"><span>♡</span> No pressure to have it all figured out.</div></div>
+<aside class="blog-hero-art" aria-label="A reminder that your story matters"><div class="blog-art-orbit blog-art-orbit-one"></div><div class="blog-art-orbit blog-art-orbit-two"></div>
+<div class="blog-art-card"><span class="blog-art-spark">✳</span><span class="blog-art-overline">A NOTE TO YOU</span><p>You don't have to make your feelings sound <em>beautiful</em> for them to matter.</p><span class="blog-art-signoff">— unsaid.</span></div><span class="blog-art-caption">YOUR WORDS. YOUR PACE.</span></aside>
 </div></section>
-
-<section class="quote-band" id="conversation"><div class="wrap quote-inner"><div><div class="eyebrow">WHEN YOU'RE READY</div><h2>You don't need<br/>the perfect words.</h2><p>It can be difficult to ask for support. You can adapt one of these simple conversation starters.</p></div><div class="quote-cards"><div class="quote">“I've had a lot on my mind lately. Could we talk?”</div><div class="quote">“I'm finding it difficult to balance things. Can you help me find support?”</div><div class="quote">“I'm not sure what I need yet, but I don't want to figure it out alone.”</div></div></div></section>
-<section class="chat-section section"><div class="wrap chat-layout"><div><div class="eyebrow">OPTIONAL AI INFORMATION COMPANION</div><h2>Not sure where<br/><span>to begin?</span></h2><p>Ask general questions about wellbeing habits or how to find support. The companion can share general information, but it is not a therapist, diagnostic tool or crisis service.</p><div class="note-box">Please do not share your name, contact details or highly sensitive personal information. For urgent help, use the support options above.</div></div>
-<div class="chatbox unsaid-companion-window"><div class="chat-head"><div class="chat-avatar">✧</div><div><b>unsaid. companion</b><small>General information only</small></div></div><div class="chat-log" id="chatLog"><div class="bubble bot">Hi. I can help you explore general wellbeing information or think about where to find support. What would be useful right now?</div></div><form class="chat-form" id="chatForm"><input aria-label="Ask a question" id="chatInput" maxlength="1500" placeholder="Ask a general question..."/><button aria-label="Send message">↑</button></form><div class="chat-disclaimer">AI responses may be inaccurate. Not medical advice or crisis care.</div></div>
+<section class="blog-values-strip"><div class="wrap blog-values-inner">
+<div><span class="blog-value-mark">01</span><span><strong>Share honestly</strong><small>Only what feels comfortable.</small></span></div>
+<div><span class="blog-value-mark">02</span><span><strong>Read with care</strong><small>Every experience deserves respect.</small></span></div>
+<div><span class="blog-value-mark">03</span><span><strong>Keep it kind</strong><small>Make this a safer space together.</small></span></div>
 </div></section>
-
-<section class="seo-faq" aria-labelledby="seo-faq-title"><div class="wrap"><p class="eyebrow">COMMON QUESTIONS</p><h2 id="seo-faq-title">Student wellbeing support, explained</h2><article><h3>How does Unsaid support students?</h3><p>Unsaid brings together a wellbeing check-in, reflection and planning tools, practical resources, community content and routes to human support. It is a student project prototype, not a diagnostic or treatment service.</p></article><article><h3>Does Unsaid diagnose or treat mental health conditions?</h3><p>No. It offers general reflection and signposting and does not diagnose, treat or replace professional care. It is not an emergency service.</p></article><article><h3>Where can I find urgent help in India?</h3><p>Call 112 if you are in immediate danger. For tele-mental health support, call the Government of India’s Tele-MANAS number 14416.</p></article></div></section><section class="seo-related" aria-label="Related student wellbeing tools"><h2>Explore more student support</h2><div><a href="mood-tracker.html">Student mood tracker</a><a href="resources.html">Student wellbeing resources</a><a href="quiet-room.html">Virtual quiet room</a><a href="wellbeing-checkin.html">Student wellbeing check-in</a><a href="blog.html">Student wellbeing stories</a><a href="unsaid.html">Student wellbeing community</a><a href="hostel-survival.html">Hostel life support for students</a><a href="rights.html">Student rights and safety in India</a><a href="schedule-maker.html">Student schedule maker</a><a href="conversation-builder.html">Conversation builder</a><a href="energy-planner.html">Energy-based planner</a><a href="about.html">About Unsaid</a><a href="contact.html">Contact</a></div></section>
+<section class="section blog-section" id="blog"><div class="wrap">
+<div class="blog-section-heading"><div><div class="eyebrow">A COMMUNITY, NOT A COMPETITION</div><h2>There is space for<br><span>your story here.</span></h2></div>
+<p>Some posts will be about difficult days. Others might be about progress no one else noticed. All of them can be a reminder that we are figuring things out together.</p></div>
+<div class="blog-layout">
+<section class="blog-form-card" id="start-writing" aria-labelledby="blogFormHeading">
+<div class="blog-form-heading-row"><div class="blog-card-icon">✎</div><div><span class="eyebrow">A SPACE FOR YOUR WORDS</span><h3 id="blogFormHeading">Your story, in your own words.</h3></div></div>
+<p class="blog-form-intro">Big feelings, little victories, questions you’re still figuring out — you can start anywhere. Share only what feels right.</p>
+<div class="blog-form-prompt"><span class="blog-prompt-mark">“</span><div><strong>Not sure where to begin?</strong><p>What’s something you wish someone understood about being you?</p></div></div>
+<form id="blogForm">
+<div class="blog-field"><label for="blogName">Name or nickname <span>· optional</span></label><input id="blogName" maxlength="40" placeholder="You can stay anonymous" autocomplete="nickname"/></div>
+<div class="blog-field"><label for="blogTitle">Give your story a title</label><input id="blogTitle" maxlength="90" required placeholder="A few words to introduce your story"/></div>
+<div class="blog-field"><label for="blogCategory">What is it about?</label><select id="blogCategory"><option>College life</option><option>Stress & balance</option><option>Personal growth</option><option>Friendship & connection</option><option>Small wins</option><option>Other</option></select></div>
+<div class="blog-field"><label for="blogBody">Write what’s on your mind</label><textarea id="blogBody" rows="7" minlength="30" maxlength="3000" required placeholder="There’s no perfect way to put it. Take your time, and share only what you feel comfortable making public."></textarea><div class="blog-writing-hint"><span>♡</span> A sentence, a paragraph, or a whole story — it all belongs.</div></div>
+<div class="blog-consent-panel"><label class="consent-row"><input id="blogConsent" type="checkbox" required/><span>I understand my post will be reviewed before it appears publicly. I will not include private information about someone else.</span></label></div>
+<button class="btn blog-submit" type="submit"><span>Share with the community</span><span aria-hidden="true">→</span></button><p class="form-feedback" id="blogFeedback" aria-live="polite"></p></form>
+<div class="blog-form-footnote"><span>♡</span> Your post is reviewed first. You’re in control of what you choose to share.</div></section>
+<section class="blog-stories" id="community-posts" aria-labelledby="storiesHeading"><div class="blog-stories-head"><div><div class="eyebrow">FROM THE COMMUNITY</div><h3 id="storiesHeading">Stories & conversations</h3><p class="blog-feed-subtitle">Real experiences, shared with care.</p></div><button class="text-button" id="openAdmin" type="button">Moderation ↗</button></div>
+<div class="blog-feed-rule"><span></span><small>THE COMMUNITY WALL</small><span></span></div>
+<div id="approvedStories" class="story-list"><div class="empty-stories"><span class="empty-stories-icon">✳</span><strong>The first page is still waiting.</strong><br/>No stories have been published yet. When a post is approved, it will find its place here. Yours could be the first.</div></div>
+<div class="blog-safety"><strong>♡ A gentle reminder</strong><p>Please share with care. Posts that include harassment, identifying information, harmful instructions or medical claims should not be approved. Replies appear in the community and can be removed by a moderator. This is a prototype, not a crisis service; do not share identifying or highly sensitive information.</p></div></section>
+</div></div></section>
+<section class="blog-closing"><div class="wrap blog-closing-inner"><span class="blog-closing-heart">♡</span><div><div class="eyebrow">A SMALL REMINDER</div><h2>You belong in the conversation.</h2><p>Take what you need from this space. Leave a little kindness for someone else.</p></div><a href="index.html">Explore unsaid. ↗</a></div></section>
+<section class="seo-related" aria-label="Related student wellbeing tools"><h2>Explore more student support</h2><div><a href="index.html">Student wellbeing support</a><a href="mood-tracker.html">Student mood tracker</a><a href="resources.html">Student wellbeing resources</a><a href="quiet-room.html">Virtual quiet room</a><a href="wellbeing-checkin.html">Student wellbeing check-in</a><a href="unsaid.html">Student wellbeing community</a><a href="hostel-survival.html">Hostel life support for students</a><a href="rights.html">Student rights and safety in India</a><a href="schedule-maker.html">Student schedule maker</a><a href="conversation-builder.html">Conversation builder</a><a href="about.html">About Unsaid</a><a href="contact.html">Contact</a></div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-row"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><p>Check in. Understand. Find your next step.</p><div class="footer-links"><a href="wellbeing-checkin.html">Check-in</a><a href="#support">Find help</a><a href="resources.html">Resources</a><a href="blog.html">Unsaid</a></div></div><small>unsaid. is a student project prototype. It does not diagnose, treat or replace professional care. Support details should be verified before public use.</small></div></footer>
+<footer class="footer"><div class="wrap"><div class="footer-row"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><p>Check in. Understand. Find your next step.</p><div class="footer-links"><a href="wellbeing-checkin.html">Check-in</a><a href="index.html#support">Find help</a><a href="resources.html">Resources</a><a href="blog.html">Unsaid</a></div></div><small>unsaid. is a student project prototype. It does not diagnose, treat or replace professional care. Support details should be verified before public use.</small></div></footer>
 <script>
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -1514,14 +1276,6 @@ function addBubble(text, type) {
   chatLog.scrollTop = chatLog.scrollHeight;
 }
 const crisisPattern = /\b(suicide|kill myself|end my life|want to die|hurt myself|self[- ]harm|overdose|can't stay safe|cannot stay safe)\b/i;
-function revealCompanionReply(node, text) {
-  node.classList.remove("companion-skeleton");
-  node.removeAttribute("aria-busy");
-  node.removeAttribute("aria-label");
-  node.removeAttribute("role");
-  node.textContent = text;
-  node.classList.add("companion-reply-ready");
-}
 async function sendMessage(message) {
   const clean = message.trim();
   if (!clean) return;
@@ -1531,11 +1285,8 @@ async function sendMessage(message) {
     return;
   }
   const pending = document.createElement("div");
-  pending.className = "bubble bot companion-skeleton";
-  pending.setAttribute("role", "status");
-  pending.setAttribute("aria-label", "Preparing a response");
-  pending.setAttribute("aria-busy", "true");
-  pending.innerHTML = '<span class="companion-skeleton-line"></span><span class="companion-skeleton-line"></span><span class="companion-skeleton-line"></span>';
+  pending.className = "bubble bot";
+  pending.textContent = "One moment…";
   chatLog.appendChild(pending);
   try {
     const response = await fetch("/api/companion", {
@@ -1543,9 +1294,9 @@ async function sendMessage(message) {
       body: JSON.stringify({message: clean})
     });
     const data = await response.json();
-    revealCompanionReply(pending, data.reply || data.error || "Please use the support directory above.");
+    pending.textContent = data.reply || data.error || "Please use the support directory above.";
   } catch {
-    revealCompanionReply(pending, "The AI companion requires the optional unsaid. Node.js backend. You can still use the support information on this page.");
+    pending.textContent = "The AI companion requires the optional unsaid. Node.js backend. You can still use the support information on this page.";
   }
   chatLog.scrollTop = chatLog.scrollHeight;
 }
@@ -1597,7 +1348,7 @@ $("#chatForm")?.addEventListener("submit", e => {
 
 <div class="checkin-modal" id="checkinModal" aria-hidden="true">
   <div class="checkin-modal-panel" role="dialog" aria-modal="true" aria-label="Wellbeing check-in">
-    <button class="checkin-modal-close" id="closeCheckin" type="button" aria-label="Close wellbeing check-in"><span class="checkin-close-glyph" aria-hidden="true">×</span></button>
+    <button class="checkin-modal-close" id="closeCheckin" type="button" aria-label="Close wellbeing check-in">×</button>
     <iframe class="checkin-modal-frame" id="checkinFrame" title="Wellbeing check-in" src="about:blank"></iframe>
   </div>
 </div>
@@ -1625,40 +1376,13 @@ $("#chatForm")?.addEventListener("submit", e => {
 
   const pageNames = new Set(["wellbeing-checkin.html"]);
 
-  const currentTheme = () =>
-    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-
-  function syncFrameTheme() {
-    const theme = currentTheme();
-    frame.style.backgroundColor = theme === "dark" ? "#211a26" : "#fffaf6";
-    try {
-      const childDoc = frame.contentDocument;
-      if (childDoc && childDoc.documentElement) {
-        childDoc.documentElement.setAttribute("data-theme", theme);
-        childDoc.documentElement.style.colorScheme = theme;
-        if (childDoc.body) {
-          childDoc.body.style.backgroundColor = theme === "dark" ? "#151219" : "#fffaf6";
-        }
-      }
-    } catch (error) {
-      // The message path below also works when Safari isolates local file URLs.
-    }
-    try {
-      frame.contentWindow?.postMessage({ type: "unsaid-theme-sync", theme }, "*");
-    } catch (error) {
-      // Keep the parent UI usable if the embedded page is unavailable.
-    }
-  }
-
   function openPage(page, title) {
     frame.title = title || "Unsaid section";
     const next = new URL(page, window.location.href);
-    next.searchParams.set("theme", currentTheme());
+    if (frame.src !== next.href) frame.src = next.href;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("checkin-modal-open");
-    syncFrameTheme();
-    if (frame.src !== next.href) frame.src = next.href;
     close.focus();
   }
 
@@ -1680,19 +1404,7 @@ $("#chatForm")?.addEventListener("submit", e => {
       return;
     }
 
-    if (page === "index.html" || page === "" || url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) {
-      if (url.pathname.endsWith("index.html") || url.pathname === window.location.pathname) {
-        event.preventDefault();
-        closePage();
-        if (url.hash) {
-          history.replaceState(null, "", url.hash);
-          document.querySelector(url.hash)?.scrollIntoView({behavior:"smooth"});
-        } else {
-          history.replaceState(null, "", window.location.pathname);
-          window.scrollTo({top:0, behavior:"smooth"});
-        }
-      }
-    }
+    // Let index.html and its anchors navigate normally from the dedicated blog page.
   }
 
   // Homepage links: check-in and resources open as an in-page panel.
@@ -1703,7 +1415,6 @@ $("#chatForm")?.addEventListener("submit", e => {
 
   // Also intercept navigation inside the loaded HTML page (iframe).
   frame.addEventListener("load", () => {
-    syncFrameTheme();
     try {
       const doc = frame.contentDocument;
       if (!doc || doc.__unsaidNavigationBound) return;
@@ -1715,29 +1426,6 @@ $("#chatForm")?.addEventListener("submit", e => {
     } catch (error) {
       // All supplied pages are same-origin; this guard keeps the UI stable if opened elsewhere.
     }
-  });
-
-  // Keep an already-open resource/check-in page in sync when the site theme changes.
-  const parentThemeObserver = new MutationObserver(syncFrameTheme);
-  parentThemeObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"]
-  });
-
-  window.addEventListener("message", event => {
-    const data = event.data;
-    if (!data || data.type !== "unsaid-theme-change" ||
-        (data.theme !== "dark" && data.theme !== "light")) return;
-    document.documentElement.setAttribute("data-theme", data.theme);
-    try { localStorage.setItem("unsaid-theme", data.theme); } catch (error) {}
-    const themeButton = document.getElementById("themeToggle");
-    if (themeButton) {
-      const dark = data.theme === "dark";
-      themeButton.setAttribute("aria-pressed", String(dark));
-      themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-      themeButton.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
-    }
-    syncFrameTheme();
   });
 
   close.addEventListener("click", closePage);
@@ -1836,7 +1524,7 @@ $("#chatForm")?.addEventListener("submit", e => {
     <div class="popup-brandbar"><div class="popup-brand-lockup"><a class="popup-brand" href="index.html">unsaid.</a><span class="popup-brand-tagline">for the things you never said out loud.</span></div><button type="button" class="tools-close" id="closeFocus" aria-label="Close focus reset">×</button></div>
     <div class="tools-content">
       <div class="eyebrow">A MOMENT TO RESET</div>
-      <h2 id="focusTitle">Focus reset<br><span id="focus-reset">one calm minute.</span></h2>
+      <h2 id="focusTitle">Focus reset<br><span>one calm minute.</span></h2>
       <section class="tool-view active" id="focusTool">
         <p class="tool-intro">A small reset when your mind feels scattered. Try this simple 60-second pause.</p>
         <div class="focus-card"><div class="focus-count" id="focusCount">60</div><p id="focusPrompt">Unclench your jaw. Let your shoulders drop. Breathe naturally.</p><button class="btn" id="startFocus" type="button">Start 60-second reset</button></div>
@@ -1849,9 +1537,9 @@ $("#chatForm")?.addEventListener("submit", e => {
   <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="popup-brandbar"><div class="popup-brand-lockup"><a class="popup-brand" href="index.html">unsaid.</a><span class="popup-brand-tagline">for the things you never said out loud.</span></div><button type="button" class="tools-close" id="closeAdmin" aria-label="Close admin review">×</button></div>
     <div class="admin-content">
-      <div class="eyebrow">MODERATION QUEUE · PROTOTYPE</div><h2 id="adminTitle">Review community stories</h2>
-      <p>Approve a submission to make it visible in the public blog section, or reject it. This browser-only demo stores posts on this device; it is not secure multi-user moderation.</p>
-      <div id="pendingStories" class="pending-list"></div>
+      <div class="eyebrow">MODERATION QUEUE · PROTOTYPE</div><h2 id="adminTitle">Review community posts and replies</h2>
+      <p>Approve new posts, or remove published posts and replies. This browser-only prototype stores content on this device; it does not provide secure multi-user moderation or administrator authentication.</p>
+      <h3 class="admin-subtitle">Posts awaiting approval</h3><div id="pendingStories" class="pending-list"></div><h3 class="admin-subtitle">Published posts and replies</h3><div id="moderatedContent" class="pending-list"></div>
     </div>
   </div>
 </div>
@@ -1866,38 +1554,150 @@ $("#chatForm")?.addEventListener("submit", e => {
   const savePosts = posts => localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
   const safe = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+  async function syncFromSupabase() {
+    try {
+      if (typeof _supabase === 'undefined') return;
+      const { data, error } = await _supabase.from('stories').select('*').order('created_at', { ascending: false });
+      if (!error && Array.isArray(data) && data.length) {
+        const local = getPosts();
+        const map = new Map();
+        local.forEach(p => map.set(p.id, p));
+        data.forEach(d => {
+          map.set(d.id, {
+            id: d.id,
+            name: d.name,
+            title: d.title,
+            category: d.category,
+            body: d.body,
+            createdAt: new Date(d.created_at).getTime(),
+            status: d.status || 'approved',
+            comments: Array.isArray(d.comments) ? d.comments : []
+          });
+        });
+        savePosts([...map.values()]);
+        renderApproved();
+        renderPending();
+        renderModeratedContent();
+      }
+    } catch(e) { console.warn('Supabase sync error:', e); }
+  }
+  syncFromSupabase();
+
   function renderApproved() {
     const root = $("#approvedStories");
     if (!root) return;
     const posts = getPosts().filter(p => p.status === "approved").sort((a,b) => b.createdAt-a.createdAt);
-    root.innerHTML = posts.length ? posts.map(p => `<article class="story-card"><small>${safe(p.category.toUpperCase())}</small><h4>${safe(p.title)}</h4><p>${safe(p.body)}</p><div class="story-meta">Shared by ${safe(p.name || "A community member")} · ${new Date(p.createdAt).toLocaleDateString()}</div></article>`).join("") : '<div class="empty-stories">No stories have been published yet. Your approved story may be the first.</div>';
+    root.innerHTML = posts.length ? posts.map(p => {
+      const comments = Array.isArray(p.comments) ? p.comments : [];
+      return `<article class="story-card" data-post-id="${safe(p.id)}">
+        <small>${safe((p.category || "Community").toUpperCase())}</small>
+        <h4>${safe(p.title)}</h4><p>${safe(p.body)}</p>
+        <div class="story-meta">Shared by ${safe(p.name || "A community member")} · ${new Date(p.createdAt).toLocaleDateString()}</div>
+        <div class="comment-thread"><strong class="comment-heading">${comments.length} ${comments.length === 1 ? "reply" : "replies"}</strong>
+          ${comments.map(c => `<div class="comment-item"><div><b>${safe(c.name || "Community member")}</b><p>${safe(c.body)}</p><small>${new Date(c.createdAt).toLocaleDateString()}</small></div></div>`).join("")}
+        </div>
+        <form class="reply-form" data-reply-post="${safe(p.id)}">
+          <input name="replyName" maxlength="40" placeholder="Your name or nickname (optional)" aria-label="Your name or nickname">
+          <textarea name="replyBody" rows="2" maxlength="800" minlength="3" required placeholder="Write a kind, supportive reply..." aria-label="Write a reply"></textarea>
+          <button class="text-button" type="submit">Post a reply →</button>
+        </form>
+      </article>`;
+    }).join("") : '<div class="empty-stories">No conversations have been approved yet. You can start one.</div>';
   }
+
   function renderPending() {
     const root = $("#pendingStories");
     if (!root) return;
     const posts = getPosts().filter(p => p.status === "pending").sort((a,b) => a.createdAt-b.createdAt);
-    root.innerHTML = posts.length ? posts.map(p => `<article class="pending-card"><small>${safe(p.category)} · ${new Date(p.createdAt).toLocaleString()}</small><h4>${safe(p.title)}</h4><div class="story-meta">By ${safe(p.name || "Anonymous")}</div><p>${safe(p.body)}</p><div class="pending-actions"><button class="approve-btn" data-approve="${p.id}">Approve</button><button class="reject-btn" data-reject="${p.id}">Reject</button></div></article>`).join("") : '<div class="empty-stories">No submissions are waiting for review.</div>';
+    root.innerHTML = posts.length ? posts.map(p => `<article class="pending-card"><small>${safe(p.category || "Community")} · ${new Date(p.createdAt).toLocaleString()}</small><h4>${safe(p.title)}</h4><div class="story-meta">By ${safe(p.name || "Anonymous")}</div><p>${safe(p.body)}</p><div class="pending-actions"><button class="approve-btn" data-approve="${safe(p.id)}">Approve</button><button class="reject-btn" data-reject="${safe(p.id)}">Reject</button><button class="reject-btn" data-delete-post="${safe(p.id)}">Delete</button></div></article>`).join("") : '<div class="empty-stories">No submissions are waiting for review.</div>';
     $$("[data-approve]", root).forEach(b => b.addEventListener("click", () => moderate(b.dataset.approve, "approved")));
     $$("[data-reject]", root).forEach(b => b.addEventListener("click", () => moderate(b.dataset.reject, "rejected")));
+    $$("[data-delete-post]", root).forEach(b => b.addEventListener("click", () => deletePost(b.dataset.deletePost)));
   }
+
+  function renderModeratedContent() {
+    const root = $("#moderatedContent");
+    if (!root) return;
+    const posts = getPosts().filter(p => p.status === "approved");
+    if (!posts.length) { root.innerHTML = '<div class="empty-stories">No published posts to moderate.</div>'; return; }
+    root.innerHTML = posts.map(p => `<article class="pending-card"><h4>${safe(p.title)}</h4><p>${safe(p.body)}</p><div class="pending-actions"><button class="reject-btn" data-delete-post="${safe(p.id)}">Remove post</button></div>
+      ${(Array.isArray(p.comments)?p.comments:[]).map(c=>`<div class="admin-comment"><p><b>${safe(c.name || "Community member")}:</b> ${safe(c.body)}</p><button class="reject-btn" data-delete-comment="${safe(p.id)}" data-comment-id="${safe(c.id)}">Remove reply</button></div>`).join("")}
+    </article>`).join("");
+    $$("[data-delete-post]", root).forEach(b => b.addEventListener("click", () => deletePost(b.dataset.deletePost)));
+    $$("[data-delete-comment]", root).forEach(b => b.addEventListener("click", () => deleteComment(b.dataset.deletePost, b.dataset.commentId)));
+  }
+
   function moderate(id, status) {
     savePosts(getPosts().map(p => p.id === id ? {...p, status} : p));
-    renderPending(); renderApproved();
+    renderPending(); renderApproved(); renderModeratedContent();
   }
-  $("#blogForm")?.addEventListener("submit", e => {
+  function deletePost(id) {
+    savePosts(getPosts().filter(p => p.id !== id));
+    renderPending(); renderApproved(); renderModeratedContent();
+  }
+  function deleteComment(postId, commentId) {
+    savePosts(getPosts().map(p => p.id === postId ? {...p, comments:(p.comments || []).filter(c => c.id !== commentId)} : p));
+    renderApproved(); renderModeratedContent();
+  }
+
+  $("#blogForm")?.addEventListener("submit", async e => {
     e.preventDefault();
     if (!$("#blogConsent").checked) return;
-    const post = {id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random())), name: $("#blogName").value.trim().slice(0,40), title: $("#blogTitle").value.trim().slice(0,90), category: $("#blogCategory").value, body: $("#blogBody").value.trim().slice(0,3000), createdAt: Date.now(), status:"pending"};
+    const post = {id:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random())), name:$("#blogName").value.trim().slice(0,40), title:$("#blogTitle").value.trim().slice(0,90), category:$("#blogCategory").value, body:$("#blogBody").value.trim().slice(0,3000), createdAt:Date.now(), status:"pending", comments:[]};
     if (post.body.length < 30) { $("#blogFeedback").textContent = "Please write at least 30 characters."; return; }
     savePosts([...getPosts(), post]);
+
+    // Save to Supabase stories and entries tables
+    if (typeof _supabase !== 'undefined') {
+      try {
+        await _supabase.from('stories').insert([{
+          id: post.id,
+          name: post.name,
+          title: post.title,
+          category: post.category,
+          body: post.body,
+          status: post.status,
+          comments: []
+        }]);
+        await _supabase.from('entries').insert([{
+          message: `[${post.category}] ${post.title}: ${post.body}`.slice(0, 500)
+        }]);
+      } catch(err) { console.warn("Supabase post error:", err); }
+    }
+
     $("#blogForm").reset();
-    $("#blogFeedback").textContent = "Thank you. Your story is saved for review and will not appear publicly until approved.";
+    $("#blogFeedback").textContent = "Thanks for sharing. Your post is pending moderator approval and will appear after it is approved.";
+    renderPending();
   });
-  $("#openAdmin")?.addEventListener("click", () => { renderPending(); $("#adminModal").classList.add("open"); $("#adminModal").setAttribute("aria-hidden","false"); });
+
+  $("#approvedStories")?.addEventListener("submit", async e => {
+    const form = e.target.closest(".reply-form");
+    if (!form) return;
+    e.preventDefault();
+    const postId = form.dataset.replyPost;
+    const body = form.elements.replyBody.value.trim();
+    if (body.length < 3) return;
+    const comment = {id:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random())), name:form.elements.replyName.value.trim().slice(0,40), body:body.slice(0,800), createdAt:Date.now()};
+    const allPosts = getPosts().map(p => p.id === postId ? {...p, comments:[...(p.comments || []), comment]} : p);
+    savePosts(allPosts);
+
+    // Sync reply to Supabase
+    if (typeof _supabase !== 'undefined') {
+      const updated = allPosts.find(p => p.id === postId);
+      if (updated) {
+        try {
+          await _supabase.from('stories').update({ comments: updated.comments }).eq('id', postId);
+        } catch(err) { console.warn("Supabase reply update error:", err); }
+      }
+    }
+
+    renderApproved(); renderModeratedContent();
+  });
+
+  $("#openAdmin")?.addEventListener("click", () => { renderPending(); renderModeratedContent(); $("#adminModal").classList.add("open"); $("#adminModal").setAttribute("aria-hidden","false"); });
   const closeAdmin = () => { $("#adminModal")?.classList.remove("open"); $("#adminModal")?.setAttribute("aria-hidden","true"); };
   $("#closeAdmin")?.addEventListener("click", closeAdmin);
   $("#adminModal")?.addEventListener("click", e => { if (e.target.id === "adminModal") closeAdmin(); });
-
   // Add or remove fixed commitments and personal unavailable periods.
   const busyRowHTML = () => '<label>From<span class="time-input-wrap"><input type="text" class="time-entry busy-from" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="Busy time starts in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label>To<span class="time-input-wrap"><input type="text" class="time-entry busy-to" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="Busy time ends in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label class="reason-field">Why are you busy?<input type="text" class="busy-reason" placeholder="e.g. Lectures / commute"></label><button class="remove-row" type="button" aria-label="Remove busy time">×</button>';
   const breakRowHTML = () => '<label>From<span class="time-input-wrap"><input type="text" class="time-entry break-from" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="Break starts in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label>To<span class="time-input-wrap"><input type="text" class="time-entry break-to" placeholder="HH:MM" inputmode="numeric" maxlength="5" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="Break ends in 24-hour HH:MM format"><select class="time-period" data-time-period aria-label="AM or PM" hidden><option value="AM" selected>AM</option><option value="PM">PM</option></select></span></label><label class="reason-field">What is this break for?<input type="text" class="break-reason" placeholder="e.g. Lunch / commute / rest"></label><button class="remove-row" type="button" aria-label="Remove break time">×</button>';
@@ -2750,208 +2550,6 @@ const accountModal = document.getElementById("accountModal");
   renderApproved();
 })();
 </script>
-
-<script>
-(() => {
-  const moodKey = "unsaid_mood_tracker_v1";
-  const moodNames = {Happy:"😄",Calm:"🙂",Okay:"😐",Stressed:"😣",Worried:"😟",Low:"😔"};
-  const moodButtons = [...document.querySelectorAll("[data-tracker-mood]")];
-  let selectedMood = "", selectedHealthy = "", selectedRating = 0, selectedSleep = "", selectedHydration = "";
-  const readMoods = () => { try { return JSON.parse(localStorage.getItem(moodKey) || "[]"); } catch { return []; } };
-  const writeMoods = entries => localStorage.setItem(moodKey, JSON.stringify(entries));
-
-  async function syncMoodsFromSupabase() {
-    if (typeof _supabase === "undefined") return;
-    try {
-      const { data: { session } } = await _supabase.auth.getSession();
-      const userId = session?.user?.id;
-      let query = _supabase.from("mood_entries").select("*").order("created_at", { ascending: false });
-      if (userId) {
-        query = query.or(`user_id.eq.${userId},user_id.is.null`);
-      }
-      const { data, error } = await query;
-      if (!error && Array.isArray(data) && data.length) {
-        const local = readMoods();
-        const map = new Map();
-        local.forEach(e => map.set(e.id, e));
-        data.forEach(d => {
-          map.set(d.id, {
-            id: d.id,
-            mood: d.mood,
-            healthyEating: d.healthy,
-            dayRating: d.rating,
-            sleep: d.sleep,
-            hydration: d.hydration,
-            note: d.note || "",
-            createdAt: new Date(d.created_at).getTime()
-          });
-        });
-        writeMoods([...map.values()]);
-        renderMoods();
-      }
-    } catch (err) {
-      console.warn("Error syncing moods from Supabase:", err);
-    }
-  }
-  const historyRoot = document.getElementById("moodHistory");
-  const feedback = document.getElementById("moodFeedback");
-  const escHtml = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let moodGraphMode = "graph";
-  const moodGraphVisual = document.getElementById("moodGraphVisual");
-  const moodGraphBox = document.getElementById("moodGraphBox");
-  const moodGraphToggle = document.getElementById("toggleMoodGraphView");
-  const moodGraphTitle = document.getElementById("moodGraphTitle");
-  const moodGraphModeLabel = document.getElementById("moodGraphModeLabel");
-  const moodColors = {
-    Happy:"#79a98b", Calm:"#88a99d", Okay:"#a4a0a0",
-    Stressed:"#e58a78", Worried:"#c99b76", Low:"#9a8caf"
-  };
-  const renderMoodGraph = entries => {
-    if (!moodGraphVisual) return;
-    const recent = [...entries].sort((a,b)=>a.createdAt-b.createdAt).slice(-7);
-    moodGraphBox.dataset.mode = moodGraphMode;
-    moodGraphTitle.textContent = "Recent day ratings";
-    moodGraphModeLabel.textContent = moodGraphMode === "graph" ? "Graph view" : "Dotted view";
-    moodGraphToggle?.setAttribute("aria-label", moodGraphMode === "graph" ? "Switch to dotted view" : "Switch to graphical view");
-    moodGraphToggle?.setAttribute("title", moodGraphMode === "graph" ? "Switch to dotted view" : "Switch to graphical view");
-
-    if (!recent.length) {
-      moodGraphVisual.innerHTML = '<div class="mood-graph-empty">Save a mood check-in with a star rating to see your recent day-rating pattern here.</div>';
-      return;
-    }
-    if (moodGraphMode === "graph") {
-      moodGraphVisual.className = "mood-graph-visual mood-graph-bars";
-      moodGraphVisual.innerHTML = recent.map(entry => {
-        const rating = Math.max(0,Math.min(5,Number(entry.dayRating)||0));
-        const color = moodColors[entry.mood] || "#e58a78";
-        const date = new Date(entry.createdAt).toLocaleDateString(undefined,{weekday:"short"});
-        const height = rating ? `${rating*20}%` : "3px";
-        return `<div class="mood-graph-column" title="${escHtml(entry.mood || "Mood check-in")}: ${rating ? `${rating} out of 5` : "no day rating"}">
-          <div class="mood-bar-track">${rating ? `<div class="mood-bar" style="--bar-height:${height};--bar-color:${color}"></div>` : '<div class="mood-bar" style="--bar-height:3px;--bar-color:var(--line)"></div>'}</div>
-          <span class="mood-bar-value">${rating ? `${rating}/5` : "—"}</span>
-          <span class="mood-chart-day">${escHtml(date)}</span>
-        </div>`;
-      }).join("");
-    } else {
-      moodGraphVisual.className = "mood-graph-visual mood-graph-dots";
-      moodGraphVisual.innerHTML = recent.map(entry => {
-        const rating = Math.max(0,Math.min(5,Number(entry.dayRating)||0));
-        const color = moodColors[entry.mood] || "#e58a78";
-        const date = new Date(entry.createdAt).toLocaleDateString(undefined,{weekday:"short"});
-        const dots = Array.from({length:5},(_,i)=>`<span class="mood-rating-dot ${i < rating ? "filled" : ""}" style="--dot-color:${color}"></span>`).join("");
-        return `<div class="mood-dot-column" title="${escHtml(entry.mood || "Mood check-in")}: ${rating ? `${rating} out of 5` : "no day rating"}">
-          <div class="mood-dot-stack">${dots}</div><span class="mood-dot-day">${escHtml(date)}</span>
-        </div>`;
-      }).join("");
-    }
-  };
-  const renderMoods = () => {
-    if (!historyRoot) return;
-    const allEntries = readMoods();
-    const entries = [...allEntries].sort((a,b)=>b.createdAt-a.createdAt).slice(0,14);
-    historyRoot.innerHTML = entries.length ? entries.map(e=>{
-      const details = [
-        e.healthyEating ? `Eating: ${e.healthyEating}` : "",
-        e.dayRating ? `Day: ${"★".repeat(e.dayRating)}${"☆".repeat(5-e.dayRating)}` : "",
-        e.sleep ? `Sleep: ${e.sleep}` : "",
-        e.hydration ? `Hydration: ${e.hydration}` : ""
-      ].filter(Boolean);
-      return `<article class="mood-entry" data-mood-id="${escHtml(e.id)}"><div class="mood-entry-emoji">${moodNames[e.mood] || "🌿"}</div><div><strong>${escHtml(e.mood)}</strong><time>${new Date(e.createdAt).toLocaleString()}</time><p>${escHtml(e.note || "")}</p>${details.length?`<div class="mood-entry-details">${details.map(d=>`<span class="mood-entry-chip">${escHtml(d)}</span>`).join("")}</div>`:""}</div><button class="mood-delete" type="button" data-delete-mood="${escHtml(e.id)}" aria-label="Delete mood entry">×</button></article>`;
-    }).join("") : '<p class="empty-stories">Your saved mood check-ins will appear here.</p>';
-    renderMoodGraph(allEntries);
-  };
-  moodGraphToggle?.addEventListener("click",()=>{
-    moodGraphMode = moodGraphMode === "graph" ? "dots" : "graph";
-    renderMoodGraph(readMoods());
-  });
-  const updateSaveState = () => { const save=document.getElementById("saveMood"); if(save)save.disabled=!selectedMood; };
-  const wireChoiceGroup = (selector, attribute, setValue) => {
-    document.querySelectorAll(selector).forEach(button => button.addEventListener("click",()=>{
-      setValue(button.dataset[attribute]);
-      button.parentElement.querySelectorAll(selector).forEach(b=>b.classList.toggle("selected",b===button));
-      updateSaveState();
-    }));
-  };
-  moodButtons.forEach(button=>button.addEventListener("click",()=>{
-    selectedMood=button.dataset.trackerMood;
-    moodButtons.forEach(b=>b.classList.toggle("selected",b===button));
-    updateSaveState();
-  }));
-  wireChoiceGroup("[data-healthy]","healthy",v=>selectedHealthy=v);
-  wireChoiceGroup("[data-sleep]","sleep",v=>selectedSleep=v);
-  wireChoiceGroup("[data-hydration]","hydration",v=>selectedHydration=v);
-  document.querySelectorAll("#dayRating [data-rating]").forEach(button=>{
-    button.addEventListener("click",()=>{
-      selectedRating=Number(button.dataset.rating);
-      document.querySelectorAll("#dayRating [data-rating]").forEach(b=>{
-        b.classList.toggle("selected",Number(b.dataset.rating)<=selectedRating);
-        b.setAttribute("aria-checked",String(Number(b.dataset.rating)===selectedRating));
-      });
-      const caption=document.getElementById("ratingCaption");
-      if(caption)caption.textContent=`${selectedRating} out of 5 stars`;
-    });
-  });
-  document.getElementById("moodTrackerForm")?.addEventListener("submit", async e=>{
-    e.preventDefault(); if(!selectedMood)return;
-    const entries=readMoods();
-    const today=new Date().toDateString();
-    const existing=entries.findIndex(x=>new Date(x.createdAt).toDateString()===today);
-    const entry={
-      id:existing>=0?entries[existing].id:String(Date.now()),
-      mood:selectedMood, healthyEating:selectedHealthy, dayRating:selectedRating,
-      sleep:selectedSleep, hydration:selectedHydration,
-      note:document.getElementById("moodNote").value.trim().slice(0,500), createdAt:Date.now()
-    };
-    if(existing>=0)entries[existing]=entry;else entries.push(entry);
-    writeMoods(entries);renderMoods();
-
-    if (typeof _supabase !== "undefined") {
-      try {
-        const { data: { session } } = await _supabase.auth.getSession();
-        await _supabase.from("mood_entries").upsert({
-          id: entry.id,
-          user_id: session?.user?.id || null,
-          mood: entry.mood,
-          rating: entry.dayRating || null,
-          healthy: entry.healthyEating || null,
-          sleep: entry.sleep || null,
-          hydration: entry.hydration || null,
-          note: entry.note || null,
-          created_at: new Date(entry.createdAt).toISOString()
-        });
-      } catch (err) {
-        console.warn("Error saving mood to Supabase:", err);
-      }
-    }
-
-    feedback.textContent="Today's mood and wellbeing check-in have been saved.";
-  });
-  historyRoot?.addEventListener("click", async e=>{
-    const btn=e.target.closest("[data-delete-mood]");if(!btn)return;
-    const deleteId = btn.dataset.deleteMood;
-    writeMoods(readMoods().filter(x=>x.id!==deleteId));renderMoods();
-    if (typeof _supabase !== "undefined") {
-      try { await _supabase.from("mood_entries").delete().eq("id", deleteId); } catch(err){}
-    }
-  });
-  document.getElementById("clearMoodHistory")?.addEventListener("click", async ()=>{
-    if(confirm("Clear all mood tracker entries saved in this browser?")){
-      writeMoods([]);renderMoods();feedback.textContent="Mood history cleared.";
-      if (typeof _supabase !== "undefined") {
-        try {
-          const { data: { session } } = await _supabase.auth.getSession();
-          if (session?.user?.id) {
-            await _supabase.from("mood_entries").delete().eq("user_id", session.user.id);
-          }
-        } catch(err){}
-      }
-    }
-  });
-  renderMoods();
-  syncMoodsFromSupabase();
-})();
-</script>
-
 <script>
 (() => {
   const themeButton = document.getElementById("themeToggle");
@@ -3002,24 +2600,27 @@ const accountModal = document.getElementById("accountModal");
   };
   document.querySelectorAll("[data-tool-route]").forEach(link => {
     link.addEventListener("click", event => {
-      if (link.dataset.toolRoute === "mood-tracker") {
+      const route = link.dataset.toolRoute;
+      if (route === "mood-tracker") {
         event.preventDefault();
         closeDropdown();
         window.location.href = "mood-tracker.html";
         return;
       }
-      if (link.dataset.toolRoute === "schedule") {
+      if (route === "schedule") {
         event.preventDefault();
         closeDropdown();
         window.location.href = "schedule-maker.html";
         return;
       }
-      const target = focusModal;
-      if (!target) return;
-      event.preventDefault();
-      closeDropdown();
-      showModal(target);
-      target.querySelector(".tools-close")?.focus();
+      if (route === "focus") {
+        const target = focusModal;
+        if (!target) return;
+        event.preventDefault();
+        closeDropdown();
+        showModal(target);
+        target.querySelector(".tools-close")?.focus();
+      }
     });
   });
   document.getElementById("closeTools")?.addEventListener("click", () => hideModal(scheduleModal));
@@ -3072,102 +2673,8 @@ const accountModal = document.getElementById("accountModal");
 </script>
 
 
-<script>
-(() => {
-  window.addEventListener("message", event => {
-    if (!event.data || event.data.type !== "unsaid-navigate-home") return;
-    const sectionFrame = document.getElementById("checkinFrame") ||
-                        document.getElementById("supportFrame") ||
-                        document.querySelector(".checkin-modal-frame");
-    // File URLs can report an opaque origin in Safari, so validate the sender
-    // by its iframe window rather than relying on event.origin.
-    if (sectionFrame && event.source !== sectionFrame.contentWindow) return;
-    window.location.assign(new URL("index.html", window.location.href).href);
-  });
-})();
-</script>
 
-
-
-<aside class="cookie-consent" id="cookieConsent" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" aria-hidden="true"><h2 id="cookieTitle">Your cookie choices</h2><p id="cookieDescription">Choose whether to allow optional cookies. Essential storage keeps site features and your preferences working.</p><div class="cookie-actions"><button class="cookie-primary" type="button" data-cookie-choice="all">Accept all</button><button type="button" data-cookie-choice="essential">Reject all</button><button type="button" id="cookieSettingsButton">Cookie settings</button></div><div class="cookie-settings" id="cookieSettings" hidden><p>Essential storage is always on. Optional analytics cookies: <label><input type="checkbox" id="analyticsConsent"> Allow analytics</label></p><button type="button" data-cookie-choice="settings">Save settings</button></div></aside><script id="cookie-consent-controller">(()=>{const box=document.getElementById("cookieConsent");if(!box)return;const settings=document.getElementById("cookieSettings");let saved=null;try{saved=localStorage.getItem("unsaid-cookie-consent")}catch{}if(!saved){setTimeout(()=>{box.classList.add("visible");box.setAttribute("aria-hidden","false")},900)}const close=choice=>{try{localStorage.setItem("unsaid-cookie-consent",JSON.stringify(choice))}catch{}box.classList.add("leaving");box.classList.remove("visible");box.setAttribute("aria-hidden","true");setTimeout(()=>box.remove(),230)};document.getElementById("cookieSettingsButton")?.addEventListener("click",()=>{settings.hidden=!settings.hidden});box.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>{const kind=button.dataset.cookieChoice;close({choice:kind,analytics:kind==="all"||(kind==="settings"&&document.getElementById("analyticsConsent").checked)})}))})();</script><script id="homepage-slideshow-controller">
-(()=>{
-  const panels=[...document.querySelectorAll(".hero-art .slideshow-photo")];
-  if(!panels.length)return;
-  const sourceImages=[
-    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85",
-    "https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=900&q=85",
-    "https://media.newindianexpress.com/TNIE/import/2024/1/13/original/DDA1.jpg?auto=format%2Ccompress%26enlarge=true%26fit=max%26h=675%26w=1200",
-    "https://sandipanigroup.in/admin/uploads/courses/1781354027_b6.jpg",
-    "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85",
-    "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85"
-  ];
-  const fileKey=url=>{const parsed=new URL(url,location.href);return parsed.pathname.toLowerCase()};
-  const images=[...new Map(sourceImages.map(url=>[fileKey(url),url])).values()];
-  const current=images.slice(0,panels.length);
-  if(current.length<panels.length)return;
-  let timer=null,paused=false,busy=false,seen=new Set(current.map(fileKey));
-  panels.forEach(panel=>panel.setAttribute("aria-busy","true"));
-  const loadImage=url=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(url);img.onerror=reject;img.src=url});
-  const schedule=()=>{clearTimeout(timer);if(!paused&&!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setTimeout(advance,3000+Math.random()*2000)};
-  const loadInitialImages=async()=>{
-    await Promise.all(current.map(async(url,index)=>{
-      const panel=panels[index];
-      try{
-        await loadImage(url);
-        panel.style.setProperty("--slide-image",`url("${url}")`);
-        panel.classList.remove("is-loading");
-      }catch{
-        panel.classList.remove("is-loading");
-        panel.classList.add("image-unavailable");
-      }
-      panel.setAttribute("aria-busy","false");
-    }));
-    schedule();
-  };
-  const advance=async()=>{
-    if(busy||paused)return;
-    busy=true;
-    const indexes=[...panels.keys()].sort(()=>Math.random()-.5).slice(0,Math.random()<.3&&panels.length>1?2:1);
-    const occupied=new Set(current.map(fileKey));
-    let available=images.filter(url=>!occupied.has(fileKey(url))&&!seen.has(fileKey(url)));
-    if(!available.length){seen=new Set(current.map(fileKey));available=images.filter(url=>!occupied.has(fileKey(url)))}
-    const updates=[];
-    for(const index of indexes){
-      available=images.filter(url=>!occupied.has(fileKey(url))&&!seen.has(fileKey(url)));
-      if(!available.length)break;
-      const choice=Math.floor(Math.random()*available.length),url=available[choice];
-      available.splice(choice,1);
-      try{await loadImage(url)}catch{seen.add(fileKey(url));continue}
-      occupied.delete(fileKey(current[index]));
-      occupied.add(fileKey(url));
-      seen.add(fileKey(url));
-      updates.push({index,url});
-    }
-    if(updates.length){
-      updates.forEach(({index,url})=>{panels[index].style.setProperty("--next-image",`url("${url}")`);panels[index].classList.add("fading")});
-      setTimeout(()=>{
-        updates.forEach(({index,url})=>{
-          const panel=panels[index];
-          panel.classList.add("resetting");
-          current[index]=url;
-          panel.style.setProperty("--slide-image",`url("${url}")`);
-          panel.classList.remove("fading");
-        });
-        requestAnimationFrame(()=>requestAnimationFrame(()=>{
-          updates.forEach(({index})=>panels[index].classList.remove("resetting"));
-          busy=false;schedule();
-        }));
-      },740);
-    }else{busy=false;schedule()}
-  };
-  const art=panels[0].parentElement;
-  art.addEventListener("mouseenter",()=>{paused=true;clearTimeout(timer)});
-  art.addEventListener("mouseleave",()=>{paused=false;schedule()});
-  art.addEventListener("focusin",()=>{paused=true;clearTimeout(timer)});
-  art.addEventListener("focusout",()=>{paused=false;schedule()});
-  setTimeout(()=>{void loadInitialImages()},700);
-})();
-</script><script id="tools-exit-and-page-transition-controller">
+<aside class="cookie-consent" id="cookieConsent" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" aria-hidden="true"><h2 id="cookieTitle">Your cookie choices</h2><p id="cookieDescription">Choose whether to allow optional cookies. Essential storage keeps site features and your preferences working.</p><div class="cookie-actions"><button class="cookie-primary" type="button" data-cookie-choice="all">Accept all</button><button type="button" data-cookie-choice="essential">Reject all</button><button type="button" id="cookieSettingsButton">Cookie settings</button></div><div class="cookie-settings" id="cookieSettings" hidden><p>Essential storage is always on. Optional analytics cookies: <label><input type="checkbox" id="analyticsConsent"> Allow analytics</label></p><button type="button" data-cookie-choice="settings">Save settings</button></div></aside><script id="cookie-consent-controller">(()=>{const box=document.getElementById("cookieConsent");if(!box)return;const settings=document.getElementById("cookieSettings");let saved=null;try{saved=localStorage.getItem("unsaid-cookie-consent")}catch{}if(!saved){setTimeout(()=>{box.classList.add("visible");box.setAttribute("aria-hidden","false")},900)}const close=choice=>{try{localStorage.setItem("unsaid-cookie-consent",JSON.stringify(choice))}catch{}box.classList.add("leaving");box.classList.remove("visible");box.setAttribute("aria-hidden","true");setTimeout(()=>box.remove(),230)};document.getElementById("cookieSettingsButton")?.addEventListener("click",()=>{settings.hidden=!settings.hidden});box.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>{const kind=button.dataset.cookieChoice;close({choice:kind,analytics:kind==="all"||(kind==="settings"&&document.getElementById("analyticsConsent").checked)})}))})();</script><script id="tools-exit-and-page-transition-controller">
 (()=>{
  const menu=document.getElementById('toolsDropdown'),trigger=document.getElementById('openTools');let closingTimer;
  const close=()=>{if(!menu||menu.hidden)return;clearTimeout(closingTimer);menu.classList.add('is-closing');trigger?.setAttribute('aria-expanded','false');closingTimer=setTimeout(()=>{menu.hidden=true;menu.classList.remove('is-closing')},360)};
@@ -3178,6 +2685,8 @@ const accountModal = document.getElementById("accountModal");
 </script>
 <script src="assets/account-entry-motion.js"></script>
 <script src="assets/pull-refresh.js?v=11"></script>
-<script src="assets/theme-crossfade.js?v=2"></script><script src="assets/popup-fades.js?v=8"></script>  <script src="assets/site-loading.js?v=1"></script>
+<script src="assets/theme-crossfade.js?v=1"></script><script src="assets/popup-fades.js?v=9"></script>  <script src="assets/site-loading.js?v=1"></script>
+  <script src="./assets/pwa-install.js" defer></script>
+  <script src="./assets/password-suggestion.js" defer></script>
 </body>
 </html>
