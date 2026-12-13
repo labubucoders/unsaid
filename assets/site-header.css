@@ -288,14 +288,14 @@ html[data-theme="dark"] .account-auth-card .account-close{color:#c7bdca}
 .top.is-scrolled .brand-lockup{
  position:absolute;
  left:50%;
- top:calc(50% + 3px);
+ top:50%;
  align-items:center;
  margin:0;
  transform:translate(-50%,-50%);
 }
 .top.is-scrolled .brand-lockup .brand{color:#fff;font-size:2rem}
 .top .brand-lockup .brand{transition:font-size .18s ease,color .18s ease}
-.top.is-scrolled .brand-tagline{opacity:0;transform:translateY(-3px);visibility:hidden}
+.top.is-scrolled .brand-tagline{display:none}
 .top .brand-tagline{transition:opacity .18s ease,transform .18s ease,visibility .18s}
 .top.is-scrolled .links{flex:0 1 auto;justify-content:flex-start;gap:clamp(6px,1.15vw,18px);min-width:0;margin-right:auto;color:#f7f5f8}
 .top.is-scrolled .links>a,.top.is-scrolled .nav-text-button{border-radius:999px;transition:color .18s ease,background-color .18s ease}
@@ -354,7 +354,7 @@ html[data-theme="dark"] .account-auth-card .account-close{color:#c7bdca}
  .top.is-scrolled .theme-toggle{position:static;top:auto;right:auto;transform:none}
  .top.is-scrolled .brand-lockup{
   left:50%;
-  top:calc(50% + 3px);
+  top:50%;
   max-width:calc(100vw - 250px);
   transform:translate(-50%,-50%);
  }
