@@ -45,8 +45,8 @@
 @keyframes page-crossfade-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.tools-dropdown:not([hidden]),.tools-dropdown.is-closing{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site-header.css?v=14">
-<link rel="stylesheet" href="assets/popup-fades.css?v=3">
+<link rel="stylesheet" href="assets/site-header.css?v=33">
+<link rel="stylesheet" href="assets/popup-fades.css?v=4">
   <link rel="stylesheet" href="assets/site-loading.css?v=1">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#f47d72">
@@ -66,25 +66,27 @@
   <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
 </button>
 </div>
-<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a><a href="resources.html">Resources</a><a href="rights.html">Rights</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
+<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
   <button class="nav-text-button tools-trigger" id="openTools" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdown">
-    Tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+    Tools
   </button>
   <div class="tools-dropdown" id="toolsDropdown" hidden>
-<a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker"><span class="tools-dropdown-number">01</span><span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
-<a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule"><span class="tools-dropdown-number">02</span><span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
-<a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus"><span class="tools-dropdown-number">03</span><span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
+<a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker"><span class="tools-dropdown-number">01</span><span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span></a>
+<a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule"><span class="tools-dropdown-number">02</span><span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span></a>
+<a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus"><span class="tools-dropdown-number">03</span><span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span></a>
+<a href="resources.html" class="tools-dropdown-link" data-tool-route="resources"><span class="tools-dropdown-number">04</span><span class="tools-dropdown-copy"><strong>Resources</strong><small>Explore wellbeing and support resources.</small></span></a>
+<a href="rights.html" class="tools-dropdown-link" data-tool-route="rights"><span class="tools-dropdown-number">05</span><span class="tools-dropdown-copy"><strong>Rights</strong><small>Learn about student rights and safety.</small></span></a>
 </div>
 </div></nav>
 <div class="header-actions">
-<button class="account-btn" id="openAccount" type="button" aria-label="Account" title="Account">
+<button class="account-btn" id="openAccount" type="button" aria-label="Log in" title="Log in">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.8-3.6 3.2-5.4 7.2-5.4s6.4 1.8 7.2 5.4"></path></svg>
 </button>
 <a class="nav-btn" href="wellbeing-checkin.html">Check-in</a>
 </div>
 </div>
 </header>
-<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> › </span><span aria-current="page">Student rights and safety in India</span></nav>
+<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">  </span><span aria-current="page">Student rights and safety in India</span></nav>
 <main>
   <section class="intro"><div class="wrap">
     <div class="intro-row"><div><div class="eyebrow">Student rights · India</div><h1>Know your rights.<br>Know where to turn.</h1><p>A simple guide to school, college and hostel rights, plus practical ways to raise a concern. You deserve to learn and live with dignity, safety and respect.</p></div><div class="intro-note">This is general information, not legal advice. Rules can vary by age, state, institution and situation.</div></div>
@@ -111,11 +113,11 @@
   <section class="support" id="get-help"><div class="wrap">
     <div class="support-head"><div><div class="eyebrow">Official links & support</div><h2>Where to turn for help</h2></div><p>Use official sources for current rules and complaint routes.</p></div>
     <div class="support-grid">
-      <article class="support-card"><h3>UGC</h3><p>Higher-education regulations and student grievance information.</p><a href="https://www.ugc.gov.in/" target="_blank" rel="noopener noreferrer">ugc.gov.in ↗</a></article>
-      <article class="support-card"><h3>National Commission for Protection of Child Rights</h3><p>Child-rights information and complaint mechanisms.</p><a href="https://ncpcr.gov.in/" target="_blank" rel="noopener noreferrer">ncpcr.gov.in ↗</a></article>
-      <article class="support-card"><h3>Child Helpline</h3><p>For children needing care, protection or assistance.</p><div class="number">1098</div><a href="https://www.childlineindia.org/" target="_blank" rel="noopener noreferrer">Childline information ↗</a></article>
-      <article class="support-card"><h3>Anti-ragging</h3><p>National anti-ragging portal and complaint information for higher education.</p><a href="https://www.antiragging.in/" target="_blank" rel="noopener noreferrer">antiragging.in ↗</a></article>
-      <article class="support-card"><h3>Women Helpline</h3><p>181 is available in participating states/UTs; availability and routing may vary.</p><div class="number">181</div><a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">Check government service information ↗</a></article>
+      <article class="support-card"><h3>UGC</h3><p>Higher-education regulations and student grievance information.</p><a href="https://www.ugc.gov.in/" target="_blank" rel="noopener noreferrer">ugc.gov.in </a></article>
+      <article class="support-card"><h3>National Commission for Protection of Child Rights</h3><p>Child-rights information and complaint mechanisms.</p><a href="https://ncpcr.gov.in/" target="_blank" rel="noopener noreferrer">ncpcr.gov.in </a></article>
+      <article class="support-card"><h3>Child Helpline</h3><p>For children needing care, protection or assistance.</p><div class="number">1098</div><a href="https://www.childlineindia.org/" target="_blank" rel="noopener noreferrer">Childline information </a></article>
+      <article class="support-card"><h3>Anti-ragging</h3><p>National anti-ragging portal and complaint information for higher education.</p><a href="https://www.antiragging.in/" target="_blank" rel="noopener noreferrer">antiragging.in </a></article>
+      <article class="support-card"><h3>Women Helpline</h3><p>181 is available in participating states/UTs; availability and routing may vary.</p><div class="number">181</div><a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">Check government service information </a></article>
     </div>
     <p class="support-foot">Helpline availability and service arrangements can vary. Check the linked official source for current information.</p>
   </div></section>
@@ -155,13 +157,13 @@
     <div class="eyebrow">YOUR SPACE · UNSAID.</div>
     <h2 id="accountTitle">Your space.</h2>
     <p class="account-intro">Sign in or create an account from the Unsaid homepage to keep your experience together.</p>
-    <a class="nav-btn shared-account-continue" href="index.html?account=1">Continue to sign in ↗</a>
+    <a class="nav-btn shared-account-continue" href="index.html?account=1">Continue to sign in </a>
   </div>
 </div>
 
 <script src="assets/account-entry-motion.js"></script>
 <script src="assets/pull-refresh.js?v=11"></script>
-<script src="assets/theme-crossfade.js?v=1"></script><script src="assets/popup-fades.js?v=6"></script>  <script src="assets/site-loading.js?v=1"></script>
+<script src="assets/theme-crossfade.js?v=2"></script><script src="assets/popup-fades.js?v=12"></script>  <script src="assets/site-loading.js?v=1"></script>
   <script src="./assets/pwa-install.js" defer></script>
 </body>
 </html>

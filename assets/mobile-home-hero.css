@@ -1,5 +1,7 @@
 @media (max-width: 650px) {
   #home > .hero {
+    min-height: calc(100vh - 60px);
+    min-height: calc(100svh - 60px);
     padding: 12px 0 16px;
   }
 
@@ -37,8 +39,8 @@
 
   #home > .hero .hero-art {
     width: 100%;
-    height: clamp(130px, 22vh, 176px);
-    min-height: 0;
+    height: 340px;
+    min-height: 340px;
     margin: 12px auto 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -73,7 +75,8 @@
   }
 
   #home > .hero .hero-art {
-    height: 128px;
+    height: 340px;
+    min-height: 340px;
     margin-top: 8px;
   }
 

@@ -4,7 +4,7 @@
 [role="dialog"],.modal-window,.schedule-modal-backdrop,.mood-delete-dialog{
   transition:opacity .24s cubic-bezier(.22,.61,.36,1)!important;
 }
-.popup-fade-entering,.popup-fade-leaving{
+.popup-fade-entering:not(#navLinks),.popup-fade-leaving:not(#navLinks){
   opacity:0!important;
   pointer-events:none!important;
   animation:none!important;
@@ -57,7 +57,7 @@
   pointer-events:none!important;
 }
 #toolsDropdown:not([hidden]),#toolsDropdown.is-closing,
-#toolsDropdown .tools-dropdown-link,#navLinks.open,
+#navLinks.open,
 #standaloneToolsMenu:not([hidden]){
   animation:none!important;
 }

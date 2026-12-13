@@ -625,8 +625,8 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
 @keyframes page-crossfade-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.tools-dropdown:not([hidden]),.tools-dropdown.is-closing{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site-header.css?v=14">
-<link rel="stylesheet" href="assets/popup-fades.css?v=3">
+<link rel="stylesheet" href="assets/site-header.css?v=33">
+<link rel="stylesheet" href="assets/popup-fades.css?v=4">
   <link rel="stylesheet" href="assets/site-loading.css?v=1">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#f47d72">
@@ -646,32 +646,34 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
   <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
 </button>
 </div>
-<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a><a href="resources.html">Resources</a><a href="rights.html">Rights</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
+<nav class="links" id="navLinks"><a href="blog.html">Unsaid</a><a href="quiet-room.html">Virtual Quiet Room</a><div class="nav-tools" id="navTools">
   <button class="nav-text-button tools-trigger" id="openTools" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdown">
-    Tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+    Tools
   </button>
   <div class="tools-dropdown" id="toolsDropdown" hidden>
-<a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker"><span class="tools-dropdown-number">01</span><span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
-<a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule"><span class="tools-dropdown-number">02</span><span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
-<a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus"><span class="tools-dropdown-number">03</span><span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span><span class="tools-dropdown-arrow" aria-hidden="true">↗</span></a>
+<a href="mood-tracker.html" class="tools-dropdown-link" data-tool-route="mood-tracker"><span class="tools-dropdown-number">01</span><span class="tools-dropdown-copy"><strong>Mood tracker</strong><small>Check in with yourself and view your wellbeing history.</small></span></a>
+<a href="schedule-maker.html" class="tools-dropdown-link" data-tool-route="schedule"><span class="tools-dropdown-number">02</span><span class="tools-dropdown-copy"><strong>Schedule maker</strong><small>Plan around commitments, breaks and priorities.</small></span></a>
+<a href="index.html#focus-reset" class="tools-dropdown-link" data-tool-route="focus"><span class="tools-dropdown-number">03</span><span class="tools-dropdown-copy"><strong>Focus reset</strong><small>A short guided pause to reset your attention.</small></span></a>
+<a href="resources.html" class="tools-dropdown-link" data-tool-route="resources"><span class="tools-dropdown-number">04</span><span class="tools-dropdown-copy"><strong>Resources</strong><small>Explore wellbeing and support resources.</small></span></a>
+<a href="rights.html" class="tools-dropdown-link" data-tool-route="rights"><span class="tools-dropdown-number">05</span><span class="tools-dropdown-copy"><strong>Rights</strong><small>Learn about student rights and safety.</small></span></a>
 </div>
 </div></nav>
 <div class="header-actions">
-<button class="account-btn" id="openAccount" type="button" aria-label="Account" title="Account">
+<button class="account-btn" id="openAccount" type="button" aria-label="Log in" title="Log in">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.8-3.6 3.2-5.4 7.2-5.4s6.4 1.8 7.2 5.4"></path></svg>
 </button>
 <a class="nav-btn" href="wellbeing-checkin.html">Check-in</a>
 </div>
 </div>
 </header>
-<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> › </span><span aria-current="page">Student wellbeing check-in</span></nav>
+<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">  </span><span aria-current="page">Student wellbeing check-in</span></nav>
 <main>
 
 <section class="wrap page-intro">
  <div class="eyebrow">unsaid. · GUIDED REFLECTION</div>
  <h1>How are you<br><span>doing today?</span></h1>
  <p>Take a moment to reflect on how things have been going. Your answers help you explore support options that may be useful. This is not a medical assessment or diagnosis.</p>
- <div class="page-linkbar"><a href="index.html">← Back to homepage</a><a href="resources.html">Explore self-guided resources ↗</a><a href="index.html#support">Find professional support ↗</a></div>
+ <div class="page-linkbar"><a href="index.html"> Back to homepage</a><a href="resources.html">Explore self-guided resources </a><a href="index.html#support">Find professional support </a></div>
 </section>
 <section class="checkin-section" id="checkin"><div class="wrap section">
 <div class="checkin-layout">
@@ -687,37 +689,37 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
 <button class="mood" data-mood="Sad"><span>😞</span><b>Sad</b></button>
 <button class="mood" data-mood="Angry"><span>😠</span><b>Angry</b></button>
 <button class="mood" data-mood="Not sure"><span>😑</span><b>Not sure</b></button>
-</div><div class="form-actions"><span class="sub">Your experience is personal.</span><button class="btn" disabled="" id="next1">Continue →</button></div>
+</div><div class="form-actions"><span class="sub">Your experience is personal.</span><button class="btn" disabled="" id="next1">Continue </button></div>
 </div>
 <div class="hidden" id="step2"><h3>In the last 2 weeks, how often have you been bothered by Little interest or pleasure in doing things?</h3>
 <p class="sub">Choose one option. You can skip anything.</p>
 <div class="topic-list" data-question="interest">
 <button class="topic" type="button" data-answer="Not at all">Not at all</button><button class="topic" type="button" data-answer="Several days">Several days</button><button class="topic" type="button" data-answer="More than half the days">More than half the days</button><button class="topic" type="button" data-answer="Nearly every day">Nearly every day</button></div>
-<div class="form-actions"><button class="btn secondary" id="back2">← Back</button><button class="btn" id="next2">Continue →</button></div>
+<div class="form-actions"><button class="btn secondary" id="back2"> Back</button><button class="btn" id="next2">Continue </button></div>
 </div>
 <div class="hidden" id="step3"><h3>In the last 2 weeks, how often have you been bothered by Trouble falling or staying asleep, or sleeping too much?</h3>
 <p class="sub">Choose one option. You can skip anything.</p>
 <div class="topic-list" data-question="sleep">
 <button class="topic" type="button" data-answer="Not at all">Not at all</button><button class="topic" type="button" data-answer="Several days">Several days</button><button class="topic" type="button" data-answer="More than half the days">More than half the days</button><button class="topic" type="button" data-answer="Nearly every day">Nearly every day</button></div>
-<div class="form-actions"><button class="btn secondary" id="back3">← Back</button><button class="btn" id="next3">Continue →</button></div>
+<div class="form-actions"><button class="btn secondary" id="back3"> Back</button><button class="btn" id="next3">Continue </button></div>
 </div>
 <div class="hidden" id="step4"><h3>In the last 2 weeks, how often have you been bothered by Poor appetite or overeating?</h3>
 <p class="sub">Choose one option. You can skip anything.</p>
 <div class="topic-list" data-question="appetite">
 <button class="topic" type="button" data-answer="Not at all">Not at all</button><button class="topic" type="button" data-answer="Several days">Several days</button><button class="topic" type="button" data-answer="More than half the days">More than half the days</button><button class="topic" type="button" data-answer="Nearly every day">Nearly every day</button></div>
-<div class="form-actions"><button class="btn secondary" id="back4">← Back</button><button class="btn" id="next4">Continue →</button></div>
+<div class="form-actions"><button class="btn secondary" id="back4"> Back</button><button class="btn" id="next4">Continue </button></div>
 </div>
 <div class="hidden" id="step5"><h3>In the last 2 weeks, how often have you been bothered by Trouble concentrating on things, such as reading the newspaper or watching television?</h3>
 <p class="sub">Choose one option. You can skip anything.</p>
 <div class="topic-list" data-question="concentration">
 <button class="topic" type="button" data-answer="Not at all">Not at all</button><button class="topic" type="button" data-answer="Several days">Several days</button><button class="topic" type="button" data-answer="More than half the days">More than half the days</button><button class="topic" type="button" data-answer="Nearly every day">Nearly every day</button></div>
-<div class="form-actions"><button class="btn secondary" id="back5">← Back</button><button class="btn" id="next5">Continue →</button></div>
+<div class="form-actions"><button class="btn secondary" id="back5"> Back</button><button class="btn" id="next5">Continue </button></div>
 </div>
 <div class="hidden" id="step6"><h3>In the last 2 weeks, how often have you been bothered by Moving or speaking so slowly that other people could have noticed. Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual?</h3>
 <p class="sub">Choose one option. You can skip anything.</p>
 <div class="topic-list" data-question="movement">
 <button class="topic" type="button" data-answer="Not at all">Not at all</button><button class="topic" type="button" data-answer="Several days">Several days</button><button class="topic" type="button" data-answer="More than half the days">More than half the days</button><button class="topic" type="button" data-answer="Nearly every day">Nearly every day</button></div>
-<div class="form-actions"><button class="btn secondary" id="back6">← Back</button><button class="btn" id="next6">Continue →</button></div>
+<div class="form-actions"><button class="btn secondary" id="back6"> Back</button><button class="btn" id="next6">Continue </button></div>
 </div>
 <div class="hidden" id="step7"><h3>Are you feeling safe right now?</h3><p class="sub">This is an optional safety check. Choose the response that feels closest.</p>
 <div class="next-list" id="safetyChoices">
@@ -731,14 +733,14 @@ html[data-theme="dark"] .nav .links a[aria-current="page"] {
 </div>
 <h3 style="margin-top:24px">What kind of next step feels right?</h3><p class="sub">Choose the type of support you would like to explore.</p>
 <div class="next-list" id="nextChoices"><button class="next-choice" data-need="Self-guided ideas"><b>🌱 Self-guided ideas</b><small>Activities I can try myself</small></button><button class="next-choice" data-need="Talk to someone I trust"><b>💬 Talk to someone</b><small>A trusted person or peer</small></button><button class="next-choice" data-need="Professional support"><b>🧭 Professional support</b><small>Counselling or mental health care</small></button><button class="next-choice" data-need="Explore all options"><b>✦ Explore all options</b><small>Show me different pathways</small></button></div>
-<div class="form-actions"><button class="btn secondary" id="back7">← Back</button><button class="btn" disabled="" id="finish">See my next steps →</button></div>
+<div class="form-actions"><button class="btn secondary" id="back7"> Back</button><button class="btn" disabled="" id="finish">See my next steps </button></div>
 </div>
 <div class="hidden" id="result"></div>
 </div>
 </div>
 </div></section>
 <section class="wrap page-bottom">
- <div class="note-box"><b>Need immediate support?</b> In India, call emergency services on <a href="tel:112">112</a> if you are in immediate danger. Tele-MANAS: <a href="tel:14416">14416</a>. <a href="index.html#support">View all support options ↗</a></div>
+ <div class="note-box"><b>Need immediate support?</b> In India, call emergency services on <a href="tel:112">112</a> if you are in immediate danger. Tele-MANAS: <a href="tel:14416">14416</a>. <a href="index.html#support">View all support options </a></div>
 </section>
 
 <section class="seo-related" aria-label="Related student wellbeing tools"><h2>Explore more student support</h2><div><a href="index.html">Student wellbeing support</a><a href="mood-tracker.html">Student mood tracker</a><a href="resources.html">Student wellbeing resources</a><a href="quiet-room.html">Virtual quiet room</a><a href="blog.html">Student wellbeing stories</a><a href="unsaid.html">Student wellbeing community</a><a href="hostel-survival.html">Hostel life support for students</a><a href="rights.html">Student rights and safety in India</a><a href="schedule-maker.html">Student schedule maker</a><a href="conversation-builder.html">Conversation builder</a><a href="about.html">About Unsaid</a><a href="contact.html">Contact</a></div></section>
@@ -808,14 +810,14 @@ $("#finish").onclick = () => {
   const frequentCount = Object.values(state.answers).filter(v => v === "More than half the days" || v === "Nearly every day").length;
   const suggestProfessionalSupport = frequentCount >= 3;
   const urgentSafety = state.safety === "no" || state.safety === "unsure";
-  const professionalPrompt = suggestProfessionalSupport ? `<div class="support-prompt"><div class="eyebrow">A KIND NEXT STEP</div><h4>Consider speaking with a mental health professional.</h4><p>You selected frequent difficulties across several areas. This short reflection is not a validated diagnostic test and cannot determine whether you have depression or how severe it may be. Still, you deserve support, and speaking with a qualified therapist or doctor soon may help.</p><a class="btn" href="https://www.amahahealth.com/" target="_blank" rel="noopener">Explore therapists at Amaha ↗</a></div>` : "";
-  const safetyPrompt = urgentSafety ? `<div class="support-prompt urgent-prompt"><div class="eyebrow">IMMEDIATE SUPPORT</div><h4>Please connect with a person who can support you now.</h4><p>If you may be in immediate danger or cannot keep yourself safe, call <a href="tel:112">112</a> in India or go to the nearest emergency department. You can also call <a href="tel:14416">Tele-MANAS at 14416</a>. Ask someone you trust to stay with you. Amaha can be explored for ongoing professional care, but it is not an emergency service.</p><a href="https://www.amahahealth.com/" target="_blank" rel="noopener">Explore Amaha professional care ↗</a></div>` : "";
+  const professionalPrompt = suggestProfessionalSupport ? `<div class="support-prompt"><div class="eyebrow">A KIND NEXT STEP</div><h4>Consider speaking with a mental health professional.</h4><p>You selected frequent difficulties across several areas. This short reflection is not a validated diagnostic test and cannot determine whether you have depression or how severe it may be. Still, you deserve support, and speaking with a qualified therapist or doctor soon may help.</p><a class="btn" href="https://www.amahahealth.com/" target="_blank" rel="noopener">Explore therapists at Amaha </a></div>` : "";
+  const safetyPrompt = urgentSafety ? `<div class="support-prompt urgent-prompt"><div class="eyebrow">IMMEDIATE SUPPORT</div><h4>Please connect with a person who can support you now.</h4><p>If you may be in immediate danger or cannot keep yourself safe, call <a href="tel:112">112</a> in India or go to the nearest emergency department. You can also call <a href="tel:14416">Tele-MANAS at 14416</a>. Ask someone you trust to stay with you. Amaha can be explored for ongoing professional care, but it is not an emergency service.</p><a href="https://www.amahahealth.com/" target="_blank" rel="noopener">Explore Amaha professional care </a></div>` : "";
   $("#result").innerHTML = `<div class="result"><div class="eyebrow">YOUR NEXT-STEP GUIDE</div><h4>Thanks for checking in.</h4>
     <p>Thank you for taking a moment to reflect. These responses are for personal reflection only. They are not scored, and they cannot identify or diagnose a mental health condition.</p>
     <p><b>How you're feeling:</b> ${esc(state.mood.join(", ") || "Not selected")}<br><b>Reflection responses:</b><br>${Object.entries(state.answers).map(([k,v])=>`${esc(({interest:"Interest or pleasure",sleep:"Sleep",appetite:"Appetite",concentration:"Concentration",movement:"Movement or restlessness"})[k] || k)}: ${esc(v)}`).join("<br>") || "No questions answered"}<br><b>Preferred next step:</b> ${esc(state.need)}</p>
     ${professionalPrompt}
     ${safetyPrompt}
-    ${choices.map(c=>`<p><b>${c[0]}</b><br>${c[1]}<br><a href="${c[2]}">Explore this option ↗</a></p>`).join("")}
+    ${choices.map(c=>`<p><b>${c[0]}</b><br>${c[1]}<br><a href="${c[2]}">Explore this option </a></p>`).join("")}
     <p>If distress is persistent, worsening or affecting daily life, consider speaking with a qualified professional. This check-in is not a diagnosis.</p>
     <button class="btn" id="restart">Start a new check-in</button></div>`;
   for (let i=1; i<=7; i++) $("#step"+i).classList.add("hidden");
@@ -968,12 +970,12 @@ $("#finish").onclick = () => {
     <div class="eyebrow">YOUR SPACE · UNSAID.</div>
     <h2 id="accountTitle">Your space.</h2>
     <p class="account-intro">Sign in or create an account from the Unsaid homepage to keep your experience together.</p>
-    <a class="nav-btn shared-account-continue" href="index.html?account=1">Continue to sign in ↗</a>
+    <a class="nav-btn shared-account-continue" href="index.html?account=1">Continue to sign in </a>
   </div>
 </div>
 
 <script src="assets/account-entry-motion.js"></script>
 <script src="assets/pull-refresh.js?v=11"></script>
-<script src="assets/theme-crossfade.js?v=1"></script><script src="assets/popup-fades.js?v=6"></script>  <script src="assets/site-loading.js?v=1"></script>
+<script src="assets/theme-crossfade.js?v=2"></script><script src="assets/popup-fades.js?v=12"></script>  <script src="assets/site-loading.js?v=1"></script>
   <script src="./assets/pwa-install.js" defer></script>
 </body></html>
