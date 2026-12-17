@@ -9,696 +9,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- jsPDF for 1-Page PDF Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-  <style>
-    /* ============================================================
-       UNSAID. VISUAL THEME & MODAL STYLING
-       ============================================================ */
-    :root {
-      --bg: #FAF7F2;
-      --card-bg: #FFFFFF;
-      --card-subtle: #FDFBF8;
-      --border: #E8E2D9;
-      --border-focus: #EB6A55;
-      --text: #1F1F24;
-      --text-muted: #646369;
-      --text-light: #8E8D94;
-      --coral: #EB6A55;
-      --coral-hover: #DF5742;
-      --coral-tint: #FFF2EF;
-      --coral-border: #F8D5CE;
+  <link rel="stylesheet" href="css/pages/schedule-maker.css">
+<link rel="stylesheet" href="css/seo-breadcrumb.css">
+<link rel="stylesheet" href="css/components.css">
 
-      --badge-busy-bg: #EEF2F6;
-      --badge-break-bg: #FEF7EE;
-      --badge-task-bg: #FFF5F3;
-      --badge-recovery-bg: #FDF2F4;
-      --badge-ease-bg: #F0FDF9;
 
-      --font-serif: 'Newsreader', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --radius-full: 9999px;
-      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-      --shadow-modal: 0 25px 60px -12px rgba(28, 25, 23, 0.35);
-    }
-
-    body.theme-dark {
-      --bg: #141416;
-      --card-bg: #1E1E22;
-      --card-subtle: #24242A;
-      --border: #33333A;
-      --text: #F4F4F6;
-      --text-muted: #B2B2BC;
-      --text-light: #7E7E8A;
-      --coral-tint: #2E1F1D;
-      --coral-border: #4D2C28;
-      --badge-busy-bg: #1E293B;
-      --badge-break-bg: #2F2417;
-      --badge-task-bg: #321D1A;
-      --badge-recovery-bg: #321620;
-      --badge-ease-bg: #102C24;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      font-size: 15px;
-      min-height: 100vh;
-      transition: background-color 0.2s, color 0.2s;
-    }
-
-    /* Minimal Navbar */
-    .site-nav {
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      padding: 16px 24px;
-    }
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .logo-text { font-family: var(--font-serif); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); text-decoration: none; }
-    .coral-dot { color: var(--coral); }
-    .logo-text .coral-dot, .modal-header-title .coral-dot { color: inherit; }
-    .tagline-sub { font-size: 10px; color: var(--text-light); display: block; margin-top: -2px; }
-
-    .nav-right { display: flex; align-items: center; gap: 16px; position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
-    .theme-toggle-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-      width: 36px;
-      height: 36px;
-      cursor: pointer;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    body.theme-light .sun-icon { display: none; }
-    body.theme-dark .moon-icon { display: none; }
-
-    /* Showcase Section */
-    .showcase-section {
-      max-width: 1060px;
-      margin: 48px auto;
-      padding: 0 24px;
-    }
-    .eyebrow-platform {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--coral);
-      margin-bottom: 10px;
-      display: block;
-    }
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: 44px;
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-    .hero-title .coral { color: var(--coral); }
-    .hero-subtext {
-      font-size: 16px;
-      color: var(--text-muted);
-      max-width: 680px;
-      margin-bottom: 36px;
-    }
-
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 28px;
-    }
-    .tool-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .tool-card.card-featured { border-color: var(--coral-border); }
-    .card-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .icon-box {
-      width: 50px;
-      height: 50px;
-      border-radius: var(--radius-md);
-      background: var(--coral-tint);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .badge-pill {
-      background: var(--coral-tint);
-      color: var(--coral);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: var(--radius-full);
-    }
-    .card-heading { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
-    .card-coral-sub { font-size: 16px; color: var(--coral); font-weight: 500; margin-bottom: 16px; }
-    .card-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
-    .card-tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-    .tag {
-      font-size: 12px;
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-    }
-
-    /* Trigger Button */
-    .btn-open-schedule {
-      width: 100%;
-      background-color: var(--coral);
-      color: #FFFFFF;
-      border: none;
-      font-family: var(--font-sans);
-      font-weight: 600;
-      font-size: 15px;
-      padding: 14px 24px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(235, 106, 85, 0.25);
-      transition: background-color 0.15s, transform 0.15s;
-    }
-    .btn-open-schedule:hover {
-      background-color: var(--coral-hover);
-      transform: translateY(-1px);
-    }
-
-    /* ============================================================
-       MODAL BACKDROP & DIALOG (GUARANTEED POPUP)
-       ============================================================ */
-    .schedule-modal-backdrop {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(26, 24, 22, 0.65);
-      backdrop-filter: blur(8px);
-      z-index: 99999;
-      display: none; /* Changed to flex via openScheduleMakerModal() */
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-y: auto;
-    }
-
-    .schedule-modal-backdrop.is-open {
-      display: flex !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-    }
-
-    .modal-window {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 860px;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-modal);
-      overflow: hidden;
-    }
-
-    .modal-header-bar {
-      padding: 18px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      background: var(--card-bg);
-    }
-    .modal-header-title {
-      flex-grow: 1;
-      text-align: center;
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .modal-close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border);
-      background: var(--card-subtle);
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-    .modal-close-btn:hover {
-      background: var(--coral-tint);
-      color: var(--coral);
-      border-color: var(--coral-border);
-    }
-
-    .modal-content-area {
-      padding: 28px 32px;
-      overflow-y: auto;
-    }
-
-    /* Test Presets Bar */
-    .preset-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      margin-bottom: 22px;
-      font-size: 12px;
-    }
-    .preset-chip {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-      padding: 4px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .preset-chip:hover {
-      border-color: var(--coral);
-      color: var(--coral);
-      background: var(--coral-tint);
-    }
-
-    /* Heading inside Modal */
-    .eyebrow-coral {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--coral);
-      margin-bottom: 4px;
-    }
-    .modal-heading-main { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-    .modal-heading-sub { font-size: 32px; font-weight: 500; letter-spacing: -0.02em; color: var(--coral); line-height: 1.15; margin-bottom: 16px; }
-
-    /* Time format */
-    .time-format-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .time-format-label { font-weight: 600; font-size: 14px; }
-    .hint-text, .instruction-text { font-size: 13px; color: var(--text-muted); }
-    .instruction-text { margin-bottom: 24px; }
-
-    /* Inputs */
-    .form-input, .form-select {
-      width: 100%;
-      height: 42px;
-      padding: 8px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text);
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    .form-input:focus, .form-select:focus {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(235, 106, 85, 0.15);
-    }
-    .input-col { display: flex; flex-direction: column; }
-    .input-label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    .caption-sub { font-size: 11px; color: var(--text-light); margin-top: 4px; }
-
-    .grid-3-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    /* Days of Week */
-    .days-row { display: flex; gap: 10px; margin-top: 6px; margin-bottom: 24px; }
-    .circle-day-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s;
-    }
-    .circle-day-btn.active {
-      background-color: var(--coral);
-      border-color: var(--coral);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(235, 106, 85, 0.3);
-    }
-
-    /* Dynamic Tables */
-    .section-wrap { margin-bottom: 24px; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .section-head h3 { font-size: 16px; font-weight: 700; }
-    .section-head p { font-size: 13px; color: var(--text-muted); }
-    .btn-add {
-      background: transparent;
-      border: none;
-      color: var(--coral);
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: var(--radius-sm);
-    }
-    .btn-add:hover { background: var(--coral-tint); }
-
-    .table-headers-3 {
-      display: grid;
-      grid-template-columns: 110px 110px 1fr 38px;
-      gap: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-light);
-      text-transform: uppercase;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 8px;
-    }
-    .table-headers-tasks {
-      display: grid;
-      grid-template-columns: 1fr 110px 130px 38px;
-      gap: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-light);
-      text-transform: uppercase;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 8px;
-    }
-
-    .rows-container { display: flex; flex-direction: column; gap: 8px; }
-    .row-grid-3 { display: grid; grid-template-columns: 110px 110px 1fr 38px; gap: 12px; align-items: center; }
-    .row-grid-tasks { display: grid; grid-template-columns: 1fr 110px 130px 38px; gap: 12px; align-items: center; }
-
-    .btn-delete-row {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--card-subtle);
-      color: var(--coral);
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-delete-row:hover { background: var(--coral-tint); }
-
-    /* Buffer & Callout */
-    .buffer-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
-    .callout-box {
-      background: var(--coral-tint);
-      border-left: 4px solid var(--coral);
-      border-top: 1px solid var(--coral-border);
-      border-right: 1px solid var(--coral-border);
-      border-bottom: 1px solid var(--coral-border);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      margin-bottom: 24px;
-    }
-    .callout-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-
-    /* Build Button */
-    .btn-generate {
-      background-color: var(--coral);
-      color: #FFFFFF;
-      border: none;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 16px;
-      padding: 15px 34px;
-      border-radius: var(--radius-full);
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(235, 106, 85, 0.3);
-      transition: background-color 0.15s, transform 0.15s;
-    }
-    .btn-generate:hover {
-      background-color: var(--coral-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Result Section */
-    .result-area {
-      margin-top: 36px;
-      padding-top: 28px;
-      border-top: 2px dashed var(--border);
-      display: none;
-    }
-    .result-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
-    .stat-bar {
-      display: flex;
-      gap: 16px;
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 16px;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-
-    .timeline-item {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 8px;
-      border-left: 4px solid var(--border);
-    }
-    .timeline-item.busy { border-left-color: #64748B; background: var(--badge-busy-bg); }
-    .timeline-item.break { border-left-color: #D97706; background: var(--badge-break-bg); }
-    .timeline-item.task { border-left-color: var(--coral); background: var(--badge-task-bg); }
-    .timeline-item.recovery { border-left-color: #E11D48; background: var(--badge-recovery-bg); }
-    .timeline-item.ease { border-left-color: #059669; background: var(--badge-ease-bg); }
-
-    .time-range { font-weight: 700; width: 140px; }
-    .activity-name { font-weight: 600; flex-grow: 1; }
-
-    .export-bar {
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      text-align: center;
-      margin-top: 24px;
-    }
-    .export-btns { display: flex; justify-content: center; gap: 14px; margin-bottom: 8px; }
-    .btn-pdf {
-      background: var(--coral);
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-gcal {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 20px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* ===== Schedule result: rows, actions, add, toast, exports ===== */
-    .result-head { align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-    .result-hint { font-size: 13px; color: var(--text-muted); max-width: 320px; text-align: right; }
-    .timeline-item { flex-wrap: wrap; }
-    .tl-time { display: flex; flex-direction: column; min-width: 150px; font-weight: 700; font-size: 14px; line-height: 1.3; }
-    .tl-dur { font-size: 11px; color: var(--text-light); font-weight: 500; }
-    .tl-main { flex: 1 1 180px; min-width: 0; }
-    .tl-title { font-weight: 600; word-break: break-word; }
-    .tl-warn { font-size: 12px; color: #B45309; margin-top: 2px; }
-    body.theme-dark .tl-warn { color: #FBBF24; }
-    .tl-actions { display: flex; gap: 6px; flex-shrink: 0; }
-    .icon-btn {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: var(--card-bg); color: var(--text-muted);
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
-      transition: border-color .15s, color .15s, background .15s;
-    }
-    .icon-btn:hover { border-color: var(--coral); color: var(--coral); }
-    .icon-btn.danger:hover { background: var(--coral-tint); }
-    .btn-add-item {
-      width: 100%; margin-top: 4px; padding: 12px; background: transparent; color: var(--text-muted);
-      border: 1.5px dashed var(--border); border-radius: var(--radius-sm);
-      font: inherit; font-weight: 600; cursor: pointer; transition: border-color .15s, color .15s;
-    }
-    .btn-add-item:hover { border-color: var(--coral); color: var(--coral); }
-    .empty-state {
-      text-align: center; padding: 28px 16px; color: var(--text-muted);
-      border: 1px dashed var(--border); border-radius: var(--radius-md); margin-bottom: 8px;
-    }
-    .export-bar .export-title { font-family: var(--font-serif); font-size: 20px; font-weight: 600; margin-bottom: 4px; }
-    .export-bar .export-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
-    .export-btns { flex-wrap: wrap; align-items: center; }
-    .export-btns button:disabled { opacity: .45; cursor: not-allowed; }
-    .repeat-wrap { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
-    .form-error { color: #DC2626; font-size: 13px; min-height: 18px; margin-top: 4px; }
-    #toast {
-      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
-      background: #1F1F24; color: #fff; padding: 11px 16px; border-radius: var(--radius-full);
-      font-size: 14px; display: flex; align-items: center; gap: 12px;
-      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 100010;
-      box-shadow: 0 10px 30px rgba(0,0,0,.3);
-    }
-    #toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-    #toast button { background: none; border: none; color: #FFB4A8; font: inherit; font-weight: 700; cursor: pointer; }
-    @media (max-width: 600px) {
-      .tl-actions { width: 100%; }
-      .tl-actions .icon-btn { flex: 1; justify-content: center; }
-      .result-hint { text-align: left; }
-      .stat-bar { flex-wrap: wrap; }
-    }
-  
-    .standalone-tools{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70}
-    .standalone-tools>button{border:1px solid var(--border);background:var(--card-bg);color:var(--text-muted);border-radius:999px;padding:8px 15px;font:600 12px var(--font-sans)}
-    #standaloneToolsMenu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:230px;padding:8px;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-modal)}
-    #standaloneToolsMenu[hidden]{display:none!important}
-    #standaloneToolsMenu a{display:block;padding:10px 11px;border-radius:7px;color:var(--text);font-size:12px;text-decoration:none}
-    #standaloneToolsMenu a:hover{background:var(--coral-tint)}
-    @media(max-width:600px){.standalone-tools{left:auto;right:56px;transform:translateY(-50%)}.standalone-tools>button{padding:7px 10px}.logo-text{font-size:25px}.nav-inner{justify-content:flex-start}}
-
-</style>
-<style>
-
-/* Navigation-to-content spacing: halve the standalone tool's top gap. */
-.showcase-section { margin-top: 24px !important; }
-
-</style>
-<style>
-
-/* Unsaid. saturated palette for the standalone Schedule Maker */
-:root {
-  --border-focus: #E6534D !important;
-  --coral: #F0645B !important;
-  --coral-hover: #D9433F !important;
-  --coral-tint: #FFE4DC !important;
-  --coral-border: #F4B7AC !important;
-  --badge-task-bg: #FFE3DD !important;
-  --badge-recovery-bg: #F8DDEA !important;
-  --badge-ease-bg: #D9F4E9 !important;
-  --badge-break-bg: #FFF0D1 !important;
-}
-body.theme-dark {
-  --bg: #151019 !important;
-  --card-bg: #261B2C !important;
-  --card-subtle: #302239 !important;
-  --border: #49364E !important;
-  --border-focus: #FF8278 !important;
-  --text: #F7F0FA !important;
-  --text-muted: #C5B6CC !important;
-  --text-light: #AA99B0 !important;
-  --coral: #FF786D !important;
-  --coral-hover: #FF9B8F !important;
-  --coral-tint: #48283A !important;
-  --coral-border: #754255 !important;
-  --badge-busy-bg: #263346 !important;
-  --badge-break-bg: #46351D !important;
-  --badge-task-bg: #492832 !important;
-  --badge-recovery-bg: #4A2638 !important;
-  --badge-ease-bg: #21463D !important;
-}
-body.theme-light .site-nav {
-  background: linear-gradient(90deg, #FFFAF6, #FFF0E8 55%, #F1E9FF) !important;
-}
-body.theme-dark .site-nav {
-  background: linear-gradient(90deg, #1B1421, #2C1D2F 55%, #20283A) !important;
-}
-body .btn, body button.primary, body .schedule-export-button.primary {
-  background: linear-gradient(135deg, #F36F63 0%, #E84F50 100%) !important;
-  border-color: #E6534D !important;
-  color: #fff !important;
-  box-shadow: 0 7px 18px rgba(224,76,72,.2);
-}
-body.theme-dark .btn, body.theme-dark button.primary, body.theme-dark .schedule-export-button.primary {
-  background: linear-gradient(135deg, #FF8074 0%, #E84E58 100%) !important;
-  border-color: #F06A65 !important;
-  color: #fff !important;
-}
-body .tool-card, body .schedule-editor, body .schedule-day {
-  border-color: rgba(190,111,145,.28);
-}
-body.theme-dark .tool-card, body.theme-dark .schedule-editor, body.theme-dark .schedule-day {
-  border-color: #563E59;
-}
-body .weekday-circle.active {
-  background: #E6534D !important;
-  border-color: #E6534D !important;
-  color: #fff !important;
-}
-body.theme-dark .weekday-circle.active {
-  background: #FF786D !important;
-  border-color: #FF786D !important;
-  color: #24131C !important;
-}
-body.theme-light .recovery-settings {
-  background: linear-gradient(110deg, #FFF4EB, #F8E9FF) !important;
-}
-body.theme-dark .recovery-settings {
-  background: linear-gradient(110deg, #422637, #30243F) !important;
-}
-
-</style>
 
 
 <meta name="description" content="Plan a realistic student study schedule around classes, busy times and breaks. Add tasks, adjust your day and make room for rest with this free schedule maker."><link rel="canonical" href="https://YOUR-DOMAIN.com/schedule-maker.html"><meta name="robots" content="max-image-preview:large, max-snippet:-1"><meta property="og:type" content="website"><meta property="og:title" content="Student Study Schedule Maker | Unsaid"><meta property="og:description" content="Plan a realistic student study schedule around classes, busy times and breaks. Add tasks, adjust your day and make room for rest with this free schedule maker."><meta property="og:url" content="https://YOUR-DOMAIN.com/schedule-maker.html"><meta property="og:image" content="https://YOUR-DOMAIN.com/assets/unsaid-og.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Student Study Schedule Maker | Unsaid"><meta name="twitter:description" content="Plan a realistic student study schedule around classes, busy times and breaks. Add tasks, adjust your day and make room for rest with this free schedule maker."><meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/unsaid-og.svg"><!-- SEO TODO: replace YOUR-DOMAIN.com before deployment. --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://YOUR-DOMAIN.com/#organization","name":"Unsaid","url":"https://YOUR-DOMAIN.com/"},{"@type":"WebPage","@id":"https://YOUR-DOMAIN.com/schedule-maker.html#webpage","url":"https://YOUR-DOMAIN.com/schedule-maker.html","name":"Student Study Schedule Maker | Unsaid","description":"Plan a realistic student study schedule around classes, busy times and breaks. Add tasks, adjust your day and make room for rest with this free schedule maker.","isPartOf":{"@id":"https://YOUR-DOMAIN.com/#website"},"about":{"@id":"https://YOUR-DOMAIN.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.com/"},{"@type":"ListItem","position":2,"name":"Student schedule maker","item":"https://YOUR-DOMAIN.com/schedule-maker.html"}]},{"@type":"WebApplication","name":"Student Study Schedule Maker | Unsaid","url":"https://YOUR-DOMAIN.com/schedule-maker.html","applicationCategory":"LifestyleApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Plan a realistic student study schedule around classes, busy times and breaks. Add tasks, adjust your day and make room for rest with this free schedule maker.","publisher":{"@id":"https://YOUR-DOMAIN.com/#organization"}}]}</script>
-<style>.seo-breadcrumb{max-width:1180px;margin:10px auto;padding:6px 24px;font-size:.82rem;color:#706874}.seo-breadcrumb a,.seo-related a{color:#a34e48;text-decoration:underline}.seo-related{max-width:1180px;margin:32px auto;padding:24px;border-top:1px solid #eee5df}.seo-related h2{font-size:1.3rem}.seo-related div{display:flex;gap:10px 18px;flex-wrap:wrap}.seo-related a{font-size:.9rem}@media(max-width:650px){.seo-breadcrumb{padding:6px 15px}.seo-related{padding:20px 15px}}</style><style id="cookie-consent-styles">.cookie-consent{position:fixed;right:24px;bottom:24px;z-index:2000;width:min(390px,calc(100vw - 32px));padding:22px;background:var(--cream,#fffaf6);color:var(--ink,#24212a);border:1px solid var(--line,#eee5df);border-radius:14px;box-shadow:0 18px 55px #241b2a30;opacity:0;transform:translateY(-48px);pointer-events:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}.cookie-consent.visible{opacity:1;transform:translateY(0);pointer-events:auto}.cookie-consent.leaving{opacity:0;transform:translateY(-24px);transition-duration:.22s;transition-timing-function:ease-in}.cookie-consent h2{font-size:1.1rem;margin:0 0 8px}.cookie-consent p{font-size:.84rem;line-height:1.55;margin:0 0 16px}.cookie-actions{display:flex;gap:8px;flex-wrap:wrap}.cookie-actions button{border:1px solid var(--line,#eee5df);border-radius:8px;padding:9px 11px;background:transparent;color:inherit;font:inherit;font-size:.78rem;font-weight:700}.cookie-actions .cookie-primary{background:var(--coral,#d9665e);color:#fff;border-color:transparent}.cookie-settings{margin-top:12px;padding:12px;background:rgba(120,100,120,.08);border-radius:8px;font-size:.8rem}.cookie-settings[hidden]{display:none}@media(prefers-reduced-motion:reduce){.cookie-consent,.cookie-consent.leaving{transition:none!important;transform:none!important}.cookie-consent:not(.visible){opacity:0}.cookie-consent.visible{opacity:1}}</style><style id="dark-mode-patches">html[data-theme="dark"] .seo-faq{background:#211a26!important;color:#f2edf3!important}html[data-theme="dark"] .seo-faq h2,html[data-theme="dark"] .seo-faq h3{color:#f2edf3!important}html[data-theme="dark"] .seo-faq p{color:#c7bdca!important}html[data-theme="dark"] .seo-related{border-color:#493d4d!important;color:#f2edf3!important}html[data-theme="dark"] .seo-related h2{color:#f2edf3!important}html[data-theme="dark"] .seo-related a,html[data-theme="dark"] .seo-breadcrumb a{color:#ff9a8f!important}html[data-theme="dark"] .seo-breadcrumb{color:#c7bdca!important}html[data-theme="dark"] .cookie-consent{background:#211a26;color:#f2edf3;border-color:#493d4d;box-shadow:0 18px 55px #0009}html[data-theme="dark"] .cookie-settings{background:#302535}html[data-theme="dark"] .cookie-actions button{border-color:#514454;color:#f2edf3}html[data-theme="dark"] .cookie-actions .cookie-primary{background:#f1796e;color:#211a26}html[data-theme="dark"] .cookie-consent input{accent-color:#ff897d}</style><style id="site-paper-texture">html{position:relative;background-color:#fffaf6;background-image:radial-gradient(ellipse at 18% 24%,rgba(150,112,82,.09) 0 1px,transparent 2px),radial-gradient(ellipse at 77% 68%,rgba(137,105,80,.075) 0 1px,transparent 2px),repeating-linear-gradient(0deg,rgba(125,94,69,.028) 0,rgba(125,94,69,.028) 1px,transparent 1px,transparent 4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");background-size:173px 181px,211px 197px,auto,180px 180px;background-attachment:fixed}body{background-color:transparent!important;background-image:none!important}html[data-theme="dark"]{background-color:#17131a;background-image:radial-gradient(ellipse at 18% 24%,rgba(235,206,174,.075) 0 1px,transparent 2px),radial-gradient(ellipse at 77% 68%,rgba(235,206,174,.06) 0 1px,transparent 2px),repeating-linear-gradient(0deg,rgba(235,206,174,.022) 0,rgba(235,206,174,.022) 1px,transparent 1px,transparent 4px),linear-gradient(rgba(23,19,26,.82),rgba(23,19,26,.82)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");background-size:173px 181px,211px 197px,auto,auto,180px 180px;background-attachment:fixed}</style><style id="site-subtle-shadows">.feature,.resource,.support-card,.check-card,.chatbox,.quote,.hero-note,.cookie-consent,.seo-faq article,.seo-related a,.card,.panel,.tool-card,.mood-card,.schedule-card{box-shadow:0 3px 12px rgba(44,31,38,.075)}button,.btn,.nav-btn,input,select,textarea{box-shadow:0 1px 4px rgba(44,31,38,.07)}html[data-theme="dark"] .feature,html[data-theme="dark"] .resource,html[data-theme="dark"] .support-card,html[data-theme="dark"] .check-card,html[data-theme="dark"] .chatbox,html[data-theme="dark"] .quote,html[data-theme="dark"] .hero-note,html[data-theme="dark"] .cookie-consent,html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .tool-card,html[data-theme="dark"] .mood-card,html[data-theme="dark"] .schedule-card{box-shadow:0 3px 14px rgba(0,0,0,.2)}html[data-theme="dark"] button,html[data-theme="dark"] .btn,html[data-theme="dark"] .nav-btn,html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{box-shadow:0 1px 5px rgba(0,0,0,.16)}.seo-related a{padding:3px 7px;border-radius:6px}</style><link rel="stylesheet" href="assets/site-header.css?v=33">
+<link rel="stylesheet" href="assets/site-header.css?v=33">
 <link rel="stylesheet" href="assets/popup-fades.css?v=4">
   <link rel="stylesheet" href="assets/site-loading.css?v=1">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -774,7 +94,7 @@ body.theme-dark .recovery-settings {
         <!-- Time Format Selector -->
         <div class="time-format-row">
           <label class="time-format-label">Time format</label>
-          <select id="timeFormatSel" class="form-select" style="width: 140px;" onchange="switchTimeFormat(this.value)">
+          <select id="timeFormatSel" class="form-select select-w-140" onchange="switchTimeFormat(this.value)">
             <option value="24" selected>24-hour</option>
             <option value="12">12-hour</option>
           </select>
@@ -833,8 +153,8 @@ body.theme-dark .recovery-settings {
         <!-- Ease into your day (Morning Buffer) -->
         <div class="section-wrap">
           <div class="buffer-row">
-            <strong style="font-size: 15px;">Ease into your day</strong>
-            <select id="easeSel" class="form-select" style="width: 160px;">
+            <strong class="toggle-label-strong">Ease into your day</strong>
+            <select id="easeSel" class="form-select select-w-160">
               <option value="0">None</option>
               <option value="30">30 minutes</option>
               <option value="45">45 minutes</option>
@@ -849,8 +169,8 @@ body.theme-dark .recovery-settings {
         <!-- Reset Break Callout -->
         <div class="callout-box">
           <div class="callout-title-row">
-            <strong style="font-size: 15px;">After your final busy time, give yourself a reset break</strong>
-            <select id="resetSel" class="form-select" style="width: 170px;">
+            <strong class="toggle-label-strong">After your final busy time, give yourself a reset break</strong>
+            <select id="resetSel" class="form-select select-w-170">
               <option value="0">None</option>
               <option value="30">30 minutes</option>
               <option value="45">45 minutes</option>
@@ -893,9 +213,9 @@ body.theme-dark .recovery-settings {
         </div>
 
         <!-- Build Schedule CTA -->
-        <div style="margin: 32px 0;">
+        <div class="preview-spacer">
           <button type="button" class="btn-generate" onclick="buildSchedule()">Build my schedule </button>
-          <p class="caption-sub" style="margin-top: 10px;">This is a planning aid, not a productivity test. Leave breathing room and adjust the plan to suit your energy.</p>
+          <p class="caption-sub caption-sub-spaced">This is a planning aid, not a productivity test. Leave breathing room and adjust the plan to suit your energy.</p>
         </div>
 
         <!-- Result Section -->
@@ -903,7 +223,7 @@ body.theme-dark .recovery-settings {
           <div class="result-head">
             <div>
               <span class="badge-pill">YOUR PERSONALIZED TIMETABLE</span>
-              <h3 style="font-size: 26px; font-family: var(--font-serif); margin-top: 4px;">Your Schedule</h3>
+              <h3 class="preview-title-serif">Your Schedule</h3>
             </div>
             <p class="result-hint">Tweak anything below &mdash; edit a time, rename it, or remove what doesn&rsquo;t fit.</p>
           </div>
@@ -924,7 +244,7 @@ body.theme-dark .recovery-settings {
             <p class="export-sub">Exports always include your latest edits and removals.</p>
             <div class="repeat-wrap">
               <label for="repeatSel">Calendar file repeats</label>
-              <select id="repeatSel" class="form-select" style="width: 170px;">
+              <select id="repeatSel" class="form-select select-w-170">
                 <option value="1">for 1 week</option>
                 <option value="4" selected>for 4 weeks</option>
                 <option value="12">for 12 weeks</option>
@@ -944,15 +264,15 @@ body.theme-dark .recovery-settings {
   </div>
 
   <!-- Inline Edit Modal -->
-  <div id="inlineEditModal" class="schedule-modal-backdrop" style="z-index: 100005;">
-    <div class="modal-window" style="max-width: 440px; padding: 24px;">
-      <h3 id="editHeading" style="margin-bottom: 16px;">Edit Activity</h3>
+  <div id="inlineEditModal" class="schedule-modal-backdrop inline-edit-backdrop">
+    <div class="modal-window inline-edit-window">
+      <h3 id="editHeading" class="inline-edit-heading">Edit Activity</h3>
       <input type="hidden" id="editId">
-      <div class="input-col" style="margin-bottom: 12px;">
+      <div class="input-col inline-edit-col">
         <label class="input-label">Activity Name</label>
         <input type="text" id="editTitle" class="form-input" maxlength="80">
       </div>
-      <div class="grid-3-col" style="grid-template-columns: 1fr 1fr; margin-bottom: 12px;">
+      <div class="grid-3-col inline-edit-grid">
         <div class="input-col">
           <label class="input-label">Start Time</label>
           <input type="text" id="editStart" class="form-input">
@@ -973,7 +293,7 @@ body.theme-dark .recovery-settings {
         </select>
       </div>
       <div class="form-error" id="editError"></div>
-      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px;">
+      <div class="inline-edit-actions">
         <button type="button" class="btn-gcal" onclick="closeEditModal()">Cancel</button>
         <button type="button" class="btn-pdf" onclick="saveEdit()">Save</button>
       </div>
@@ -985,7 +305,23 @@ body.theme-dark .recovery-settings {
   <!-- ============================================================ -->
   <!-- JAVASCRIPT: GUARANTEED OPENING & COMPLETE LOGIC              -->
   <!-- ============================================================ -->
-  <script>
+
+
+
+
+<section class="seo-related" aria-label="Related student wellbeing tools"><h2>Explore more student support</h2><div><a href="index.html">Student wellbeing support</a><a href="mood-tracker.html">Student mood tracker</a><a href="resources.html">Student wellbeing resources</a><a href="quiet-room.html">Virtual quiet room</a><a href="wellbeing-checkin.html">Student wellbeing check-in</a><a href="blog.html">Student wellbeing stories</a><a href="unsaid.html">Student wellbeing community</a><a href="hostel-survival.html">Hostel life support for students</a><a href="rights.html">Student rights and safety in India</a><a href="conversation-builder.html">Conversation builder</a><a href="about.html">About Unsaid</a><a href="contact.html">Contact</a></div></section><aside class="cookie-consent" id="cookieConsent" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" aria-hidden="true"><h2 id="cookieTitle">Your cookie choices</h2><p id="cookieDescription">Choose whether to allow optional cookies. Essential storage keeps site features and your preferences working.</p><div class="cookie-actions"><button class="cookie-primary" type="button" data-cookie-choice="all">Accept all</button><button type="button" data-cookie-choice="essential">Reject all</button><button type="button" id="cookieSettingsButton">Cookie settings</button></div><div class="cookie-settings" id="cookieSettings" hidden><p>Essential storage is always on. Optional analytics cookies: <label><input type="checkbox" id="analyticsConsent"> Allow analytics</label></p><button type="button" data-cookie-choice="settings">Save settings</button></div></aside>
+<!-- Shared account fallback: sends account access to the homepage sign-in panel. -->
+<div class="account-modal" id="accountModal" aria-hidden="true">
+  <div class="account-card shared-account-note" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <button class="account-close" id="closeAccount" type="button" aria-label="Close account panel">×</button>
+    <div class="eyebrow">YOUR SPACE · UNSAID.</div>
+    <h2 id="accountTitle">Your space.</h2>
+    <p class="account-intro">Sign in or create an account from the Unsaid homepage to keep your experience together.</p>
+    <a class="nav-btn shared-account-continue" href="index.html?account=1">Continue to sign in </a>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
     // State
     const appState = {
       format: '24',
@@ -1667,7 +1003,6 @@ body.theme-dark .recovery-settings {
       });
     });
   </script>
-
 <script>
 (() => {
   document.addEventListener("click", event => {
@@ -1691,27 +1026,16 @@ body.theme-dark .recovery-settings {
   }, true);
 })();
 </script>
-
 <script>
 (()=>{const b=document.getElementById('standaloneToolsBtn'),m=document.getElementById('standaloneToolsMenu');b?.addEventListener('click',()=>{m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});document.addEventListener('click',e=>{if(m&&!m.hidden&&!e.target.closest('.standalone-tools')){m.hidden=true;b?.setAttribute('aria-expanded','false')}})})();
 </script>
-
-
-<section class="seo-related" aria-label="Related student wellbeing tools"><h2>Explore more student support</h2><div><a href="index.html">Student wellbeing support</a><a href="mood-tracker.html">Student mood tracker</a><a href="resources.html">Student wellbeing resources</a><a href="quiet-room.html">Virtual quiet room</a><a href="wellbeing-checkin.html">Student wellbeing check-in</a><a href="blog.html">Student wellbeing stories</a><a href="unsaid.html">Student wellbeing community</a><a href="hostel-survival.html">Hostel life support for students</a><a href="rights.html">Student rights and safety in India</a><a href="conversation-builder.html">Conversation builder</a><a href="about.html">About Unsaid</a><a href="contact.html">Contact</a></div></section><aside class="cookie-consent" id="cookieConsent" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" aria-hidden="true"><h2 id="cookieTitle">Your cookie choices</h2><p id="cookieDescription">Choose whether to allow optional cookies. Essential storage keeps site features and your preferences working.</p><div class="cookie-actions"><button class="cookie-primary" type="button" data-cookie-choice="all">Accept all</button><button type="button" data-cookie-choice="essential">Reject all</button><button type="button" id="cookieSettingsButton">Cookie settings</button></div><div class="cookie-settings" id="cookieSettings" hidden><p>Essential storage is always on. Optional analytics cookies: <label><input type="checkbox" id="analyticsConsent"> Allow analytics</label></p><button type="button" data-cookie-choice="settings">Save settings</button></div></aside><script id="cookie-consent-controller">(()=>{const box=document.getElementById("cookieConsent");if(!box)return;const settings=document.getElementById("cookieSettings");let saved=null;try{saved=localStorage.getItem("unsaid-cookie-consent")}catch{}if(!saved){setTimeout(()=>{box.classList.add("visible");box.setAttribute("aria-hidden","false")},900)}const close=choice=>{try{localStorage.setItem("unsaid-cookie-consent",JSON.stringify(choice))}catch{}box.classList.add("leaving");box.classList.remove("visible");box.setAttribute("aria-hidden","true");setTimeout(()=>box.remove(),230)};document.getElementById("cookieSettingsButton")?.addEventListener("click",()=>{settings.hidden=!settings.hidden});box.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>{const kind=button.dataset.cookieChoice;close({choice:kind,analytics:kind==="all"||(kind==="settings"&&document.getElementById("analyticsConsent").checked)})}))})();</script><script src="assets/site-header.js"></script>
-<!-- Shared account fallback: sends account access to the homepage sign-in panel. -->
-<div class="account-modal" id="accountModal" aria-hidden="true">
-  <div class="account-card shared-account-note" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
-    <button class="account-close" id="closeAccount" type="button" aria-label="Close account panel">×</button>
-    <div class="eyebrow">YOUR SPACE · UNSAID.</div>
-    <h2 id="accountTitle">Your space.</h2>
-    <p class="account-intro">Sign in or create an account from the Unsaid homepage to keep your experience together.</p>
-    <a class="nav-btn shared-account-continue" href="index.html?account=1">Continue to sign in </a>
-  </div>
-</div>
-
+<script id="cookie-consent-controller">(()=>{const box=document.getElementById("cookieConsent");if(!box)return;const settings=document.getElementById("cookieSettings");let saved=null;try{saved=localStorage.getItem("unsaid-cookie-consent")}catch{}if(!saved){setTimeout(()=>{box.classList.add("visible");box.setAttribute("aria-hidden","false")},900)}const close=choice=>{try{localStorage.setItem("unsaid-cookie-consent",JSON.stringify(choice))}catch{}box.classList.add("leaving");box.classList.remove("visible");box.setAttribute("aria-hidden","true");setTimeout(()=>box.remove(),230)};document.getElementById("cookieSettingsButton")?.addEventListener("click",()=>{settings.hidden=!settings.hidden});box.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>{const kind=button.dataset.cookieChoice;close({choice:kind,analytics:kind==="all"||(kind==="settings"&&document.getElementById("analyticsConsent").checked)})}))})();</script>
+<script src="assets/site-header.js"></script>
 <script src="assets/account-entry-motion.js"></script>
 <script src="assets/pull-refresh.js?v=11"></script>
-<script src="assets/theme-crossfade.js?v=2"></script><script src="assets/popup-fades.js?v=12"></script>  <script src="assets/site-loading.js?v=1"></script>
-  <script src="./assets/pwa-install.js" defer></script>
+<script src="assets/theme-crossfade.js?v=2"></script>
+<script src="assets/popup-fades.js?v=12"></script>
+<script src="assets/site-loading.js?v=1"></script>
+<script src="./assets/pwa-install.js" defer></script>
 </body>
 </html>

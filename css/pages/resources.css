@@ -1,0 +1,144 @@
+
+.page-intro{padding:48px 0 10px;text-align:center;max-width:920px;margin-left:auto;margin-right:auto}
+.page-intro h1{font:800 clamp(2.4rem,4.5vw,3.8rem)/1.06 Manrope,sans-serif;letter-spacing:-.06em;margin:12px 0}
+.page-intro h1 span{color:var(--coral)}
+.page-intro p{max-width:760px;color:var(--muted);line-height:1.8;margin:0 auto}.page-intro .page-linkbar{justify-content:center}
+.page-linkbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+.page-linkbar a{font-size:.8rem;font-weight:700;color:var(--coral-dark);text-decoration:underline}
+.page-bottom{padding:0 0 65px}
+
+
+
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.video-frame{aspect-ratio:16/9;background:#211f25}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-copy{padding:20px 22px 22px}
+.video-copy small{font-size:.67rem;letter-spacing:.13em;font-weight:800;color:var(--coral-dark)}
+.video-copy h3{font:700 1.15rem Manrope;margin:9px 0}
+.video-copy p{font-size:.88rem;line-height:1.7;color:var(--muted);margin:0 0 13px}
+.video-copy a{font-size:.82rem;font-weight:700;color:var(--coral-dark);text-decoration:underline;text-underline-offset:3px}
+.video-note{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:22px}
+@media(max-width:760px){.video-grid{grid-template-columns:1fr}}
+
+
+/* Mobile header: keep the wordmark anchored on the left. */
+@media(max-width:650px){
+  .nav{position:relative;justify-content:space-between;gap:12px}
+  .brand-lockup{position:static;transform:none;align-items:flex-start;order:0;white-space:nowrap}
+  .brand-lockup .brand{font-size:2rem}
+  .brand-tagline{font-size:.39rem;letter-spacing:.065em}
+  .menu{order:1;margin-left:auto}
+  .nav-btn{position:relative;z-index:4;padding:10px 11px;font-size:.72rem;white-space:nowrap}
+  .links{top:68px}
+}
+
+
+/* Reliable YouTube launch cards: avoid embedded-player Error 153 on local files. */
+.video-thumb{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#29242e,#544157);overflow:hidden}
+.video-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.video-play{position:absolute;inset:auto 16px 15px 16px;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;border-radius:7px;background:#fff;color:#211d24;font-size:.83rem;font-weight:800;box-shadow:0 4px 18px #0003}
+.video-play b{color:#e62117;font-size:1.1rem}
+.video-thumb:hover .video-play{transform:translateY(-2px);box-shadow:0 7px 22px #0004}
+
+.resource-image{height:150px;background-size:cover;background-position:center;position:relative}
+.resource-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#20151a05,#20151a35)}
+.resource-breath{background-image:linear-gradient(135deg,#d9e3dc,#b8cdbb)}
+.resource-breath .resource-breath-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.resource-study{background-image:linear-gradient(135deg,#e8dff6,#cfc0e7)}
+.resource-rest{background-image:linear-gradient(135deg,#f6e7bd,#f4d6a0)}
+@media(max-width:650px){.resource-image{height:132px}}
+
+
+
+
+/* Resources page dark-mode finishing pass */
+html[data-theme="dark"] body {
+  background: #151219 !important;
+  color: #f2edf3;
+}
+html[data-theme="dark"] .page-intro,
+html[data-theme="dark"] #resources,
+html[data-theme="dark"] .page-bottom {
+  color: #f2edf3;
+}
+html[data-theme="dark"] .page-intro p,
+html[data-theme="dark"] .section-head > p,
+html[data-theme="dark"] .resource-body p,
+html[data-theme="dark"] .video-copy p,
+html[data-theme="dark"] .note-box {
+  color: #b7aebb !important;
+}
+html[data-theme="dark"] .resource,
+html[data-theme="dark"] .video-card,
+html[data-theme="dark"] .note-box {
+  background: #211a26 !important;
+  border-color: #382f3c !important;
+  color: #f2edf3 !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .18);
+}
+html[data-theme="dark"] .resource-body {
+  background: #211a26 !important;
+  color: #f2edf3 !important;
+}
+html[data-theme="dark"] .resource-body h3,
+html[data-theme="dark"] .video-copy h3 {
+  color: #f2edf3 !important;
+}
+html[data-theme="dark"] .resource-body small,
+html[data-theme="dark"] .resource-body button,
+html[data-theme="dark"] .video-copy small,
+html[data-theme="dark"] .page-linkbar a {
+  color: #ff9388 !important;
+}
+html[data-theme="dark"] .resource-top {
+  filter: brightness(.72) saturate(.82);
+}
+html[data-theme="dark"] .video-frame {
+  background: #17131b;
+}
+html[data-theme="dark"] .top {
+  background: rgba(27, 22, 32, .97) !important;
+  border-color: #382f3c !important;
+}
+html[data-theme="dark"] .top .theme-toggle {
+  color: #f2edf3 !important;
+}
+html[data-theme="dark"] .top .theme-toggle:hover {
+  background: #302535 !important;
+}
+
+/* Navigation-to-content spacing: halve the introduction's top gap. */
+main > section.page-intro { padding-top: 24px !important; }
+
+/* Local study illustration in the middle Resources card. */
+.resource-study { overflow:hidden; }
+.resource-study .resource-study-image {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 54%;
+}
+
+/* Local restful-bedroom image for the third Resources card. */
+.resource-rest { overflow:hidden; }
+.resource-rest .resource-rest-image {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 52%;
+}
+
+@media(max-width:650px){
+ .header-actions{gap:5px}
+ .theme-toggle{width:34px;height:34px;padding:7px}
+ .tools-dropdown{position:static;width:100%;margin-top:8px;box-shadow:none}
+ .nav-tools{width:100%;display:block}
+ .nav-tools .tools-trigger{width:100%;justify-content:flex-start}
+}

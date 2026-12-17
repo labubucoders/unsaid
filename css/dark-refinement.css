@@ -1,0 +1,129 @@
+/* Global dark-theme form normalisation & accessibility refinement */
+/* Global dark-theme form and control normalisation */
+html[data-theme="dark"] body,
+html[data-theme="dark"] main{background:#17131b;color:#f2edf3}
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .time-entry,
+html[data-theme="dark"] .time-period,
+html[data-theme="dark"] .time-format-select,
+html[data-theme="dark"] .schedule-settings input,
+html[data-theme="dark"] .schedule-settings select,
+html[data-theme="dark"] .schedule-edit-row input,
+html[data-theme="dark"] .schedule-edit-row select,
+html[data-theme="dark"] .account-auth-form input,
+html[data-theme="dark"] .tools-content input,
+html[data-theme="dark"] .tools-content select,
+html[data-theme="dark"] .tools-content textarea,
+html[data-theme="dark"] .reply-form input,
+html[data-theme="dark"] .reply-form textarea,
+html[data-theme="dark"] .chat-form input,
+html[data-theme="dark"] #moodNote,
+html[data-theme="dark"] .reflection-panel textarea{
+  background-color:#211a26!important;color:#f2edf3!important;border-color:#493d4d!important;
+  color-scheme:dark;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#a99eae!important;opacity:1}
+html[data-theme="dark"] fieldset,
+html[data-theme="dark"] .mood-fieldset,
+html[data-theme="dark"] .check-card,
+html[data-theme="dark"] .checkin-card,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .question,
+html[data-theme="dark"] .form-section,
+html[data-theme="dark"] .schedule-editor,
+html[data-theme="dark"] .schedule-settings,
+html[data-theme="dark"] .schedule-preview,
+html[data-theme="dark"] .resource-card,
+html[data-theme="dark"] .quiet-content,
+html[data-theme="dark"] .reflection-panel{
+  background-color:#211a26!important;color:#f2edf3!important;border-color:#493d4d!important;
+}
+html[data-theme="dark"] label,
+html[data-theme="dark"] legend,
+html[data-theme="dark"] .mood-tracker-label,
+html[data-theme="dark"] .mood-fieldset legend{color:#eee6f0!important}
+html[data-theme="dark"] option{background:#211a26;color:#f2edf3}
+html[data-theme="dark"] input[type="checkbox"],
+html[data-theme="dark"] input[type="radio"]{accent-color:#f47d72}
+html[data-theme="dark"] .tracker-mood,
+html[data-theme="dark"] .choice-pill,
+html[data-theme="dark"] .topic,
+html[data-theme="dark"] .next-choice,
+html[data-theme="dark"] .mood,
+html[data-theme="dark"] .tool-choice,
+html[data-theme="dark"] .social-btn{
+ background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important;
+}
+html[data-theme="dark"] .tracker-mood.selected,
+html[data-theme="dark"] .choice-pill.selected,
+html[data-theme="dark"] .mood.selected{background:#3a2935!important;border-color:#f47d72!important;color:#fff!important}
+html[data-theme="dark"] .mood-graph-box,
+html[data-theme="dark"] .mood-history,
+html[data-theme="dark"] .mood-entry,
+html[data-theme="dark"] .mood-history-card{background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important}
+html[data-theme="dark"] .mood-entry time,
+html[data-theme="dark"] .mood-entry p,
+html[data-theme="dark"] .mood-graph-heading span{color:#b9adbd!important}
+html[data-theme="dark"] .btn.secondary,
+html[data-theme="dark"] button.secondary{background:#302535!important;color:#f2edf3!important;border-color:#514454!important}
+html[data-theme="dark"] .progress{background:#493d4d!important}
+html[data-theme="dark"] .checkin-section,
+html[data-theme="dark"] .chat-section,
+html[data-theme="dark"] .support,
+html[data-theme="dark"] .mood-tracker-section,
+html[data-theme="dark"] .section{background:#17131b!important}
+html[data-theme="dark"] .support-card,
+html[data-theme="dark"] .note-box,
+html[data-theme="dark"] .result,
+html[data-theme="dark"] .chatbox,
+html[data-theme="dark"] .chat-form,
+html[data-theme="dark"] .resource,
+html[data-theme="dark"] .feature{background:#211a26!important;color:#eee6f0!important;border-color:#493d4d!important}
+
+
+
+/* UNSAID accessibility and dark-mode refinement */
+html[data-theme="dark"]{
+  --cream:#1b1720;
+  --muted:#d0c5d2;
+  --line:#493d4d;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] main{background-color:#1b1720}
+html[data-theme="dark"] .hero-note p,
+html[data-theme="dark"] .value p,
+html[data-theme="dark"] .quiet-prompt,
+html[data-theme="dark"] .resource-body p,
+html[data-theme="dark"] .page-intro p,
+html[data-theme="dark"] .section-head p,
+html[data-theme="dark"] .feature p,
+html[data-theme="dark"] .support-card p{
+  color:#f0c1b9!important;
+}
+html[data-theme="dark"] .values,
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .quote-band,
+html[data-theme="dark"] .blog-section,
+html[data-theme="dark"] .chat-section,
+html[data-theme="dark"] .checkin-section,
+html[data-theme="dark"] .quiet-room-section{
+  background-color:#211b27!important;
+}
+html[data-theme="dark"] .tools-modal,
+html[data-theme="dark"] .admin-modal,
+html[data-theme="dark"] .account-modal,
+html[data-theme="dark"] .checkin-modal{
+  background:rgba(52,42,59,.78)!important;
+  backdrop-filter:blur(5px);
+}
+.popup-brandbar{min-height:82px!important}
+.popup-brand-lockup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.popup-brand-lockup .popup-brand{position:static!important;transform:none!important;display:block}
+.popup-brand-tagline{font:500 .62rem/1.2 "DM Sans",sans-serif;letter-spacing:.035em;color:#8b808b}
+html[data-theme="dark"] .popup-brand-tagline{color:#e0d3e3}
+html[data-theme="dark"] .popup-brand{color:#f7f1f7}

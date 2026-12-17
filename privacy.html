@@ -15,46 +15,7 @@
   <link rel="stylesheet" href="assets/site-header.css?v=33">
   <link rel="stylesheet" href="assets/popup-fades.css?v=4">
   <link rel="stylesheet" href="assets/site-loading.css?v=1">
-  <style>
-    :root { --ink:#24212a; --muted:#6f6872; --cream:#fffaf6; --line:#eee5df; --coral:#a9533c; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--cream); color:var(--ink); font:1rem/1.7 "DM Sans",Arial,sans-serif; }
-    html[data-theme="dark"] body { background:#17131a; color:#f2edf3; }
-    .policy-page { width:min(820px,calc(100% - 36px)); margin:48px auto 80px; }
-    .policy-page h1 { margin:8px 0 12px; font:800 clamp(2rem,5vw,3rem)/1.1 Manrope,"DM Sans",Arial,sans-serif; letter-spacing:-.04em; }
-    .policy-page h2 { margin:32px 0 8px; font:700 1.2rem/1.35 Manrope,"DM Sans",Arial,sans-serif; }
-    .policy-page p,.policy-page li { color:var(--muted); }
-    html[data-theme="dark"] .policy-page p,html[data-theme="dark"] .policy-page li { color:#c7bdca; }
-    .policy-page a { color:var(--coral); text-underline-offset:3px; }
-    .policy-eyebrow { color:var(--coral); font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
-    .policy-note { padding:15px 17px; border-left:3px solid #d99a7c; border-radius:0 8px 8px 0; background:#fff0e8; }
-    html[data-theme="dark"] .policy-note { background:#302535; }
-    .policy-note p { margin:0; }
-    .policy-page ul { padding-left:22px; }
-    .policy-page li+li { margin-top:7px; }
-    .policy-date { margin:0; font-size:.82rem; }
-    .policy-links { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; border-top:1px solid var(--line); padding-top:18px; font-size:.88rem; }
-    html[data-theme="dark"] .policy-links { border-color:#493d4d; }
-    .cookie-consent { position:fixed; right:24px; bottom:24px; z-index:2000; width:min(390px,calc(100vw - 32px)); padding:20px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); box-shadow:0 18px 55px #241b2a30; opacity:0; transform:translateX(-48px); pointer-events:none; transition:opacity .32s ease,transform .38s cubic-bezier(.22,1,.36,1); }
-    .cookie-consent.visible { opacity:1; transform:translateX(0); pointer-events:auto; }
-    .cookie-consent.leaving { opacity:0; transform:translateX(-48px); transition-duration:.22s; transition-timing-function:ease-in; }
-    .cookie-consent h2 { margin:0 0 7px; font-size:1.05rem; }
-    .cookie-consent p { margin:0 0 13px; font-size:.82rem; line-height:1.5; }
-    .cookie-actions { display:flex; flex-wrap:wrap; gap:7px; }
-    .cookie-actions button { min-height:38px; padding:7px 10px; border:1px solid var(--line); border-radius:7px; background:transparent; color:inherit; font:700 .75rem "DM Sans",Arial,sans-serif; cursor:pointer; }
-    .cookie-actions .cookie-primary { border-color:transparent; background:#d9665e; color:white; }
-    .cookie-settings { margin-top:10px; padding:10px; border-radius:7px; background:#f6f0ed; font-size:.78rem; }
-    .cookie-settings[hidden] { display:none; }
-    html[data-theme="dark"] .cookie-consent { background:#211a26; color:#f2edf3; border-color:#493d4d; }
-    html[data-theme="dark"] .cookie-settings { background:#302535; }
-    @media(prefers-reduced-motion:reduce) {
-      .cookie-consent,.cookie-consent.leaving { transition:none!important; transform:none!important; }
-    }
-    @media(max-width:650px) {
-      .policy-page { margin-top:34px; }
-      .cookie-consent { right:16px; bottom:16px; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/pages/privacy.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#f47d72">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/pwa-icon-192.png">
@@ -167,13 +128,12 @@
       <a class="nav-btn shared-account-continue" href="index.html?account=1">Continue to sign in </a>
     </div>
   </div>
-
-  <script src="assets/site-header.js"></script>
-  <script src="assets/account-entry-motion.js"></script>
-  <script src="assets/theme-crossfade.js?v=2"></script>
-  <script src="assets/popup-fades.js?v=12"></script>
-  <script src="assets/site-loading.js?v=1"></script>
-  <script>
+<script src="assets/site-header.js"></script>
+<script src="assets/account-entry-motion.js"></script>
+<script src="assets/theme-crossfade.js?v=2"></script>
+<script src="assets/popup-fades.js?v=12"></script>
+<script src="assets/site-loading.js?v=1"></script>
+<script>
     (()=>{
       const box=document.getElementById('cookieConsent');
       const settings=document.getElementById('cookieSettings');
@@ -198,6 +158,6 @@
       box.querySelectorAll('[data-cookie-choice]').forEach(button=>button.addEventListener('click',()=>close(button.dataset.cookieChoice)));
     })();
   </script>
-  <script src="./assets/pwa-install.js" defer></script>
+<script src="./assets/pwa-install.js" defer></script>
 </body>
 </html>

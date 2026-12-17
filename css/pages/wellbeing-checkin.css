@@ -1,0 +1,47 @@
+
+.page-intro{padding:48px 0 10px}
+.page-intro h1{font:800 clamp(2.4rem,4.5vw,3.8rem)/1.06 Manrope,sans-serif;letter-spacing:-.06em;margin:12px 0}
+.page-intro h1 span{color:var(--coral)}
+.page-intro p{max-width:760px;color:var(--muted);line-height:1.8}
+.page-linkbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+.page-linkbar a{font-size:.8rem;font-weight:700;color:var(--coral-dark);text-decoration:underline}
+.page-bottom{padding:0 0 65px}
+
+/* Popup mode: keep only the unsaid. wordmark, centred in the header. */
+.top .nav{justify-content:center!important;position:relative}
+.top .menu,.top .links,.top .nav-btn{display:none!important}
+.top .brand-lockup{margin:0 auto!important;display:flex;justify-content:center;align-items:center}
+.top .brand-tagline{display:none!important}
+.top .brand{font-size:2.15rem!important}
+
+
+/* Mobile header alignment: menu left, unsaid. wordmark centred, CTA right. */
+@media(max-width:650px){
+  .nav{position:relative;justify-content:center;gap:0}
+  .menu{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:4;padding:8px 10px 8px 0}
+  .brand-lockup{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);align-items:center;z-index:3;white-space:nowrap}
+  .brand-lockup .brand{font-size:2rem}
+  .brand-tagline{font-size:.39rem;letter-spacing:.065em}
+  .nav-btn{margin-left:auto;position:relative;z-index:4;padding:10px 11px;font-size:.72rem;white-space:nowrap}
+  .links{top:68px}
+}
+
+
+.safety-followup,.support-prompt{margin-top:18px;padding:18px 20px;background:#fff0eb;border:1px solid #f1cfc7;border-left:4px solid var(--coral);border-radius:8px}
+.safety-followup h3,.support-prompt h4{font:700 1.05rem Manrope;color:var(--ink);margin:0 0 9px}
+.safety-followup p,.support-prompt p{font-size:.86rem;line-height:1.65;color:var(--muted)}
+.support-prompt .btn{display:inline-flex;margin-top:8px;text-decoration:none}
+.urgent-prompt{background:#fff2f0;border-color:#e7b4ad}
+
+/* Navigation-to-content spacing: halve the introduction's top gap. */
+main > section.page-intro { padding-top: 24px !important; }
+
+.heading-spaced-top { margin-top: 24px; }
+
+@media(max-width:650px){
+ .header-actions{gap:5px}
+ .theme-toggle{width:34px;height:34px;padding:7px}
+ .tools-dropdown{position:static;width:100%;margin-top:8px;box-shadow:none}
+ .nav-tools{width:100%;display:block}
+ .nav-tools .tools-trigger{width:100%;justify-content:flex-start}
+}

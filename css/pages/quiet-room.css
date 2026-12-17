@@ -1,0 +1,119 @@
+/* Mood tracker */
+.mood-tracker-section{background:#fffdfb}
+.mood-tracker-layout{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(280px,1.05fr);gap:24px;align-items:start}
+.mood-tracker-card,.mood-history-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
+.mood-tracker-card form{display:grid;gap:14px}
+.mood-tracker-label{font-weight:700;font-size:.84rem;color:var(--ink)}
+.mood-tracker-label span{font-weight:400;color:var(--muted)}
+.mood-tracker-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tracker-mood{border:1px solid var(--line);background:#fffaf7;border-radius:8px;padding:13px 7px;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:1.4rem;color:var(--ink)}
+.tracker-mood span{font-size:.78rem;font-weight:700}
+.tracker-mood.selected{background:#fff0eb;border-color:var(--coral);box-shadow:0 0 0 1px #f47d7240}
+#moodNote{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;resize:vertical;background:#fffdfb;color:var(--ink)}
+.mood-feedback{margin:0;min-height:1.2em;font-size:.8rem;color:var(--coral-dark)}
+.mood-privacy,.quiet-disclaimer{font-size:.74rem;line-height:1.6;color:var(--muted)}
+.mood-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mood-history-head h3{font:700 1.25rem Manrope;margin:8px 0 16px}
+.mood-history{display:grid;gap:10px}
+.mood-entry{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.mood-entry-emoji{font-size:1.45rem}
+.mood-entry strong{font-size:.86rem}
+.mood-entry time{display:block;font-size:.72rem;color:var(--muted);margin-top:3px}
+.mood-entry p{font-size:.8rem;color:var(--muted);margin:6px 0 0;white-space:pre-wrap}
+.mood-delete{border:0;background:#fff3ef;color:var(--coral-dark);border-radius:6px;padding:6px 9px;cursor:pointer}
+/* Virtual Quiet Room */
+.quiet-room-section{background:#f8f2f5}
+.quiet-room{position:relative;isolation:isolate;overflow:hidden;min-height:470px;border-radius:18px;background:linear-gradient(125deg,#e6e9f3 0%,#f7e7ed 43%,#e5e9e8 100%);display:grid;place-items:center;padding:48px 24px}
+.quiet-orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(14px);opacity:.7;animation:quietFloat 14s ease-in-out infinite alternate}
+.quiet-orb-one{width:310px;height:310px;left:6%;top:8%;background:radial-gradient(circle at 40% 35%,#fff 0,#c9d9e5 40%,#b5c6d6 72%,transparent 74%)}
+.quiet-orb-two{width:360px;height:360px;right:5%;top:12%;background:radial-gradient(circle at 40% 40%,#f9dce8 0,#d9b2c8 45%,#ae9bbd 72%,transparent 74%);animation-delay:-4s}
+.quiet-orb-three{width:300px;height:300px;left:38%;bottom:-28%;background:radial-gradient(circle at 40% 40%,#fff1d8 0,#f1cfb8 48%,#d9c4cd 72%,transparent 74%);animation-delay:-7s}
+.quiet-content{margin-inline:auto;max-width:680px;text-align:center;background:#ffffffb8;border:1px solid #ffffffc9;backdrop-filter:blur(12px);border-radius:16px;padding:36px 34px;box-shadow:0 16px 55px #5b536015}
+.quiet-room-tag{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:var(--coral-dark)}
+.quiet-content h3{font:800 clamp(2rem,5vw,3.4rem)/1.07 Manrope;letter-spacing:-.05em;color:var(--ink);margin:14px 0}
+.quiet-content h3 em{color:var(--coral);font-style:normal}
+.quiet-prompt{font:500 1rem/1.7 "DM Sans",sans-serif;color:#665c68;max-width:560px;margin:0 auto 22px}
+.quiet-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+.quiet-button,.quiet-prompt-button{border:1px solid #dfd0d7;background:#fffdfb;color:var(--ink);border-radius:7px;padding:11px 15px;font:700 .8rem "DM Sans",sans-serif;cursor:pointer}
+.quiet-button:hover,.quiet-prompt-button:hover{border-color:var(--coral);color:var(--coral-dark)}
+.quiet-button.active{background:#fff0eb;border-color:var(--coral);color:var(--coral-dark)}
+.quiet-stop{background:#f8f1f3}
+.quiet-prompt-button{margin-top:16px;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+.quiet-status{font-size:.72rem;color:#796f78;margin:5px 0 0}
+@keyframes quietFloat{from{transform:translate3d(-9px,4px,0) scale(.96)}to{transform:translate3d(12px,-9px,0) scale(1.05)}}
+@media(max-width:760px){.mood-tracker-layout{grid-template-columns:1fr}.quiet-room{min-height:520px;padding:20px 14px}.quiet-content{padding:28px 18px}.quiet-orb-one{left:-20%;top:0}.quiet-orb-two{right:-24%;top:15%}.mood-history-head{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.quiet-orb{animation:none}}
+
+
+/* Expanded daily mood tracker fields */
+.mood-extra-fields{display:grid;gap:17px;margin:4px 0 8px}
+.mood-fieldset{border:0;border-top:1px solid var(--line);padding:13px 0 0;margin:0;min-width:0}
+.mood-fieldset legend{padding:0;font-size:.85rem;font-weight:800;color:var(--ink);margin-bottom:10px}
+.choice-pills{display:flex;flex-wrap:wrap;gap:8px}
+.choice-pill{border:1px solid var(--line);background:#fffaf7;color:var(--ink);border-radius:999px;padding:9px 13px;font:600 .78rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.choice-pill:hover,.choice-pill.selected{background:#fff0eb;border-color:var(--coral);color:var(--coral-dark)}
+.star-rating{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.star-rating button{border:0;background:transparent;color:#d9d1cc;font-size:1.75rem;line-height:1;padding:2px;cursor:pointer}
+.star-rating button.selected{color:#e7a83e}
+.rating-caption{font-size:.75rem;color:var(--muted);margin-left:8px}
+.mood-entry-details{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mood-entry-chip{display:inline-flex;background:#fff4ef;color:#79646a;border-radius:999px;padding:4px 8px;font-size:.68rem}
+@media(max-width:560px){.choice-pill{font-size:.73rem;padding:8px 10px}.star-rating button{font-size:1.6rem}}
+
+
+/* Virtual Quiet Room dedicated page */
+.quiet-room-page-section{padding-top:10px}
+.quiet-room-hero{min-height:410px;margin:0 0 28px}
+.quiet-room-hero .quiet-content h2{font:800 clamp(2.2rem,5vw,3.7rem)/1.06 Manrope;letter-spacing:-.05em;color:var(--ink);margin:14px 0}
+.quiet-room-hero .quiet-content h2 em{color:var(--coral);font-style:normal}
+.quiet-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.quiet-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;min-width:0}
+.quiet-panel h2{font:800 1.45rem Manrope;color:var(--ink);margin:9px 0}
+.quiet-panel>p{font-size:.86rem;line-height:1.65;color:var(--muted)}
+.soundscape-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}
+.soundscape-choice{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:9px;background:#fffaf7;padding:12px;color:var(--ink);cursor:pointer}
+.soundscape-choice>span{grid-row:1/3;display:grid;place-items:center;background:#fff0eb;border-radius:8px;width:36px;height:36px;color:var(--coral-dark);font-size:1.35rem}
+.soundscape-choice b{font-size:.83rem}
+.soundscape-choice small{font-size:.7rem;color:var(--muted);margin-top:2px}
+.soundscape-choice:hover,.soundscape-choice.active{background:#fff0eb;border-color:var(--coral)}
+.volume-row{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:700;color:var(--ink);margin-top:18px}
+.volume-slider{width:100%;accent-color:var(--coral);margin:12px 0 4px;cursor:pointer}
+.sound-actions,.breathing-actions,.journal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.quiet-control-button{border:1px solid var(--line);border-radius:7px;background:#fffdfb;color:var(--ink);padding:10px 14px;font:700 .78rem "DM Sans",sans-serif;cursor:pointer}
+.quiet-control-button:hover:not(:disabled){border-color:var(--coral);color:var(--coral-dark)}
+.quiet-control-button:disabled{opacity:.5;cursor:not-allowed}
+.quiet-control-primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.quiet-control-primary:hover:not(:disabled){background:var(--coral-dark);color:#fff}
+.quiet-control-stop{background:#fff3ef;color:var(--coral-dark)}
+.quiet-status,.quiet-timer-status{font-size:.74rem!important;color:var(--muted);min-height:1.2em;margin-top:12px}
+.breathing-stage{display:grid;place-items:center;padding:18px 0 10px;min-height:220px}
+.breathing-orb{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#fff 0,#f9dce5 44%,#c7d9e5 100%);box-shadow:0 12px 45px #bf9cae3d;color:#5e5360;font:700 .9rem Manrope;transition:transform 1s ease,box-shadow 1s ease}
+.breathing-orb.inhale{transform:scale(1.18);box-shadow:0 16px 55px #b59bbd65}
+.breathing-orb.hold{transform:scale(1.18)}
+.breathing-orb.exhale{transform:scale(.84)}
+.breathing-count{text-align:center;font-size:.8rem!important;min-height:1.4em}
+.breathing-actions{justify-content:center}
+.timer-select-label{display:block;font-size:.8rem;font-weight:700;color:var(--ink);margin:20px 0 7px}
+.quiet-select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fffdfb;color:var(--ink);padding:12px;font:600 .9rem "DM Sans",sans-serif}
+.quiet-timer-display{font:800 clamp(2.8rem,8vw,4.2rem) Manrope;color:var(--coral);text-align:center;letter-spacing:.04em;margin:22px 0 4px;font-variant-numeric:tabular-nums}
+.timer-panel .breathing-actions{justify-content:flex-start}
+.reflection-panel textarea{width:100%;min-height:135px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:#fffdfb;color:var(--ink);padding:13px;font:inherit;font-size:.88rem;line-height:1.6}
+.quiet-disclaimer{margin-top:20px}
+@media(max-width:760px){.quiet-feature-grid{grid-template-columns:1fr}.quiet-room-hero{min-height:360px}.quiet-panel{padding:21px}}
+@media(max-width:420px){.soundscape-grid{grid-template-columns:1fr}.breathing-orb{width:132px;height:132px}}
+
+html[data-theme="dark"] .checkin-modal-close{background:#302536!important;color:#f4edf5!important;border-color:#514252!important}
+html[data-theme="dark"] .checkin-modal{background:rgba(17,13,20,.78)!important;backdrop-filter:blur(8px)}
+
+html[data-theme="dark"] .breathing-orb{background:radial-gradient(circle at 35% 30%,#66536d 0,#49354f 48%,#293b46 100%)!important;color:#f5edf6!important;box-shadow:0 12px 45px #0007!important;border:1px solid #74617a}
+html[data-theme="dark"] .soundscape-choice>span{background:#382b3a!important;color:#ff9b91!important;border:1px solid #594456}
+html[data-theme="dark"] .quiet-room-hero .quiet-content{background:#211a26df!important}
+html[data-theme="dark"] .quiet-orb{opacity:.22!important;filter:saturate(.55) brightness(.65)}
+html[data-theme="dark"] .quiet-control-stop{background:#382832!important;color:#ffaaa0!important}
+html[data-theme="dark"] .breathing-stage{background:transparent!important}
+
+/* Navigation-to-content spacing: halve the introduction's top gap. */
+main > section.page-intro { padding-top: 24px !important; }
+
+/* Keep the Quiet Room heading on one line on desktop; let it wrap on narrow screens. */
+@media(min-width:900px){#quietRoomPage .page-intro .quiet-room-title{white-space:nowrap}}

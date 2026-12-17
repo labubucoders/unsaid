@@ -1,0 +1,25 @@
+/* Scoped adaptation of the supplied Uiverse card, preserving the live assistant form. */
+.chatbox.unsaid-companion-window{width:100%;min-height:370px;overflow:hidden;translate:-6px -6px;background:var(--cream)!important;color:var(--ink)!important;border:3px solid #000!important;border-radius:0!important;box-shadow:12px 12px 0 #000!important;transition:all .3s ease}
+.chatbox.unsaid-companion-window:hover{translate:-6px 0}
+.unsaid-companion-window .chat-head{min-height:52px;padding:9px 12px;background:#fff!important;color:#111!important;border:0!important;border-bottom:3px solid #000!important;gap:10px}
+.unsaid-companion-window .chat-head b{font-weight:900;color:#111!important}.unsaid-companion-window .chat-head small{color:#333!important}
+.unsaid-companion-window .chat-avatar{background:#ff66a3!important;color:#111!important;border:2px solid #000;width:32px;height:32px;flex:none}
+.unsaid-companion-window .chat-log{min-height:230px;padding:14px 12px 8px;background:var(--cream)!important;color:var(--ink)!important}
+.unsaid-companion-window .bubble.bot{background:#fff!important;color:#18121a!important;border:2px solid #000!important;border-radius:0!important;font-weight:600}
+.unsaid-companion-window .bubble.user{background:#4ade80!important;color:#111!important;border:2px solid #000!important;border-radius:0!important}
+.unsaid-companion-window .chat-form{margin:0 12px 8px;border:2px solid #000!important;border-radius:0!important;background:#fff!important}
+.unsaid-companion-window .chat-form input{background:#fff!important;color:#111!important;box-shadow:none!important}
+.unsaid-companion-window .chat-form button{background:#4ade80!important;color:#111!important;border:2px solid #000!important;border-radius:0!important;box-shadow:3px 3px 0 #000!important;transition:all .3s ease;translate:0 0}
+.unsaid-companion-window .chat-form button:hover{background:#1ac2ff!important;translate:1.5px 1.5px;box-shadow:1.5px 1.5px 0 #000!important}
+.unsaid-companion-window .chat-form button:active{translate:3px 3px;box-shadow:0 0 0 #000!important}
+.unsaid-companion-window .chat-disclaimer{padding:0 12px 10px;color:#20151c!important;font-weight:600}
+@media(max-width:650px){.chatbox.unsaid-companion-window{min-height:350px}}
+
+/* Gray reply placeholder sized to the Companion's typical three-line message. */
+.unsaid-companion-window .bubble.bot.companion-skeleton{width:min(92%,560px);min-height:82px;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:15px!important;background:#f2eee9!important;border:1px solid #d5cec8!important;color:transparent!important}
+.companion-skeleton-line{display:block;height:10px;border-radius:5px;background:#c9c2bd;opacity:.62;animation:companion-skeleton-pulse 1.25s ease-in-out infinite}
+.companion-skeleton-line:nth-child(2){width:86%;animation-delay:.08s}.companion-skeleton-line:nth-child(3){width:61%;animation-delay:.16s}
+@keyframes companion-skeleton-pulse{0%,100%{opacity:.48}50%{opacity:.82}}
+.companion-reply-ready{animation:companion-reply-fade-in .24s ease-out both}
+@keyframes companion-reply-fade-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.companion-skeleton-line,.companion-reply-ready{animation:none!important}.companion-skeleton-line{opacity:.68}}

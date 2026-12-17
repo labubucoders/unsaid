@@ -1,0 +1,32 @@
+/* Popup surfaces enlarged by approximately 10%, constrained to the viewport. */
+.checkin-modal-panel{width:min(1210px,100%);height:min(99vh,990px)}
+.tools-panel,.admin-panel{width:min(990px,100%);max-height:99vh}
+@media(max-width:640px){
+  .checkin-modal{padding:4px}
+  .checkin-modal-panel{width:100%;height:98vh;border-radius:12px}
+  .checkin-modal-close{right:8px;top:8px}
+}
+@media(max-width:560px){
+  .tools-modal,.admin-modal{padding:4px}
+  .tools-panel,.admin-panel{width:100%;max-height:99vh;border-radius:12px}
+}
+
+
+
+/* UnSaid community conversations and reply moderation */
+.comment-thread{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.comment-heading{font-size:.78rem;color:var(--ink)}
+.comment-item{padding:10px 0;border-bottom:1px solid #f2e9e5}
+.comment-item b{font-size:.78rem}
+.comment-item p{font-size:.8rem;line-height:1.55;margin:5px 0;color:var(--muted);white-space:pre-wrap}
+.comment-item small{font-size:.68rem;color:#9a8f97}
+.reply-form{display:grid;gap:8px;margin-top:14px}
+.reply-form input,.reply-form textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fffdfb;color:var(--ink);font:inherit;font-size:.82rem}
+.reply-form textarea{resize:vertical}
+.admin-subtitle{font:700 1rem Manrope;margin:22px 0 8px}
+.admin-comment{padding:10px 0 5px;border-top:1px solid var(--line)}
+.admin-comment p{font-size:.8rem}
+.admin-comment button{font-size:.72rem}
+
+/* Navigation-to-content spacing: halve the introduction's top gap. */
+main > section.page-intro { padding-top: 24px !important; }
