@@ -3,6 +3,7 @@
   "name": "unsaid",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-18",
+  "keep_vars": true,
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
