@@ -7,7 +7,7 @@
 - Configure the chosen host to serve `404.html` with HTTP 404 and add one-hop HTTPS/non-www redirects. The project has no hosting-provider config yet.
 - Confirm the intended target phrase per page and review the provisional titles/descriptions.
 - Supply the real maintainer/author name, role, credentials (if any), a short approved biography, contact route, and publication/update dates. No author or credentials have been invented.
-- Confirm actual data collection, retention, analytics, and contact details before publishing privacy/terms pages. Existing code stores some features locally and calls Supabase; policies need the operator’s factual details.
+- Confirm actual data collection, retention, analytics, and contact details before publishing privacy/terms pages. Account and selected user data are handled by the Cloudflare Worker and D1; policies need the operator’s factual deployment and provider details.
 - Verify the student rights page’s legal references and all support contact details against current official sources before launch.
 
 ## Current constraints

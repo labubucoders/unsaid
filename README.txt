@@ -1,6 +1,12 @@
-UNSAID. — Updated website package
+UNSAID. — Cloudflare Workers and D1
 
-Open index.html in a modern browser to start. All pages are standalone HTML and use embedded CSS and JavaScript.
+Unsaid is a multi-page static HTML/CSS/JavaScript website served by a Cloudflare Worker. Account, mood, story, and private journal APIs use Cloudflare D1. No database credential or provider secret is sent to browser code.
+
+Create a D1 database in Cloudflare. In the Worker dashboard, add it as the `DB` binding and run `cloudflare/migrations/0001_initial.sql` in the D1 SQL console. Set `ADMIN_EMAILS` as a Worker variable before registering the administrator account. Signup verification and password-reset emails require the `RESEND_API_KEY` and `MAIL_FROM` Worker secret/variable. Google/Facebook login requires the matching client ID and secret Worker variables plus provider callback URLs ending in `/api/auth/oauth/google/callback` or `/api/auth/oauth/facebook/callback`. Keep `.dev.vars` private and never commit credentials. The checked-in `wrangler.jsonc` intentionally contains no account ID or real D1 database identifier.
+
+For local development, install Wrangler, copy `.dev.vars.example` to `.dev.vars`, configure a local D1 binding in a private local Wrangler config, then run `npm run dev`. Open the local URL printed by Wrangler. Deploy with `npm run deploy` only after configuring the production D1 binding and secrets in Cloudflare.
+
+Opening index.html directly is suitable only for a static preview; account and cloud-synced features require the Worker. The AI companion intentionally returns an unavailable message until an approved provider and privacy configuration are added.
 
 Pages included:
 - index.html — main homepage
@@ -110,3 +116,8 @@ Installable app:
 - Pages and the app shell are cached after they are visited; account, community and other server-backed features still require a network connection.
 - On mobile, the homepage hero is sized so its title and photo grid fit together in the initial viewport.
 - Signup offers a cryptographically generated 18-character password with mixed case, numbers and symbols, plus a copy action.
+
+Development notes:
+- `npm run build:seo` requires the verified production HTTPS origin in seo-site.json. It updates source page metadata and generates sitemap/discovery files.
+- Anonymous mood check-ins remain local; signed-in mood history is scoped to the authenticated account in D1.
+- Cloudflare Worker authorization is enforced server-side using HttpOnly session cookies and per-user D1 queries.

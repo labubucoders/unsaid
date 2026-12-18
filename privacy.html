@@ -74,17 +74,17 @@
     <p>Use <a href="settings.html">Settings</a> to clear Unsaid-prefixed data saved in this browser. That action does not delete account information held by a service provider.</p>
 
     <h2>Accounts and submissions</h2>
-    <p>If you create or use an account, sign-up and authentication information is processed through the site's authentication backend, which uses Supabase Auth. Pending sign-up information is also handled temporarily by the application backend while verification completes; its deployment logging and retention settings are not specified here. Community messages are sent to the backend and stored using Supabase. The exact data fields, deployment configuration and retention period depend on the feature and are not fully specified on this page.</p>
+    <p>If you create or use an account, account details and authentication data are processed by the site's Cloudflare Worker and stored in Cloudflare D1. Passwords are stored as salted hashes. Verification and password-reset codes are sent through the configured email delivery provider and are stored only as hashes until they expire. Community stories and account-linked wellbeing data may also be stored in D1.</p>
     <p>Do not include information about yourself or another person in a public submission unless you are comfortable sharing it. Account and submitted data may remain on the service after clearing this browser.</p>
 
     <h2>AI companion</h2>
-    <p>When you use the AI companion, the message you submit is sent to the site's <code>/api/companion</code> endpoint to generate a response. The AI provider and its retention or training practices are not identified by the site information available here. Do not send passwords, health records, identifying details, or other sensitive information through this feature.</p>
+    <p>The AI companion is not connected to an AI provider in this build. Messages submitted to it are not forwarded to a third-party AI provider; the site displays an unavailable message instead. Do not send passwords, health records, identifying details, or other sensitive information through this feature. This notice must be reviewed if an AI provider is configured later.</p>
 
     <h2>Cookies, analytics and preferences</h2>
     <p>The site's visible cookie-choice interface stores your choice in browser local storage. The site code currently does not configure an analytics tracking service. If analytics is enabled later, this policy and the choice interface should be updated before tracking begins. Essential browser storage supports site features and saved preferences.</p>
 
     <h2>Sharing and service providers</h2>
-    <p>Information sent through account, community or AI features is processed by the backend and providers needed for those features. Supabase Auth is used for authentication, and community messages are stored using Supabase. The AI provider, hosting arrangements and any other subprocessors are not fully identified in the information available on this site. Their handling may be governed by their own privacy notices.</p>
+    <p>Information sent through account or community features is processed by Cloudflare Workers and D1, along with the configured email and OAuth providers needed for those features. Provider configuration and retention settings should be confirmed by the site operator before publication. Those providers may process information under their own privacy notices.</p>
 
     <h2>Retention and your choices</h2>
     <p>Browser-saved data can be removed using <a href="settings.html">Settings</a> or your browser's storage controls. The retention and deletion process for account or server-side submissions is determined by the service configuration; this site does not publish a confirmed retention schedule or a self-service account deletion flow.</p>

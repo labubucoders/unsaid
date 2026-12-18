@@ -48,7 +48,7 @@ MIT License, Copyright (c) vaibhavchandranv (vaibhav chandra) -->
 <div class="wrap nav">
 <div class="brand-lockup"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="brand-tagline">for the things you never said out loud.</span></div>
 <div class="mobile-header-left">
-<button aria-label="Toggle navigation" class="menu" id="menuBtn">☰</button>
+<button aria-label="Toggle navigation" class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰</button>
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
   <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
   <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -286,7 +286,7 @@ MIT License, Copyright (c) vaibhavchandranv (vaibhav chandra) -->
     <div class="popup-brandbar"><div class="popup-brand-lockup"><a class="popup-brand" href="index.html">unsaid.</a><span class="popup-brand-tagline">for the things you never said out loud.</span></div><button type="button" class="tools-close" id="closeAdmin" aria-label="Close admin review">×</button></div>
     <div class="admin-content">
       <div class="eyebrow">MODERATION QUEUE · PROTOTYPE</div><h2 id="adminTitle">Review community stories</h2>
-      <p>Approve a submission to make it visible in the public blog section, or reject it. This browser-only demo stores posts on this device; it is not secure multi-user moderation.</p>
+      <p>Approve a submission to make it visible in the public blog section, or reject it. Account-only moderation is protected by the Cloudflare Worker.</p>
       <div id="pendingStories" class="pending-list"></div>
     </div>
   </div>
@@ -302,24 +302,10 @@ MIT License, Copyright (c) vaibhavchandranv (vaibhav chandra) -->
 
 
 <aside class="cookie-consent" id="cookieConsent" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" aria-hidden="true"><h2 id="cookieTitle">Your cookie choices</h2><p id="cookieDescription">Choose whether to allow optional cookies. Essential storage keeps site features and your preferences working.</p><div class="cookie-actions"><button class="cookie-primary" type="button" data-cookie-choice="all">Accept all</button><button type="button" data-cookie-choice="essential">Reject all</button><button type="button" id="cookieSettingsButton">Cookie settings</button></div><div class="cookie-settings" id="cookieSettings" hidden><p>Essential storage is always on. Optional analytics cookies: <label><input type="checkbox" id="analyticsConsent"> Allow analytics</label></p><button type="button" data-cookie-choice="settings">Save settings</button></div></aside>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script>
-  let _supabase;
-  const _supabaseReady = fetch('/api/config')
-    .then(r => r.json())
-    .then(cfg => {
-      if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
-        _supabase = supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
-      }
-      return _supabase;
-    })
-    .catch(err => console.warn('Failed to load Supabase config:', err));
-</script>
+<script src="assets/unsaid-api.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-$("#menuBtn")?.addEventListener("click", () => $("#navLinks")?.classList.toggle("open"));
-$$(".links a").forEach(a => a.addEventListener("click", () => $("#navLinks")?.classList.remove("open")));
 const chatLog = $("#chatLog");
 function addBubble(text, type) {
   const node = document.createElement("div");
@@ -360,7 +346,7 @@ async function sendMessage(message) {
     const data = await response.json();
     revealCompanionReply(pending, data.reply || data.error || "Please use the support directory above.");
   } catch {
-    revealCompanionReply(pending, "The AI companion requires the optional unsaid. Node.js backend. You can still use the support information on this page.");
+    revealCompanionReply(pending, "The AI companion is not configured yet. You can still use the support information on this page.");
   }
   chatLog.scrollTop = chatLog.scrollHeight;
 }
@@ -1107,21 +1093,15 @@ const accountModal = document.getElementById("accountModal");
 
   /* ── Auth state listener & initial session check ── */
   (async () => {
-    await _supabaseReady;
-    if (!_supabase) return;
-    _supabase.auth.onAuthStateChange((event, session) => {
-      if (session?.user) {
-        updateUIForLoggedInUser(session.user);
-      } else {
-        updateUIForLoggedOutUser();
-      }
-    });
-    const { data: { session } } = await _supabase.auth.getSession();
-    if (session?.user) updateUIForLoggedInUser(session.user);
+    const user = await UnsaidAPI.currentUser();
+    if (user) updateUIForLoggedInUser(user);
+    else updateUIForLoggedOutUser();
   })();
 
+  const safeAccountText = value => String(value || "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[ch]));
+
   function updateUIForLoggedInUser(user) {
-    const displayName = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "User";
+    const displayName = user.name || user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "User";
     if (accountBtn) {
       accountBtn.innerHTML = `<span style="font:700 .78rem 'DM Sans';color:var(--coral-dark)">${displayName.charAt(0).toUpperCase()}</span>`;
       accountBtn.title = "Signed in as " + (user.email || displayName);
@@ -1132,14 +1112,14 @@ const accountModal = document.getElementById("accountModal");
       authCard.innerHTML = `
         <button class="account-close" id="closeAccount" type="button" aria-label="Close account panel">×</button>
         <div class="account-avatar"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-        <h2 style="text-align:center;font:800 1.55rem Manrope;margin:10px 0">Hey, ${displayName} 👋</h2>
-        <p style="text-align:center;color:var(--muted);font-size:.88rem">${user.email || ""}</p>
+        <h2 style="text-align:center;font:800 1.55rem Manrope;margin:10px 0">Hey, ${safeAccountText(displayName)} 👋</h2>
+        <p style="text-align:center;color:var(--muted);font-size:.88rem">${safeAccountText(user.email)}</p>
         <button class="btn" id="signOutBtn" style="width:100%;justify-content:center;margin-top:18px;background:#62566a">Sign out</button>
-        <small style="text-align:center;display:block;margin-top:14px;color:var(--muted);font-size:.7rem">Signed in via ${user.app_metadata?.provider || "email"}</small>
+        <small style="text-align:center;display:block;margin-top:14px;color:var(--muted);font-size:.7rem">Signed in via ${user.provider || "email"}</small>
       `;
       document.getElementById("closeAccount")?.addEventListener("click", closeAccount);
       document.getElementById("signOutBtn")?.addEventListener("click", async () => {
-        await _supabase.auth.signOut();
+        await UnsaidAPI.logout();
         window.location.reload();
       });
     }
@@ -1260,6 +1240,8 @@ const accountModal = document.getElementById("accountModal");
         if (!res.ok) {
           authFeedback.textContent = data.error || "Sign up failed.";
         } else if (data.requires_verification && data.verification_token) {
+          const safeEmail = document.createElement("span");
+          safeEmail.textContent = email;
           const authCard = document.querySelector(".account-auth-card");
           if (authCard) {
             authCard.classList.add("otp-mode");
@@ -1267,7 +1249,7 @@ const accountModal = document.getElementById("accountModal");
               <button class="account-close" id="otpBackBtn" type="button" aria-label="Go back" style="left:16px;right:auto"></button>
               <div class="otp-badge" id="otpBadge">🔐</div>
               <h2 id="otpTitle" style="font:800 1.45rem Manrope,sans-serif;margin:0 0 6px">Verify your email</h2>
-              <p id="otpSub" style="color:var(--muted);font-size:.84rem;margin:0">Enter the 6-digit code sent to <b>${email}</b></p>
+              <p id="otpSub" style="color:var(--muted);font-size:.84rem;margin:0">Enter the 6-digit code sent to <b>${safeEmail.innerHTML}</b></p>
               <div class="otp-inputs" id="otpInputs">
                 <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1"/>
                 <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2"/>
@@ -1331,12 +1313,8 @@ const accountModal = document.getElementById("accountModal");
                   btn.textContent = "Continue ";
                   btn.disabled = false;
                   btn.onclick = async () => {
-                    if (vData.access_token && vData.refresh_token && _supabase) {
-                      await _supabase.auth.setSession({
-                        access_token: vData.access_token,
-                        refresh_token: vData.refresh_token
-                      });
-                    }
+                    const signedInUser = await UnsaidAPI.currentUser();
+                    if (signedInUser) updateUIForLoggedInUser(signedInUser);
                     closeAccount();
                   };
                 }
@@ -1350,12 +1328,8 @@ const accountModal = document.getElementById("accountModal");
           authFeedback.style.color = "#34a853";
           authFeedback.textContent = "✓ Check your email for a verification link!";
         } else {
-          if (data.access_token && data.refresh_token && _supabase) {
-            await _supabase.auth.setSession({
-              access_token: data.access_token,
-              refresh_token: data.refresh_token
-            });
-          }
+          const signedInUser = await UnsaidAPI.currentUser();
+          if (signedInUser) updateUIForLoggedInUser(signedInUser);
           authFeedback.style.color = "#34a853";
           authFeedback.textContent = "✓ Account created! Welcome.";
           setTimeout(closeAccount, 1200);
@@ -1376,12 +1350,8 @@ const accountModal = document.getElementById("accountModal");
           authFeedback.textContent = data.error || "Invalid login credentials.";
           triggerErrorShake(passwordInputEl);
         } else {
-          if (data.access_token && data.refresh_token && _supabase) {
-            await _supabase.auth.setSession({
-              access_token: data.access_token,
-              refresh_token: data.refresh_token
-            });
-          }
+          const signedInUser = await UnsaidAPI.currentUser();
+          if (signedInUser) updateUIForLoggedInUser(signedInUser);
           authFeedback.style.color = "#34a853";
           authFeedback.textContent = "✓ Signed in!";
           setTimeout(closeAccount, 800);
@@ -1394,24 +1364,8 @@ const accountModal = document.getElementById("accountModal");
   });
 
   /* ── Google OAuth ── */
-  document.getElementById("connectGoogle")?.addEventListener("click", async () => {
-    authFeedback.textContent = "Redirecting to Google...";
-    const { error } = await _supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + window.location.pathname }
-    });
-    if (error) authFeedback.textContent = error.message;
-  });
-
-  /* ── Facebook OAuth ── */
-  document.getElementById("connectFacebook")?.addEventListener("click", async () => {
-    authFeedback.textContent = "Redirecting to Facebook...";
-    const { error } = await _supabase.auth.signInWithOAuth({
-      provider: "facebook",
-      options: { redirectTo: window.location.origin + window.location.pathname }
-    });
-    if (error) authFeedback.textContent = error.message;
-  });
+  document.getElementById("connectGoogle")?.addEventListener("click", () => { window.location.assign("/api/auth/oauth/google"); });
+  document.getElementById("connectFacebook")?.addEventListener("click", () => { window.location.assign("/api/auth/oauth/facebook"); });
 
   renderApproved();
 })();
@@ -1425,38 +1379,21 @@ const accountModal = document.getElementById("accountModal");
   const readMoods = () => { try { return JSON.parse(localStorage.getItem(moodKey) || "[]"); } catch { return []; } };
   const writeMoods = entries => localStorage.setItem(moodKey, JSON.stringify(entries));
 
-  async function syncMoodsFromSupabase() {
-    if (typeof _supabase === "undefined") return;
+  async function syncMoodsFromCloud() {
     try {
-      const { data: { session } } = await _supabase.auth.getSession();
-      const userId = session?.user?.id;
-      let query = _supabase.from("mood_entries").select("*").order("created_at", { ascending: false });
-      if (userId) {
-        query = query.or(`user_id.eq.${userId},user_id.is.null`);
-      }
-      const { data, error } = await query;
-      if (!error && Array.isArray(data) && data.length) {
-        const local = readMoods();
-        const map = new Map();
-        local.forEach(e => map.set(e.id, e));
-        data.forEach(d => {
-          map.set(d.id, {
-            id: d.id,
-            mood: d.mood,
-            healthyEating: d.healthy,
-            dayRating: d.rating,
-            sleep: d.sleep,
-            hydration: d.hydration,
-            note: d.note || "",
-            createdAt: new Date(d.created_at).getTime()
-          });
-        });
-        writeMoods([...map.values()]);
-        renderMoods();
-      }
-    } catch (err) {
-      console.warn("Error syncing moods from Supabase:", err);
-    }
+      const user = await UnsaidAPI.currentUser();
+      if (!user) return;
+      const data = await UnsaidAPI.request("/api/moods");
+      if (!Array.isArray(data) || !data.length) return;
+      const map = new Map(readMoods().map(entry => [entry.id, entry]));
+      data.forEach(row => map.set(row.id, {
+        id: row.id, mood: row.mood, healthyEating: row.healthy,
+        dayRating: row.day_rating, sleep: row.sleep, hydration: row.hydration,
+        note: row.note || "", createdAt: Number(row.created_at)
+      }));
+      writeMoods([...map.values()]);
+      renderMoods();
+    } catch (error) { console.warn("Cloud mood sync failed:", error.message); }
   }
   const historyRoot = document.getElementById("moodHistory");
   const feedback = document.getElementById("moodFeedback");
@@ -1570,24 +1507,13 @@ const accountModal = document.getElementById("accountModal");
     if(existing>=0)entries[existing]=entry;else entries.push(entry);
     writeMoods(entries);renderMoods();
 
-    if (typeof _supabase !== "undefined") {
-      try {
-        const { data: { session } } = await _supabase.auth.getSession();
-        await _supabase.from("mood_entries").upsert({
-          id: entry.id,
-          user_id: session?.user?.id || null,
-          mood: entry.mood,
-          rating: entry.dayRating || null,
-          healthy: entry.healthyEating || null,
-          sleep: entry.sleep || null,
-          hydration: entry.hydration || null,
-          note: entry.note || null,
-          created_at: new Date(entry.createdAt).toISOString()
-        });
-      } catch (err) {
-        console.warn("Error saving mood to Supabase:", err);
-      }
-    }
+    try {
+      if (await UnsaidAPI.currentUser()) await UnsaidAPI.request("/api/moods", { method: "POST", body: JSON.stringify({
+        id: entry.id, mood: entry.mood, day_rating: entry.dayRating || null,
+        healthy: entry.healthyEating || null, sleep: entry.sleep || null,
+        hydration: entry.hydration || null, note: entry.note || null, created_at: entry.createdAt
+      }) });
+    } catch (error) { console.warn("Cloud mood save failed:", error.message); }
 
     feedback.textContent="Today's mood and wellbeing check-in have been saved.";
   });
@@ -1595,25 +1521,16 @@ const accountModal = document.getElementById("accountModal");
     const btn=e.target.closest("[data-delete-mood]");if(!btn)return;
     const deleteId = btn.dataset.deleteMood;
     writeMoods(readMoods().filter(x=>x.id!==deleteId));renderMoods();
-    if (typeof _supabase !== "undefined") {
-      try { await _supabase.from("mood_entries").delete().eq("id", deleteId); } catch(err){}
-    }
+    try { if (await UnsaidAPI.currentUser()) await UnsaidAPI.request(`/api/moods/${encodeURIComponent(deleteId)}`, { method: "DELETE" }); } catch (error) { console.warn("Cloud mood delete failed:", error.message); }
   });
   document.getElementById("clearMoodHistory")?.addEventListener("click", async ()=>{
     if(confirm("Clear all mood tracker entries saved in this browser?")){
       writeMoods([]);renderMoods();feedback.textContent="Mood history cleared.";
-      if (typeof _supabase !== "undefined") {
-        try {
-          const { data: { session } } = await _supabase.auth.getSession();
-          if (session?.user?.id) {
-            await _supabase.from("mood_entries").delete().eq("user_id", session.user.id);
-          }
-        } catch(err){}
-      }
+      try { if (await UnsaidAPI.currentUser()) await UnsaidAPI.request("/api/moods", { method: "DELETE" }); } catch (error) { console.warn("Cloud mood delete failed:", error.message); }
     }
   });
   renderMoods();
-  syncMoodsFromSupabase();
+  syncMoodsFromCloud();
 })();
 </script>
 <script>
@@ -1747,7 +1664,7 @@ const accountModal = document.getElementById("accountModal");
   });
 })();
 </script>
-<script id="cookie-consent-controller">(()=>{const box=document.getElementById("cookieConsent");if(!box)return;const settings=document.getElementById("cookieSettings");let saved=null;try{saved=localStorage.getItem("unsaid-cookie-consent")}catch{}if(!saved){setTimeout(()=>{box.classList.add("visible");box.setAttribute("aria-hidden","false")},900)}const close=choice=>{try{localStorage.setItem("unsaid-cookie-consent",JSON.stringify(choice))}catch{}box.classList.add("leaving");box.classList.remove("visible");box.setAttribute("aria-hidden","true");setTimeout(()=>box.remove(),230)};document.getElementById("cookieSettingsButton")?.addEventListener("click",()=>{settings.hidden=!settings.hidden});box.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>{const kind=button.dataset.cookieChoice;close({choice:kind,analytics:kind==="all"||(kind==="settings"&&document.getElementById("analyticsConsent").checked)})}))})();</script>
+<script src="assets/cookie-consent.js" defer></script>
 <script id="homepage-slideshow-controller">
 (()=>{
   const panels=[...document.querySelectorAll(".hero-art .slideshow-photo")];

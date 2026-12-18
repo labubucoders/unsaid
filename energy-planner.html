@@ -13,7 +13,7 @@
 <div class="wrap nav">
 <div class="brand-lockup"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="brand-tagline">for the things you never said out loud.</span></div>
 <div class="mobile-header-left">
-<button aria-label="Toggle navigation" class="menu" id="menuBtn">☰</button>
+<button aria-label="Toggle navigation" class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰</button>
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
   <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
   <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -51,7 +51,7 @@
   </div>
 </div>
 <script>(()=>{const tasks=document.getElementById("tasks"),energy=document.getElementById("energy"),result=document.getElementById("result"),breakLength=document.getElementById("break");try{tasks.value=localStorage.getItem("unsaid-energy-tasks")||""}catch{}document.getElementById("make").addEventListener("click",()=>{const list=tasks.value.split(/\n/).map(x=>x.trim()).filter(Boolean).map((line,i)=>{const parts=line.split("|");const priority=(parts[1]||"medium").trim().toLowerCase();return{name:parts[0].trim(),priority:["high","medium","low"].includes(priority)?priority:"medium",i}}).sort((a,b)=>["high","medium","low"].indexOf(a.priority)-["high","medium","low"].indexOf(b.priority)||a.i-b.i);try{localStorage.setItem("unsaid-energy-tasks",tasks.value)}catch{}if(!list.length){result.textContent="Add one or more tasks to make a flexible plan.";return}const focus={gentle:15,steady:25,strong:40}[energy.value];result.textContent=list.map((t,i)=>`${i+1}. ${t.name} (${t.priority} priority) — try ${focus} minutes, then take a break of ${breakLength.value} minutes.`).join("\n\n")+"\n\nYou can stop, reorder, or change the plan whenever you need."});document.getElementById("clear").addEventListener("click",()=>{tasks.value="";result.textContent="Saved tasks cleared.";try{localStorage.removeItem("unsaid-energy-tasks")}catch{}})})();</script>
-<script id="cookie-consent-controller">(()=>{const box=document.getElementById("cookieConsent");if(!box)return;const settings=document.getElementById("cookieSettings");let saved=null;try{saved=localStorage.getItem("unsaid-cookie-consent")}catch{}if(!saved){setTimeout(()=>{box.classList.add("visible");box.setAttribute("aria-hidden","false")},900)}const close=choice=>{try{localStorage.setItem("unsaid-cookie-consent",JSON.stringify(choice))}catch{}box.classList.add("leaving");box.classList.remove("visible");box.setAttribute("aria-hidden","true");setTimeout(()=>box.remove(),230)};document.getElementById("cookieSettingsButton")?.addEventListener("click",()=>{settings.hidden=!settings.hidden});box.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>{const kind=button.dataset.cookieChoice;close({choice:kind,analytics:kind==="all"||(kind==="settings"&&document.getElementById("analyticsConsent").checked)})}))})();</script>
+<script src="assets/cookie-consent.js" defer></script>
 <script src="assets/site-header.js"></script>
 <script src="assets/account-entry-motion.js"></script>
 <script src="assets/pull-refresh.js?v=11"></script>

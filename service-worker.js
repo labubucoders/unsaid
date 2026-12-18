@@ -1,4 +1,4 @@
-const CACHE_NAME = "unsaid-app-shell-v2";
+const CACHE_NAME = "unsaid-app-shell-v4";
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",
@@ -12,13 +12,25 @@ const APP_SHELL = [
   "./assets/password-suggestion.js",
   "./assets/site-header.css",
   "./assets/site-header.js",
+  "./assets/cookie-consent.js",
   "./assets/site-loading.css",
   "./assets/site-loading.js",
   "./assets/theme-crossfade.js",
   "./assets/popup-fades.css",
   "./assets/popup-fades.js",
   "./assets/account-entry-motion.js",
-  "./assets/pull-refresh.js"
+  "./assets/unsaid-api.js",
+  "./assets/pull-refresh.js",
+  "./css/base.css",
+  "./css/shared-sections.css",
+  "./css/mood-widget.css",
+  "./css/dark-refinement.css",
+  "./css/popup-close-theme.css",
+  "./css/theme-saturated.css",
+  "./css/components.css",
+  "./css/tools-motion.css",
+  "./css/pages/home.css",
+  "./css/pages/home-companion.css"
 ];
 
 self.addEventListener("install", event => {

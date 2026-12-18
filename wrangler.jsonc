@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "unsaid",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "single-page-application",
+    "html_handling": "none",
+    "include": ["/*.html", "/assets/**", "/css/**", "/manifest.webmanifest", "/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt"],
+    "exclude": ["/backend/**", "/api/**", "/node_modules/**", "/worker/**", "/scripts/**", "/.git/**", "/.env*", "/.dev.vars*", "/package*.json", "/README*", "/wrangler*", "/requirements.txt", "/pyproject.toml", "/SEO-IMPLEMENTATION-NOTES.md"]
+  },
+  "vars": { "ADMIN_EMAILS": "" }
+}

@@ -113,35 +113,23 @@ html[data-theme="dark"] .top .links.open{background:linear-gradient(135deg,#121b
 @media(prefers-reduced-motion:reduce){.top .links.open{animation:none!important}}
 
 
-/* Shared account-panel fade and sequential type-in motion for all pages. */
+/* Account dialog without entrance animation. */
 .account-modal{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(30,23,32,.55);backdrop-filter:blur(5px)}
-.account-modal.open{display:flex;animation:account-backdrop-in .31s cubic-bezier(.22,.7,.25,1) both}
+.account-modal.open{display:flex}
 .account-modal.open{overscroll-behavior:contain}
 html:has(.account-modal.open .account-auth-card),body:has(.account-modal.open .account-auth-card){overflow:hidden!important;overscroll-behavior:none}
-.account-modal.open .account-card{animation:account-panel-in .35s cubic-bezier(.2,.72,.2,1) both}
 .shared-account-note{position:relative;width:min(410px,calc(100vw - 32px));padding:34px 30px 30px;border:1px solid var(--line,#eee5df);border-radius:16px;background:var(--cream,#fffaf6);color:var(--ink,#24212a);box-shadow:0 22px 70px rgba(19,12,23,.25)}
 .shared-account-note .account-close{position:absolute;top:12px;right:14px;border:0;background:transparent;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
 .shared-account-note .eyebrow{margin:0 0 12px;color:var(--coral-dark,#d9665e);font-size:.68rem;font-weight:800;letter-spacing:.15em}
 .shared-account-note h2{margin:0 0 10px;font-size:1.65rem;line-height:1.15}
 .shared-account-note .account-intro{margin:0 0 20px;color:var(--muted,#6f6872);font-size:.92rem;line-height:1.6}
 .shared-account-continue{display:inline-flex}
-.account-card.account-card-entering .account-type-letter{opacity:0;animation:account-letter-in .08s cubic-bezier(.2,.65,.3,1) both;animation-delay:calc(var(--letter-index)*var(--account-char-delay,18ms))}
-.account-card .account-type-run{white-space:pre-wrap}
-.account-motion-a11y{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-.account-card .social-auth{opacity:0}
-.account-card.account-card-entering .social-auth{animation:account-social-in .28s cubic-bezier(.2,.65,.3,1) both;animation-delay:0ms}
-@keyframes account-backdrop-in{from{opacity:0}to{opacity:1}}
-@keyframes account-panel-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes account-letter-in{from{opacity:0}to{opacity:1}}
-@keyframes account-social-in{from{opacity:0}to{opacity:1}}
 html[data-theme="dark"] .shared-account-note{background:#211a26;color:#f2edf3;border-color:#493d4d}
 html[data-theme="dark"] .shared-account-note .account-intro{color:#c7bdca}
-@media(prefers-reduced-motion:reduce){.account-modal.open,.account-modal.open .account-card,.account-card.account-card-entering .account-type-letter,.account-card.account-card-entering .social-auth,.account-card.account-card-entering .account-close{animation:none!important;opacity:1!important;transform:none!important}}
 
 /* Keep the wordmark 10% smaller and consistent across every page. */
 .top .brand-lockup .brand{font-size:2.115rem}
 @media(max-width:650px){.top .brand-lockup .brand{font-size:clamp(1.38rem,4.21vw,1.62rem)}}
-.account-card.account-card-entering .account-close{animation:account-social-in .17s ease both}
 
 /* Theme changes crossfade the old and new full-page snapshots in place. */
 html.theme-change-active::view-transition-group(root){animation:none}

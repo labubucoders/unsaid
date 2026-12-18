@@ -72,6 +72,7 @@
   if(el.hidden)el.hidden=false;
   el.inert=false;el.setAttribute('aria-hidden','false');el.classList.remove('popup-fade-leaving');
   if(el.id==='navLinks')document.getElementById('menuBtn')?.setAttribute('aria-expanded','true');
+  if(el.classList.contains('account-modal')){el.classList.remove('popup-fade-entering');return}
   if(motionReduced()){el.classList.remove('popup-fade-entering');return}
   el.classList.add('popup-fade-entering');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{

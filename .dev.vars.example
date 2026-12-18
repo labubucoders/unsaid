@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local Wrangler development. Never commit .dev.vars.
+RESEND_API_KEY=
+MAIL_FROM=Unsaid <noreply@example.com>
+ADMIN_EMAILS=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+FACEBOOK_CLIENT_ID=
+FACEBOOK_CLIENT_SECRET=

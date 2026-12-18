@@ -2,6 +2,13 @@ const fs = require("fs");
 const path = require("path");
 const root = path.resolve(__dirname, "..");
 const config = JSON.parse(fs.readFileSync(path.join(root, "seo-site.json"), "utf8"));
+if (!config.siteUrl || config.siteUrl === "https://YOUR-DOMAIN.com") {
+  throw new Error("Set seo-site.json siteUrl to the verified production HTTPS origin before building SEO files.");
+}
+const parsedOrigin = new URL(config.siteUrl);
+if (parsedOrigin.protocol !== "https:" || parsedOrigin.pathname !== "/" || parsedOrigin.search || parsedOrigin.hash) {
+  throw new Error("seo-site.json siteUrl must be a production HTTPS origin with no path, query, or fragment.");
+}
 const origin = config.siteUrl.replace(/\/$/, "");
 // Replace the explicit placeholder in every page when the real site URL is configured.
 for (const name of fs.readdirSync(root).filter(name => name.endsWith(".html"))) {

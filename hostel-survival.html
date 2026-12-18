@@ -19,7 +19,7 @@
 <div class="wrap nav">
 <div class="brand-lockup"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="brand-tagline">for the things you never said out loud.</span></div>
 <div class="mobile-header-left">
-<button aria-label="Toggle navigation" class="menu" id="menuBtn">☰</button>
+<button aria-label="Toggle navigation" class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰</button>
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
   <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
   <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -116,7 +116,7 @@
  document.querySelectorAll('[data-journey]').forEach(box=>{const key='unsaid-hostel-journey-'+box.dataset.journey;try{box.checked=localStorage.getItem(key)==='1'}catch(e){}box.addEventListener('change',()=>{try{localStorage.setItem(key,box.checked?'1':'0')}catch(e){}})});
 })();
 </script>
-<script id="cookie-consent-controller">(()=>{const box=document.getElementById("cookieConsent");if(!box)return;const settings=document.getElementById("cookieSettings");let saved=null;try{saved=localStorage.getItem("unsaid-cookie-consent")}catch{}if(!saved){setTimeout(()=>{box.classList.add("visible");box.setAttribute("aria-hidden","false")},900)}const close=choice=>{try{localStorage.setItem("unsaid-cookie-consent",JSON.stringify(choice))}catch{}box.classList.add("leaving");box.classList.remove("visible");box.setAttribute("aria-hidden","true");setTimeout(()=>box.remove(),230)};document.getElementById("cookieSettingsButton")?.addEventListener("click",()=>{settings.hidden=!settings.hidden});box.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>{const kind=button.dataset.cookieChoice;close({choice:kind,analytics:kind==="all"||(kind==="settings"&&document.getElementById("analyticsConsent").checked)})}))})();</script>
+<script src="assets/cookie-consent.js" defer></script>
 <script id="tools-exit-and-page-transition-controller">
 (()=>{
  const menu=document.getElementById('toolsDropdown'),trigger=document.getElementById('openTools');let closingTimer;

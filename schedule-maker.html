@@ -35,7 +35,7 @@
 <div class="wrap nav">
 <div class="brand-lockup"><a class="brand" href="index.html" aria-label="Unsaid homepage">unsaid.</a><span class="brand-tagline">for the things you never said out loud.</span></div>
 <div class="mobile-header-left">
-<button aria-label="Toggle navigation" class="menu" id="menuBtn">☰</button>
+<button aria-label="Toggle navigation" class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰</button>
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
   <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8a8.8 8.8 0 1 0 11.4 11.4Z"/></svg>
   <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -93,7 +93,7 @@
 
         <!-- Time Format Selector -->
         <div class="time-format-row">
-          <label class="time-format-label">Time format</label>
+        <label class="time-format-label" for="timeFormatSel">Time format</label>
           <select id="timeFormatSel" class="form-select select-w-140" onchange="switchTimeFormat(this.value)">
             <option value="24" selected>24-hour</option>
             <option value="12">12-hour</option>
@@ -108,16 +108,16 @@
         <!-- Day Timing Row -->
         <div class="grid-3-col">
           <div class="input-col">
-            <label class="input-label">Schedule date</label>
+            <label class="input-label" for="dateInput">Schedule date</label>
             <input type="date" id="dateInput" class="form-input" value="2026-11-19">
           </div>
           <div class="input-col">
-            <label class="input-label">Day starts</label>
+            <label class="input-label" for="dayStartInput">Day starts</label>
             <input type="text" id="dayStartInput" class="form-input" value="08:00" placeholder="08:00">
             <span class="caption-sub">When you wake up</span>
           </div>
           <div class="input-col">
-            <label class="input-label">Day ends</label>
+            <label class="input-label" for="dayEndInput">Day ends</label>
             <input type="text" id="dayEndInput" class="form-input" value="23:00" placeholder="23:00">
             <span class="caption-sub">Wind-down time</span>
           </div>
@@ -126,13 +126,13 @@
         <!-- Repeat Schedule on (M, T, W, TH, F, S, S) -->
         <div class="input-label">Repeat schedule on</div>
         <div class="days-row" id="daysRow">
-          <button type="button" class="circle-day-btn active" data-day="MO" onclick="toggleDayBtn('MO')">M</button>
-          <button type="button" class="circle-day-btn active" data-day="TU" onclick="toggleDayBtn('TU')">T</button>
-          <button type="button" class="circle-day-btn active" data-day="WE" onclick="toggleDayBtn('WE')">W</button>
-          <button type="button" class="circle-day-btn active" data-day="TH" onclick="toggleDayBtn('TH')">TH</button>
-          <button type="button" class="circle-day-btn active" data-day="FR" onclick="toggleDayBtn('FR')">F</button>
-          <button type="button" class="circle-day-btn" data-day="SA" onclick="toggleDayBtn('SA')">S</button>
-          <button type="button" class="circle-day-btn" data-day="SU" onclick="toggleDayBtn('SU')">S</button>
+          <button type="button" class="circle-day-btn active" data-day="MO" aria-label="Monday" aria-pressed="true" onclick="toggleDayBtn('MO')">M</button>
+          <button type="button" class="circle-day-btn active" data-day="TU" aria-label="Tuesday" aria-pressed="true" onclick="toggleDayBtn('TU')">T</button>
+          <button type="button" class="circle-day-btn active" data-day="WE" aria-label="Wednesday" aria-pressed="true" onclick="toggleDayBtn('WE')">W</button>
+          <button type="button" class="circle-day-btn active" data-day="TH" aria-label="Thursday" aria-pressed="true" onclick="toggleDayBtn('TH')">TH</button>
+          <button type="button" class="circle-day-btn active" data-day="FR" aria-label="Friday" aria-pressed="true" onclick="toggleDayBtn('FR')">F</button>
+          <button type="button" class="circle-day-btn" data-day="SA" aria-label="Saturday" aria-pressed="false" onclick="toggleDayBtn('SA')">S</button>
+          <button type="button" class="circle-day-btn" data-day="SU" aria-label="Sunday" aria-pressed="false" onclick="toggleDayBtn('SU')">S</button>
         </div>
 
         <!-- Busy Times -->
@@ -269,21 +269,21 @@
       <h3 id="editHeading" class="inline-edit-heading">Edit Activity</h3>
       <input type="hidden" id="editId">
       <div class="input-col inline-edit-col">
-        <label class="input-label">Activity Name</label>
+        <label class="input-label" for="editTitle">Activity Name</label>
         <input type="text" id="editTitle" class="form-input" maxlength="80">
       </div>
       <div class="grid-3-col inline-edit-grid">
         <div class="input-col">
-          <label class="input-label">Start Time</label>
+          <label class="input-label" for="editStart">Start Time</label>
           <input type="text" id="editStart" class="form-input">
         </div>
         <div class="input-col">
-          <label class="input-label">End Time</label>
+          <label class="input-label" for="editEnd">End Time</label>
           <input type="text" id="editEnd" class="form-input">
         </div>
       </div>
       <div class="input-col">
-        <label class="input-label">Type</label>
+        <label class="input-label" for="editType">Type</label>
         <select id="editType" class="form-select">
           <option value="task">Study / task</option>
           <option value="busy">Commitment (busy)</option>
@@ -454,7 +454,9 @@
       }
       document.querySelectorAll('#daysRow .circle-day-btn').forEach(btn => {
         const d = btn.getAttribute('data-day');
-        btn.classList.toggle('active', appState.days.includes(d));
+        const active = appState.days.includes(d);
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
     }
 
@@ -466,10 +468,10 @@
         const row = document.createElement('div');
         row.className = 'row-grid-3';
         row.innerHTML = `
-          <input type="text" class="form-input b-from" value="${b.from}">
-          <input type="text" class="form-input b-to" value="${b.to}">
-          <input type="text" class="form-input b-reason" value="${escapeHtml(b.reason)}">
-          <button type="button" class="btn-delete-row" onclick="deleteBusyRow('${b.id}')">×</button>
+          <input type="text" class="form-input b-from" value="${escapeHtml(b.from)}" aria-label="Busy time starts">
+          <input type="text" class="form-input b-to" value="${escapeHtml(b.to)}" aria-label="Busy time ends">
+          <input type="text" class="form-input b-reason" value="${escapeHtml(b.reason)}" aria-label="Reason for busy time">
+          <button type="button" class="btn-delete-row" onclick="deleteBusyRow('${b.id}')" aria-label="Remove busy time">×</button>
         `;
         row.querySelector('.b-from').onchange = (e) => { b.from = e.target.value; };
         row.querySelector('.b-to').onchange = (e) => { b.to = e.target.value; };
@@ -494,10 +496,10 @@
         const row = document.createElement('div');
         row.className = 'row-grid-3';
         row.innerHTML = `
-          <input type="text" class="form-input br-from" value="${br.from}">
-          <input type="text" class="form-input br-to" value="${br.to}">
-          <input type="text" class="form-input br-reason" value="${escapeHtml(br.reason)}">
-          <button type="button" class="btn-delete-row" onclick="deleteBreakRow('${br.id}')">×</button>
+          <input type="text" class="form-input br-from" value="${escapeHtml(br.from)}" aria-label="Break starts">
+          <input type="text" class="form-input br-to" value="${escapeHtml(br.to)}" aria-label="Break ends">
+          <input type="text" class="form-input br-reason" value="${escapeHtml(br.reason)}" aria-label="Reason for break">
+          <button type="button" class="btn-delete-row" onclick="deleteBreakRow('${br.id}')" aria-label="Remove break">×</button>
         `;
         row.querySelector('.br-from').onchange = (e) => { br.from = e.target.value; };
         row.querySelector('.br-to').onchange = (e) => { br.to = e.target.value; };
@@ -522,14 +524,14 @@
         const row = document.createElement('div');
         row.className = 'row-grid-tasks';
         row.innerHTML = `
-          <input type="text" class="form-input t-name" value="${escapeHtml(t.name)}">
-          <input type="number" class="form-input t-mins" value="${t.mins}" min="10" max="360" step="5">
-          <select class="form-select t-prio">
+          <input type="text" class="form-input t-name" value="${escapeHtml(t.name)}" aria-label="Task name">
+          <input type="number" class="form-input t-mins" value="${t.mins}" min="10" max="360" step="5" aria-label="Task duration in minutes">
+          <select class="form-select t-prio" aria-label="Task priority">
             <option value="High" ${t.prio === 'High' ? 'selected' : ''}>High</option>
             <option value="Medium" ${t.prio === 'Medium' ? 'selected' : ''}>Medium</option>
             <option value="Low" ${t.prio === 'Low' ? 'selected' : ''}>Low</option>
           </select>
-          <button type="button" class="btn-delete-row" onclick="deleteTaskRow('${t.id}')">×</button>
+          <button type="button" class="btn-delete-row" onclick="deleteTaskRow('${t.id}')" aria-label="Remove task">×</button>
         `;
         row.querySelector('.t-name').oninput = (e) => { t.name = e.target.value; };
         row.querySelector('.t-mins').onchange = (e) => { t.mins = parseInt(e.target.value, 10) || 30; };
@@ -975,7 +977,7 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
 
-    function escapeHtml(s) { return s ? s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : ''; }
+    function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
     // Init
     window.addEventListener('DOMContentLoaded', () => {
@@ -1029,7 +1031,7 @@
 <script>
 (()=>{const b=document.getElementById('standaloneToolsBtn'),m=document.getElementById('standaloneToolsMenu');b?.addEventListener('click',()=>{m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});document.addEventListener('click',e=>{if(m&&!m.hidden&&!e.target.closest('.standalone-tools')){m.hidden=true;b?.setAttribute('aria-expanded','false')}})})();
 </script>
-<script id="cookie-consent-controller">(()=>{const box=document.getElementById("cookieConsent");if(!box)return;const settings=document.getElementById("cookieSettings");let saved=null;try{saved=localStorage.getItem("unsaid-cookie-consent")}catch{}if(!saved){setTimeout(()=>{box.classList.add("visible");box.setAttribute("aria-hidden","false")},900)}const close=choice=>{try{localStorage.setItem("unsaid-cookie-consent",JSON.stringify(choice))}catch{}box.classList.add("leaving");box.classList.remove("visible");box.setAttribute("aria-hidden","true");setTimeout(()=>box.remove(),230)};document.getElementById("cookieSettingsButton")?.addEventListener("click",()=>{settings.hidden=!settings.hidden});box.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>{const kind=button.dataset.cookieChoice;close({choice:kind,analytics:kind==="all"||(kind==="settings"&&document.getElementById("analyticsConsent").checked)})}))})();</script>
+<script src="assets/cookie-consent.js" defer></script>
 <script src="assets/site-header.js"></script>
 <script src="assets/account-entry-motion.js"></script>
 <script src="assets/pull-refresh.js?v=11"></script>
